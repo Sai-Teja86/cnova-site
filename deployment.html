@@ -4,37 +4,37 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Deployment and requirements · Vaultgate</title>
-<meta name="description" content="Install the Vaultgate appliance: hardware, hypervisors, network ports, failover, backup and updates.">
+<meta name="description" content="Deploy Vaultgate on-premises or as Vaultgate Cloud: requirements, hypervisors, network ports, failover, backup and updates.">
 <meta property="og:title" content="Deployment and requirements · Vaultgate">
-<meta property="og:description" content="Install the Vaultgate appliance: hardware, hypervisors, network ports, failover, backup and updates.">
+<meta property="og:description" content="Deploy Vaultgate on-premises or as Vaultgate Cloud: requirements, hypervisors, network ports, failover, backup and updates.">
 <meta property="og:url" content="https://cnova.in/deployment.html">
 <meta property="og:type" content="website">
 <link rel="canonical" href="https://cnova.in/deployment.html">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230f766e'/%3E%3Cpath d='M16 6l8 3v6c0 5-3.4 9.3-8 11-4.6-1.7-8-6-8-11V9z' fill='white'/%3E%3C/svg%3E">
-<link rel="stylesheet" href="style.css?v=cf6f45c3c5">
+<link rel="stylesheet" href="style.css?v=530463ca97">
 </head>
 <body>
 <header class="top">
   <a class="brand" href="./" aria-label="Vaultgate home"><span class="logo"><svg width="18" height="18" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M12 2l8 3v6c0 5.2-3.4 9.9-8 11-4.6-1.1-8-5.8-8-11V5z"/></svg></span><span class="brand-text">Vaultgate<small>by Cnova</small></span></a>
   <button class="menu-btn" type="button" aria-label="Menu" aria-expanded="false" aria-controls="nav"><span></span><span></span><span></span></button>
-  <nav class="links" id="nav" aria-label="Pages"><a href="./">Overview</a><a href="features.html">Features</a><a href="specs.html">Specs</a><a href="workflow.html">Workflow</a><a href="platforms.html">Platforms</a><a href="security.html">Security</a><a href="compliance.html">Compliance</a><a href="deployment.html" aria-current="page">Deployment</a><a href="faq.html">FAQ</a><a href="docs.html">Docs</a><a href="releases.html">Releases</a><a class="nav-cta" href="contact.html">Request a trial</a></nav>
-  <a class="btn primary small cta-top" href="contact.html">Request a trial</a>
+  <nav class="links" id="nav" aria-label="Pages"><a href="./">Overview</a><a href="features.html">Features</a><a href="specs.html">Specs</a><a href="workflow.html">Workflow</a><a href="platforms.html">Platforms</a><a href="security.html">Security</a><a href="compliance.html">Compliance</a><a href="deployment.html" aria-current="page">Deployment</a><a href="faq.html">FAQ</a><a href="docs.html">Knowledge Base</a><a href="releases.html">Releases</a><a class="nav-cta" href="contact.html">Request a demo</a></nav>
+  <a class="btn primary small cta-top" href="contact.html">Request a demo</a>
 </header>
 <main>
 <section class="head">
   <div class="orb orb-a" aria-hidden="true"></div>
   <p class="eyebrow">Deployment</p>
-  <h1>Up and running in an afternoon</h1>
-  <p class="lead">Run Vaultgate on your own VM or server, from a single installer that needs no internet. Or let us host it for you in India, as Vaultgate Cloud.</p>
+  <h1>Deployment</h1>
+  <p class="lead">Deploy Vaultgate as a hardened appliance in your own data centre, typically in a single afternoon and with no internet connection required, or adopt Vaultgate Cloud, a dedicated instance operated by Cnova in India.</p>
 </section>
 
 <section class="band">
   <div class="wrap">
-    <h2>Two ways to run Vaultgate</h2>
-    <p class="sub">The same product, with the same features, either way.</p>
+    <h2>Deployment options</h2>
+    <p class="sub">Both options deliver the same product and the same capabilities.</p>
     <div class="grid two">
-      <div class="card"><h3>On-premises appliance</h3><p>You install Vaultgate on your own hypervisor or hardware, in your own data centre. Credentials, recordings and the audit trail never leave your network, and it can run with no internet at all. Your team runs updates, backups and failover from the appliance console.</p></div>
-      <div class="card"><h3>Vaultgate Cloud <small>early access</small></h3><p>We run Vaultgate for you on a server dedicated to your organization, in India. You get a web address and make your own administrator; we never know your password. We look after the license, updates, backups and recovery. A small connector links your networks, with nothing opened inbound.</p></div>
+      <div class="card"><h3>On-premises appliance</h3><p>Installed on your own hypervisor or hardware, in your own data centre. Credentials, recordings and the audit trail never leave your network, and the appliance operates fully air-gapped when required. Your team manages updates, backups and failover from the appliance console.</p></div>
+      <div class="card"><h3>Vaultgate Cloud <small>early access</small></h3><p>A single-tenant instance dedicated to your organisation, hosted in India and operated by Cnova. You receive a secure web address and create your own administrator; Cnova never holds your credentials. Licensing, updates, backups and recovery are fully managed, and an outbound-only connector reaches your networks with no inbound firewall rules.</p></div>
     </div>
   </div>
 </section>
@@ -44,12 +44,12 @@
     <div>
       <h2>On-premises installation</h2>
       <ol class="plain">
-        <li><b>Boot the installer</b> on a VM or server and choose <i>Install</i>. It runs unattended and needs no internet.</li>
-        <li><b>Read the address</b> and one-time setup code on the appliance's screen. Set the network, host name and time there if needed.</li>
-        <li><b>Open the web address</b> and enter the setup code.</li>
-        <li><b>Create the first administrator</b>, with multi-factor sign-in on by default.</li>
-        <li><b>Activate your license</b> online, or start the 30-day trial.</li>
-        <li><b>Add your directory</b>, servers and accounts, and write your first policies.</li>
+        <li><b>Install.</b> Boot the installer on a VM or server and select <i>Install</i>. Installation is unattended and requires no internet access.</li>
+        <li><b>Network.</b> The appliance console displays its address and a one-time setup code, and allows the network, host name and time to be configured.</li>
+        <li><b>Setup.</b> Open the web address and enter the setup code.</li>
+        <li><b>Administrator.</b> Create the first administrator, with multi-factor authentication enabled by default.</li>
+        <li><b>Licensing.</b> Activate your license online or offline, or begin the 30-day evaluation.</li>
+        <li><b>Configuration.</b> Connect your directory, onboard servers and accounts, and define access policies.</li>
       </ol>
     </div>
     <div class="spec">
@@ -79,7 +79,7 @@
 <section class="band">
   <div class="wrap">
     <h2>Network ports</h2>
-    <p class="sub">Only two ports are open on the appliance. Vaultgate connects out to your systems on their usual ports.</p>
+    <p class="sub">The appliance exposes only two inbound ports. Vaultgate connects to target systems on their standard ports.</p>
     <div class="table-wrap">
       <table>
         <thead><tr><th>Port</th><th>Direction</th><th>Used for</th></tr></thead>
@@ -104,21 +104,21 @@
     <div>
       <h2>Vaultgate Cloud</h2>
       <ol class="plain">
-        <li><b>We set up your Vaultgate</b> on its own server in AWS's Hyderabad region, with its own database and encryption keys. Nothing is shared with other customers.</li>
-        <li><b>You receive a web address</b> and a one-time setup code, and create your first administrator, with multi-factor sign-in on by default.</li>
-        <li><b>Add a connector</b> for each office or data centre: a small program on one Windows or Linux machine there. Install it with the Windows program from your Vaultgate, or a one-line command on Windows or Linux.</li>
-        <li><b>Add your directory</b>, servers and accounts, and write your first policies, as on-premises.</li>
+        <li><b>Provisioning.</b> Cnova provisions your instance on dedicated infrastructure in AWS's Hyderabad region, with its own database and encryption keys. No component is shared with other customers.</li>
+        <li><b>Activation.</b> You receive a web address and a one-time setup code, and create your first administrator with multi-factor authentication enabled by default.</li>
+        <li><b>Connectivity.</b> Deploy a connector in each office or data centre on one Windows or Linux host, using the Windows installer or a single command.</li>
+        <li><b>Configuration.</b> Connect your directory, onboard servers and accounts, and define access policies, exactly as on-premises.</li>
       </ol>
-      <p class="sub" style="margin-top:14px">The connector only connects out, over an encrypted tunnel. It reaches only the networks you choose when you make it, never the machine it runs on, and stops at once when you remove it in Vaultgate.</p>
+      <p class="sub" style="margin-top:14px">The connector initiates an outbound encrypted tunnel only. It can reach only the networks specified when it is created, never the host it runs on, and is disconnected immediately when removed in Vaultgate.</p>
     </div>
     <div class="spec">
-      <h3>What we run for you</h3>
+      <h3>Managed by Cnova</h3>
       <dl>
-        <dt>License</dt><dd>Issued and renewed by us; no keys to handle</dd>
-        <dt>Updates</dt><dd>Signed releases, installed by us</dd>
+        <dt>Licensing</dt><dd>Issued and renewed by Cnova; no keys to manage</dd>
+        <dt>Updates</dt><dd>Signed releases, applied by Cnova</dd>
         <dt>Backups</dt><dd>Encrypted, every night</dd>
         <dt>Disk snapshots</dt><dd>Every night, last 7 kept</dd>
-        <dt>Hardware failure</dt><dd>Restarts on other hardware automatically, in minutes, with nothing lost</dd>
+        <dt>Hardware failure</dt><dd>Automatic recovery to healthy hardware within minutes, with no data loss</dd>
         <dt>Connector ports</dt><dd>Outbound 51820/udp and 8444/tcp only</dd>
       </dl>
     </div>
@@ -128,7 +128,7 @@
 <section class="band alt">
   <div class="wrap">
     <h2>Running it</h2>
-    <p class="sub">On an on-premises appliance, your team does these from the appliance console. On Vaultgate Cloud, we do them for you.</p>
+    <p class="sub">On-premises, these are managed by your team from the appliance console. On Vaultgate Cloud, Cnova manages them for you.</p>
     <div class="grid three">
       <div class="card"><h3>Failover</h3><p>A primary, a warm standby and a small witness appliance. Users connect to a virtual address that moves to the standby about 45 seconds after the primary fails.</p></div>
       <div class="card"><h3>Backup and restore</h3><p>Encrypted backups of the database, keys and, optionally, recordings. Restore onto a fresh appliance from the setup wizard.</p></div>
@@ -141,16 +141,16 @@
 </section>
 
 <section class="closing">
-  <h2>Ready to install?</h2>
-  <p>Request a trial and we'll send the installer with setup help.</p>
-  <a class="btn primary" href="contact.html">Request a trial</a>
+  <h2>Plan your deployment</h2>
+  <p>Our team will help you choose the right deployment model, size the appliance and plan the rollout.</p>
+  <a class="btn primary" href="contact.html">Talk to our team</a>
 </section>
 </main>
 <footer class="foot">
-  <div class="foot-brand"><span class="logo"><svg width="18" height="18" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M12 2l8 3v6c0 5.2-3.4 9.9-8 11-4.6-1.1-8-5.8-8-11V5z"/></svg></span><span>Vaultgate<small>Self-hosted privileged access by Cnova</small></span></div>
-  <nav aria-label="Footer"><a href="./">Overview</a> · <a href="features.html">Features</a> · <a href="specs.html">Specs</a> · <a href="workflow.html">Workflow</a> · <a href="platforms.html">Platforms</a> · <a href="security.html">Security</a> · <a href="compliance.html">Compliance</a> · <a href="deployment.html">Deployment</a> · <a href="faq.html">FAQ</a> · <a href="docs.html">Docs</a> · <a href="releases.html">Releases</a> · <a href="contact.html">Contact</a></nav>
+  <div class="foot-brand"><span class="logo"><svg width="18" height="18" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M12 2l8 3v6c0 5.2-3.4 9.9-8 11-4.6-1.1-8-5.8-8-11V5z"/></svg></span><span>Vaultgate<small>Privileged access management by Cnova</small></span></div>
+  <nav aria-label="Footer"><a href="./">Overview</a> · <a href="features.html">Features</a> · <a href="specs.html">Specs</a> · <a href="workflow.html">Workflow</a> · <a href="platforms.html">Platforms</a> · <a href="security.html">Security</a> · <a href="compliance.html">Compliance</a> · <a href="deployment.html">Deployment</a> · <a href="faq.html">FAQ</a> · <a href="docs.html">Knowledge Base</a> · <a href="releases.html">Releases</a> · <a href="contact.html">Contact</a></nav>
   <span class="copy">© 2026 Cnova</span>
 </footer>
-<script src="site.js?v=e6ea6293a1" defer></script>
+<script src="site.js?v=286affa1ef" defer></script>
 </body>
 </html>

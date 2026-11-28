@@ -11,21 +11,21 @@
 <meta property="og:type" content="website">
 <link rel="canonical" href="https://cnova.in/features.html">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230f766e'/%3E%3Cpath d='M16 6l8 3v6c0 5-3.4 9.3-8 11-4.6-1.7-8-6-8-11V9z' fill='white'/%3E%3C/svg%3E">
-<link rel="stylesheet" href="style.css?v=cf6f45c3c5">
+<link rel="stylesheet" href="style.css?v=530463ca97">
 </head>
 <body>
 <header class="top">
   <a class="brand" href="./" aria-label="Vaultgate home"><span class="logo"><svg width="18" height="18" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M12 2l8 3v6c0 5.2-3.4 9.9-8 11-4.6-1.1-8-5.8-8-11V5z"/></svg></span><span class="brand-text">Vaultgate<small>by Cnova</small></span></a>
   <button class="menu-btn" type="button" aria-label="Menu" aria-expanded="false" aria-controls="nav"><span></span><span></span><span></span></button>
-  <nav class="links" id="nav" aria-label="Pages"><a href="./">Overview</a><a href="features.html" aria-current="page">Features</a><a href="specs.html">Specs</a><a href="workflow.html">Workflow</a><a href="platforms.html">Platforms</a><a href="security.html">Security</a><a href="compliance.html">Compliance</a><a href="deployment.html">Deployment</a><a href="faq.html">FAQ</a><a href="docs.html">Docs</a><a href="releases.html">Releases</a><a class="nav-cta" href="contact.html">Request a trial</a></nav>
-  <a class="btn primary small cta-top" href="contact.html">Request a trial</a>
+  <nav class="links" id="nav" aria-label="Pages"><a href="./">Overview</a><a href="features.html" aria-current="page">Features</a><a href="specs.html">Specs</a><a href="workflow.html">Workflow</a><a href="platforms.html">Platforms</a><a href="security.html">Security</a><a href="compliance.html">Compliance</a><a href="deployment.html">Deployment</a><a href="faq.html">FAQ</a><a href="docs.html">Knowledge Base</a><a href="releases.html">Releases</a><a class="nav-cta" href="contact.html">Request a demo</a></nav>
+  <a class="btn primary small cta-top" href="contact.html">Request a demo</a>
 </header>
 <main>
 <section class="head">
   <div class="orb orb-a" aria-hidden="true"></div>
   <p class="eyebrow">Features</p>
-  <h1>Everything Vaultgate does</h1>
-  <p class="lead">A complete privileged access platform in one appliance. Each area opens with a summary; open <i>How it works</i> for the detail, or see the <a href="specs.html">technical specifications</a>. Jump to an area:</p>
+  <h1>The Vaultgate platform</h1>
+  <p class="lead">Credential vaulting, automated rotation, session brokering, recording and audit in a single platform. Each capability opens with a summary; expand <i>How it works</i> for the technical detail, or refer to the <a href="specs.html">technical specifications</a>.</p>
   <nav class="toc" aria-label="Feature areas">
     <a href="#vault">Vault</a><a href="#rotation">Rotation</a><a href="#sessions">Sessions</a><a href="#control">Session control</a>
     <a href="#audit">Recording and audit</a><a href="#recordings">How recordings are handled</a><a href="#policies">Policies</a><a href="#identity">Identity</a>
@@ -37,7 +37,7 @@
   <div class="wrap">
 
     <div class="feature" id="vault">
-      <div><span class="tag">Vault</span><h2>Credential vault and checkout</h2><p class="intro">One encrypted home for every privileged password and key.</p></div>
+      <div><span class="tag">Vault</span><h2>Credential vault and checkout</h2><p class="intro">A single encrypted repository for every privileged password and SSH key.</p></div>
       <div class="feature-body">
       <ul class="ticks">
         <li>AES-256-GCM envelope encryption: a separate key for every secret, wrapped by the appliance's master key</li>
@@ -62,7 +62,7 @@
     </div>
 
     <div class="feature" id="rotation">
-      <div><span class="tag">Rotation</span><h2>Automatic password rotation</h2><p class="intro">Passwords change by themselves and are checked every time.</p></div>
+      <div><span class="tag">Rotation</span><h2>Automatic password rotation</h2><p class="intro">Credentials changed on schedule or after use, and verified after every change.</p></div>
       <div class="feature-body">
       <ul class="ticks">
         <li>Named rotation policies: schedule, length, symbols and characters to avoid</li>
@@ -88,7 +88,7 @@
     </div>
 
     <div class="feature" id="sessions">
-      <div><span class="tag">Remote access</span><h2>Brokered sessions</h2><p class="intro">Users connect without ever receiving the password.</p></div>
+      <div><span class="tag">Remote access</span><h2>Brokered sessions</h2><p class="intro">Privileged sessions established without disclosing the credential.</p></div>
       <div class="feature-body">
       <ul class="ticks">
         <li>SSH in the browser, with the password or key injected by the gateway</li>
@@ -115,7 +115,7 @@
     </div>
 
     <div class="feature" id="control">
-      <div><span class="tag">Session control</span><h2>What users can and can't do</h2><p class="intro">Stop risky actions before they reach the server.</p></div>
+      <div><span class="tag">Session control</span><h2>Command and session controls</h2><p class="intro">High-risk actions intercepted before they reach the target.</p></div>
       <div class="feature-body">
       <ul class="ticks">
         <li>Command blocklists per policy, checked before the command reaches the server</li>
@@ -141,7 +141,7 @@
     </div>
 
     <div class="feature" id="audit">
-      <div><span class="tag">Evidence</span><h2>Recording, monitoring and audit</h2><p class="intro">See everything, change nothing unnoticed.</p></div>
+      <div><span class="tag">Evidence</span><h2>Recording, monitoring and audit</h2><p class="intro">Complete, verifiable evidence of privileged activity.</p></div>
       <div class="feature-body">
       <ul class="ticks">
         <li>SSH, RDP and VNC sessions recorded and replayed in the browser, with seeking (<a href="#recordings">how recordings are handled</a>)</li>
@@ -175,7 +175,7 @@
   <div class="wrap">
     <span class="tag">Recordings</span>
     <h2>How recordings are handled</h2>
-    <p class="sub">A session recording is evidence, and it can show code, data and anything typed on screen. Vaultgate treats it that way from the moment it's made until it's deleted: you decide what's recorded, who sees it, and whether it may ever leave the appliance.</p>
+    <p class="sub">A session recording is evidence, and it may contain source code, personal data and anything displayed on screen. Vaultgate governs it as evidence from capture to deletion: you control what is recorded, who may view it, and whether it may ever leave the appliance.</p>
 
     <ol class="steps three">
       <li><b>Recorded where it matters</b><span>Every SSH, RDP, VNC and application session is recorded by default. Switch recording off per server, for example on test and UAT systems, and those sessions use no recording space while staying brokered, audited, command-indexed and watchable live.</span></li>
@@ -187,9 +187,9 @@
     </ol>
 
     <div class="grid three" style="margin-top:28px">
-      <div class="card"><h3>Built for compliance</h3><p>Turn downloads off and recordings never leave the appliance: they can only be replayed in the console, by the people allowed to, on the record.</p></div>
+      <div class="card"><h3>Built for compliance</h3><p>With downloads disabled, recordings never leave the appliance. They can be replayed only in the console, only by authorised reviewers, and every replay is audited.</p></div>
       <div class="card"><h3>Survives failover and restore</h3><p>The standby can take a daily copy of recordings, and encrypted downloads still open after a failover or on an appliance restored from your backup.</p></div>
-      <div class="card"><h3>Space where it counts</h3><p>Record production and sensitive systems in full, skip the test and UAT servers people use all day, and let retention clear out the rest.</p></div>
+      <div class="card"><h3>Storage where it matters</h3><p>Record production and sensitive systems in full, exclude high-volume test and UAT servers, and let retention policies manage the remainder.</p></div>
     </div>
   </div>
 </section>
@@ -198,7 +198,7 @@
   <div class="wrap">
 
     <div class="feature" id="policies">
-      <div><span class="tag">Least privilege</span><h2>Access policies and just-in-time access</h2><p class="intro">Nobody gets anything until a policy says so.</p></div>
+      <div><span class="tag">Least privilege</span><h2>Access policies and just-in-time access</h2><p class="intro">Deny by default. Access granted only by explicit, time-bound policy.</p></div>
       <div class="feature-body">
       <ul class="ticks">
         <li>Deny by default</li>
@@ -223,7 +223,7 @@
     </div>
 
     <div class="feature" id="identity">
-      <div><span class="tag">Identity</span><h2>Sign-in and directories</h2><p class="intro">Use the accounts your people already have.</p></div>
+      <div><span class="tag">Identity</span><h2>Sign-in and directories</h2><p class="intro">Integrated with your existing directories and identity providers.</p></div>
       <div class="feature-body">
       <ul class="ticks">
         <li>Any number of Active Directory and LDAP domains, with guided setup</li>
@@ -247,7 +247,7 @@
     </div>
 
     <div class="feature" id="onboarding">
-      <div><span class="tag">Onboarding</span><h2>Discovery and bulk import</h2><p class="intro">Bring hundreds of servers and accounts in at once.</p></div>
+      <div><span class="tag">Onboarding</span><h2>Discovery and bulk import</h2><p class="intro">Onboard hundreds of servers and accounts in a single operation.</p></div>
       <div class="feature-body">
       <ul class="ticks">
         <li>Find computers in Active Directory, or scan address ranges, and add them as RDP or SSH servers</li>
@@ -269,7 +269,7 @@
     </div>
 
     <div class="feature" id="api">
-      <div><span class="tag">Automation</span><h2>Credential API</h2><p class="intro">For scanners, pipelines and scripts.</p></div>
+      <div><span class="tag">Automation</span><h2>Credential API</h2><p class="intro">Secure credential retrieval for scanners, pipelines and scripts, without hard-coded passwords.</p></div>
       <div class="feature-body">
       <ul class="ticks">
         <li>Applications fetch a password over HTTPS when they need it, so rotation never breaks them</li>
@@ -292,7 +292,7 @@
     </div>
 
     <div class="feature" id="apps">
-      <div><span class="tag">Applications</span><h2>Application access (RemoteApp)</h2><p class="intro">Give access to a program, not a whole desktop.</p></div>
+      <div><span class="tag">Applications</span><h2>Application access (RemoteApp)</h2><p class="intro">Access to a specific application, not an entire desktop.</p></div>
       <div class="feature-body">
       <ul class="ticks">
         <li>Published programs on a Windows RDS server open as one window in the browser</li>
@@ -313,7 +313,7 @@
     </div>
 
     <div class="feature" id="operations">
-      <div><span class="tag">Operations</span><h2>Availability, backup and updates</h2><p class="intro">Built to run unattended.</p></div>
+      <div><span class="tag">Operations</span><h2>Availability, backup and updates</h2><p class="intro">Engineered for continuous, unattended operation.</p></div>
       <div class="feature-body">
       <ul class="ticks">
         <li>Automatic failover: primary, warm standby and a witness, with a virtual address that moves in about 45 seconds</li>
@@ -343,16 +343,16 @@
 </section>
 
 <section class="closing">
-  <h2>Want to see it running?</h2>
-  <p>We'll set up a trial appliance with you and walk through these features on your own systems.</p>
-  <a class="btn primary" href="contact.html">Request a trial</a>
+  <h2>See the platform in action</h2>
+  <p>Our team will demonstrate these capabilities against your own systems, during a guided demonstration or a 30-day evaluation.</p>
+  <a class="btn primary" href="contact.html">Request a demo</a>
 </section>
 </main>
 <footer class="foot">
-  <div class="foot-brand"><span class="logo"><svg width="18" height="18" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M12 2l8 3v6c0 5.2-3.4 9.9-8 11-4.6-1.1-8-5.8-8-11V5z"/></svg></span><span>Vaultgate<small>Self-hosted privileged access by Cnova</small></span></div>
-  <nav aria-label="Footer"><a href="./">Overview</a> · <a href="features.html">Features</a> · <a href="specs.html">Specs</a> · <a href="workflow.html">Workflow</a> · <a href="platforms.html">Platforms</a> · <a href="security.html">Security</a> · <a href="compliance.html">Compliance</a> · <a href="deployment.html">Deployment</a> · <a href="faq.html">FAQ</a> · <a href="docs.html">Docs</a> · <a href="releases.html">Releases</a> · <a href="contact.html">Contact</a></nav>
+  <div class="foot-brand"><span class="logo"><svg width="18" height="18" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M12 2l8 3v6c0 5.2-3.4 9.9-8 11-4.6-1.1-8-5.8-8-11V5z"/></svg></span><span>Vaultgate<small>Privileged access management by Cnova</small></span></div>
+  <nav aria-label="Footer"><a href="./">Overview</a> · <a href="features.html">Features</a> · <a href="specs.html">Specs</a> · <a href="workflow.html">Workflow</a> · <a href="platforms.html">Platforms</a> · <a href="security.html">Security</a> · <a href="compliance.html">Compliance</a> · <a href="deployment.html">Deployment</a> · <a href="faq.html">FAQ</a> · <a href="docs.html">Knowledge Base</a> · <a href="releases.html">Releases</a> · <a href="contact.html">Contact</a></nav>
   <span class="copy">© 2026 Cnova</span>
 </footer>
-<script src="site.js?v=e6ea6293a1" defer></script>
+<script src="site.js?v=286affa1ef" defer></script>
 </body>
 </html>

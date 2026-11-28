@@ -14,13 +14,13 @@ form?.addEventListener("submit", (e) => {
     `Name: ${f.get("name")}`,
     `Company: ${f.get("company")}`,
     `Work email: ${f.get("email")}`,
-    `Servers and devices to manage: ${f.get("size")}`,
-    `How to run it: ${f.get("deploy")}`,
+    `Servers and devices in scope: ${f.get("size")}`,
+    `Preferred deployment: ${f.get("deploy")}`,
     "",
     String(f.get("message") || ""),
   ];
   const to = form.dataset.to;
-  location.href = `mailto:${to}?subject=${encodeURIComponent("Vaultgate trial: " + f.get("company"))}&body=${encodeURIComponent(lines.join("\n"))}`;
+  location.href = `mailto:${to}?subject=${encodeURIComponent("Vaultgate enquiry: " + f.get("company"))}&body=${encodeURIComponent(lines.join("\n"))}`;
 });
 
 // Knowledge base: filter articles as you type, and highlight the section being read.

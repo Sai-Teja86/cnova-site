@@ -3,22 +3,22 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Vaultgate · Privileged access, kept under lock</title>
-<meta name="description" content="Vaultgate is a self-hosted privileged access platform: a credential vault, automatic password rotation, brokered and recorded SSH, RDP and VNC sessions, and a tamper-evident audit trail.">
-<meta property="og:title" content="Vaultgate · Privileged access, kept under lock">
-<meta property="og:description" content="Vaultgate is a self-hosted privileged access platform: a credential vault, automatic password rotation, brokered and recorded SSH, RDP and VNC sessions, and a tamper-evident audit trail.">
+<title>Vaultgate · Privileged access management and privileged remote access</title>
+<meta name="description" content="Vaultgate is a privileged access management platform, on-premises or as Vaultgate Cloud: credential vaulting, automated rotation, brokered and recorded SSH, RDP and VNC sessions, and a tamper-evident audit trail.">
+<meta property="og:title" content="Vaultgate · Privileged access management and privileged remote access">
+<meta property="og:description" content="Vaultgate is a privileged access management platform, on-premises or as Vaultgate Cloud: credential vaulting, automated rotation, brokered and recorded SSH, RDP and VNC sessions, and a tamper-evident audit trail.">
 <meta property="og:url" content="https://cnova.in/">
 <meta property="og:type" content="website">
 <link rel="canonical" href="https://cnova.in/">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230f766e'/%3E%3Cpath d='M16 6l8 3v6c0 5-3.4 9.3-8 11-4.6-1.7-8-6-8-11V9z' fill='white'/%3E%3C/svg%3E">
-<link rel="stylesheet" href="style.css?v=cf6f45c3c5">
+<link rel="stylesheet" href="style.css?v=530463ca97">
 </head>
 <body>
 <header class="top">
   <a class="brand" href="./" aria-label="Vaultgate home"><span class="logo"><svg width="18" height="18" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M12 2l8 3v6c0 5.2-3.4 9.9-8 11-4.6-1.1-8-5.8-8-11V5z"/></svg></span><span class="brand-text">Vaultgate<small>by Cnova</small></span></a>
   <button class="menu-btn" type="button" aria-label="Menu" aria-expanded="false" aria-controls="nav"><span></span><span></span><span></span></button>
-  <nav class="links" id="nav" aria-label="Pages"><a href="./" aria-current="page">Overview</a><a href="features.html">Features</a><a href="specs.html">Specs</a><a href="workflow.html">Workflow</a><a href="platforms.html">Platforms</a><a href="security.html">Security</a><a href="compliance.html">Compliance</a><a href="deployment.html">Deployment</a><a href="faq.html">FAQ</a><a href="docs.html">Docs</a><a href="releases.html">Releases</a><a class="nav-cta" href="contact.html">Request a trial</a></nav>
-  <a class="btn primary small cta-top" href="contact.html">Request a trial</a>
+  <nav class="links" id="nav" aria-label="Pages"><a href="./" aria-current="page">Overview</a><a href="features.html">Features</a><a href="specs.html">Specs</a><a href="workflow.html">Workflow</a><a href="platforms.html">Platforms</a><a href="security.html">Security</a><a href="compliance.html">Compliance</a><a href="deployment.html">Deployment</a><a href="faq.html">FAQ</a><a href="docs.html">Knowledge Base</a><a href="releases.html">Releases</a><a class="nav-cta" href="contact.html">Request a demo</a></nav>
+  <a class="btn primary small cta-top" href="contact.html">Request a demo</a>
 </header>
 <main>
 <section class="hero">
@@ -26,55 +26,56 @@
   <div class="orb orb-b" aria-hidden="true"></div>
   <div class="hero-copy">
     <p class="eyebrow">Privileged access management · Privileged remote access</p>
-    <h1>Privileged access, <span class="shine">kept under lock.</span></h1>
-    <p class="lead">Vaultgate holds the passwords for your servers, databases, network devices and applications. It opens every session through a gateway, records it, and changes the passwords on its own. Your people get the access they need without ever seeing a password.</p>
+    <h1>Control every privileged session. <span class="shine">Prove every action.</span></h1>
+    <p class="lead">Vaultgate secures the credentials that run your infrastructure. It vaults and rotates privileged passwords, brokers and records every administrative session, and gives auditors tamper-evident proof of who accessed what, when and why. Engineers get the access they need without ever handling a password.</p>
     <div class="cta">
-      <a class="btn primary" href="contact.html">Request a trial</a>
-      <a class="btn ghost" href="features.html">Explore features</a>
+      <a class="btn primary" href="contact.html">Request a demo</a>
+      <a class="btn ghost" href="features.html">Explore the platform</a>
     </div>
     <ul class="facts">
-      <li><b>Self-hosted or cloud:</b> on your own VM or server with no cloud service in the path, or hosted for you in India as <a href="deployment.html#cloud">Vaultgate Cloud</a></li>
-      <li><b>One installer</b> for VMware, Hyper-V, Proxmox, KVM, Nutanix AHV or bare metal</li>
+      <li><b>Your choice of deployment:</b> a self-hosted appliance in your data centre, or <a href="deployment.html#cloud">Vaultgate Cloud</a>, a dedicated instance hosted in India</li>
+      <li><b>Agentless:</b> no software on target servers or user devices</li>
+      <li><b>Mapped to Indian regulation:</b> CERT-In, DPDP Act, RBI, SEBI and IRDAI</li>
     </ul>
   </div>
   <div class="demo" aria-label="Example of a password rotation">
     <div class="demo-head"><span></span><span></span><span></span> Rotation log</div>
     <div class="line" style="--d:1">Rotating <b>svc_app</b> on <b>prod-db-01</b></div>
     <div class="line" style="--d:2">New password stored as version 2</div>
-    <div class="line" style="--d:3">Signing in with the new password…</div>
-    <div class="line ok" style="--d:4">✓ Verified. The old password no longer works.</div>
+    <div class="line" style="--d:3">Verifying sign-in with the new password…</div>
+    <div class="line ok" style="--d:4">✓ Verified. The previous password is revoked.</div>
   </div>
 </section>
 
 <section class="band">
   <div class="wrap">
-    <h2>The problem Vaultgate solves</h2>
+    <h2>Privileged credentials are your largest unmanaged risk</h2>
     <div class="grid two">
       <div>
-        <p class="sub" style="margin-bottom:16px">Administrator and service passwords are the keys to every system you run. In most companies they live in spreadsheets, chat messages and people's heads. They rarely change, they are shared between people, and nobody can say who used them or what was done.</p>
+        <p class="sub" style="margin-bottom:16px">Root, Administrator, database and network device credentials grant unrestricted control of critical systems. In most organisations they are shared between teams and vendors, rarely changed, and stored in spreadsheets, tickets and chat. When an incident occurs, there is no reliable record of who used them or what was done.</p>
       </div>
       <div>
-        <p class="sub" style="margin-bottom:16px">Vaultgate puts those passwords in one encrypted vault, changes them automatically, and lets people use them without seeing them. Every session goes through the gateway, is checked against policy, recorded, and written to an audit trail that shows any tampering.</p>
+        <p class="sub" style="margin-bottom:16px">Vaultgate places every privileged credential in an encrypted vault, rotates it automatically and injects it into sessions so it is never disclosed. Each session is authorised by policy, recorded in full, and written to a cryptographically chained audit trail that exposes any alteration.</p>
       </div>
     </div>
     <div class="stats">
-      <div class="stat"><b>0</b><span>passwords shown to users in brokered sessions</span></div>
+      <div class="stat"><b>Zero</b><span>credential disclosure in brokered sessions</span></div>
       <div class="stat"><b>100%</b><span>of brokered sessions recorded and sealed</span></div>
-      <div class="stat"><b>14</b><span>server, database and device types with built-in rotation, plus your own</span></div>
-      <div class="stat"><b>~45 s</b><span>to move to the standby when the primary fails</span></div>
+      <div class="stat"><b>14</b><span>platforms with built-in rotation, plus custom templates</span></div>
+      <div class="stat"><b>~45 s</b><span>automatic failover to a warm standby</span></div>
     </div>
   </div>
 </section>
 
 <section class="band alt">
   <div class="wrap">
-    <h2>One platform, four jobs</h2>
-    <p class="sub">Vaultgate covers both privileged access management (PAM) and privileged remote access (PRA).</p>
+    <h2>One platform for PAM and PRA</h2>
+    <p class="sub">Privileged access management and privileged remote access in a single product, with one policy model and one audit trail.</p>
     <div class="grid">
-      <a class="card" href="features.html#vault"><div class="ico">🔐</div><h3>Vault the credentials</h3><p>Passwords and keys sealed with AES-256-GCM, with every version kept and every reveal audited.</p><span class="more">Vault and checkout →</span></a>
-      <a class="card" href="features.html#rotation"><div class="ico">🔄</div><h3>Rotate them</h3><p>Changed on a schedule or after each use, on servers, databases and network devices, and checked by signing in.</p><span class="more">Password rotation →</span></a>
-      <a class="card" href="features.html#sessions"><div class="ico">🖥️</div><h3>Broker every session</h3><p>SSH, RDP, VNC and published applications in the browser, or through native <code>ssh</code>, <code>scp</code> and <code>sftp</code>.</p><span class="more">Brokered sessions →</span></a>
-      <a class="card" href="features.html#audit"><div class="ico">📜</div><h3>Prove what happened</h3><p>Recordings, searchable commands, live monitoring and a tamper-evident audit trail with reports. Recordings stay sealed, and leave the appliance only if you allow it.</p><span class="more">Recording and audit →</span></a>
+      <a class="card" href="features.html#vault"><div class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3M12 14v3"/></svg></div><h3>Credential vault</h3><p>Passwords and SSH keys sealed with AES-256-GCM envelope encryption, with full version history and audited checkout.</p><span class="more">Vault and checkout →</span></a>
+      <a class="card" href="features.html#rotation"><div class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M20 11a8 8 0 0 0-14.3-4.9L4 8M4 4v4h4M4 13a8 8 0 0 0 14.3 4.9L20 16M20 20v-4h-4"/></svg></div><h3>Automated rotation</h3><p>Scheduled and post-use rotation across servers, databases and network devices, each change verified by a live sign-in.</p><span class="more">Password rotation →</span></a>
+      <a class="card" href="features.html#sessions"><div class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M7 9l3 2.5L7 14M12 14h5M8 21h8"/></svg></div><h3>Brokered sessions</h3><p>SSH, RDP, VNC and RemoteApp in the browser, or native <code>ssh</code>, <code>scp</code> and <code>sftp</code>, with credentials injected by the gateway.</p><span class="more">Brokered sessions →</span></a>
+      <a class="card" href="features.html#audit"><div class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3l7 3v5c0 4.6-3 8.7-7 10-4-1.3-7-5.4-7-10V6z"/><path d="M9 12l2 2 4-4"/></svg></div><h3>Recording and audit</h3><p>Session recordings, command search, live monitoring and a tamper-evident audit trail, with reports and SIEM forwarding.</p><span class="more">Recording and audit →</span></a>
     </div>
   </div>
 </section>
@@ -82,40 +83,51 @@
 <section class="band">
   <div class="wrap">
     <h2>How it works</h2>
-    <p class="sub">Users never hold the password. Vaultgate signs in for them and watches the whole session.</p>
+    <p class="sub">Users authenticate to Vaultgate, never to the target. The gateway authorises the request, signs in on the user's behalf and records the session end to end.</p>
     <div class="flow" aria-label="User to Vaultgate to target">
-      <div class="node">User<small>browser or ssh client</small></div>
+      <div class="node">User<small>browser or SSH client</small></div>
       <div class="arrow"></div>
       <div class="node strong">Vaultgate<small>policy · vault · recorder</small></div>
       <div class="arrow"></div>
       <div class="node">Target<small>server · database · device</small></div>
     </div>
-    <p style="text-align:center;margin-top:28px"><a class="btn line" href="workflow.html">See the workflows step by step</a></p>
+    <p style="text-align:center;margin-top:28px"><a class="btn line" href="workflow.html">View the workflows</a></p>
   </div>
 </section>
 
 <section class="band alt">
   <div class="wrap">
-    <h2>Who it is for</h2>
+    <h2>Deployed your way</h2>
+    <div class="grid two">
+      <div class="card"><h3>On-premises appliance</h3><p>A hardened appliance installed from a single ISO on VMware, Hyper-V, Proxmox, KVM, Nutanix AHV or bare metal. Credentials, recordings and audit data never leave your network, and the appliance operates fully offline when required.</p></div>
+      <div class="card"><h3>Vaultgate Cloud <small>early access</small></h3><p>A dedicated Vaultgate instance operated by Cnova in India. Licensing, updates, backups and recovery are managed for you, and an outbound-only connector reaches your networks with no inbound firewall changes.</p></div>
+    </div>
+    <p style="margin-top:20px"><a href="deployment.html">Compare deployment options →</a></p>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap">
+    <h2>Built for the teams accountable for access</h2>
     <div class="grid three">
-      <div class="card"><h3>IT and infrastructure teams</h3><p>Stop sharing root and Administrator passwords. Give each engineer the servers they need, only when they need them.</p></div>
-      <div class="card"><h3>Security and compliance</h3><p>Show auditors who reached which system, when, why, and what they typed, with recordings that can't be altered unnoticed. <a href="compliance.html">Built for CERT-In, DPDP, RBI and SEBI expectations</a>.</p></div>
-      <div class="card"><h3>Vendors and contractors</h3><p>Let outside staff work on your systems through the browser, for a set time, with approval and full recording.</p></div>
+      <div class="card"><h3>Infrastructure and operations</h3><p>Retire shared root and Administrator passwords. Grant each engineer access to the systems they support, for the time they need it, with approval where required.</p></div>
+      <div class="card"><h3>Security and compliance</h3><p>Give auditors complete, verifiable evidence of privileged activity: who connected, when, under which approval, and every command executed. <a href="compliance.html">Mapped to CERT-In, DPDP, RBI and SEBI</a>.</p></div>
+      <div class="card"><h3>Third-party access</h3><p>Provide vendors and contractors with time-bound, approved, fully recorded browser access, with no VPN accounts and no shared credentials.</p></div>
     </div>
   </div>
 </section>
 
 <section class="closing">
-  <h2>See Vaultgate on your own network</h2>
-  <p>Ask for a 30-day trial. We'll send the installer and help you set it up.</p>
-  <a class="btn primary" href="contact.html">Request a trial</a>
+  <h2>See Vaultgate in your environment</h2>
+  <p>Arrange a guided demonstration or a 30-day evaluation, on your own infrastructure or on Vaultgate Cloud.</p>
+  <a class="btn primary" href="contact.html">Request a demo</a>
 </section>
 </main>
 <footer class="foot">
-  <div class="foot-brand"><span class="logo"><svg width="18" height="18" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M12 2l8 3v6c0 5.2-3.4 9.9-8 11-4.6-1.1-8-5.8-8-11V5z"/></svg></span><span>Vaultgate<small>Self-hosted privileged access by Cnova</small></span></div>
-  <nav aria-label="Footer"><a href="./">Overview</a> · <a href="features.html">Features</a> · <a href="specs.html">Specs</a> · <a href="workflow.html">Workflow</a> · <a href="platforms.html">Platforms</a> · <a href="security.html">Security</a> · <a href="compliance.html">Compliance</a> · <a href="deployment.html">Deployment</a> · <a href="faq.html">FAQ</a> · <a href="docs.html">Docs</a> · <a href="releases.html">Releases</a> · <a href="contact.html">Contact</a></nav>
+  <div class="foot-brand"><span class="logo"><svg width="18" height="18" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M12 2l8 3v6c0 5.2-3.4 9.9-8 11-4.6-1.1-8-5.8-8-11V5z"/></svg></span><span>Vaultgate<small>Privileged access management by Cnova</small></span></div>
+  <nav aria-label="Footer"><a href="./">Overview</a> · <a href="features.html">Features</a> · <a href="specs.html">Specs</a> · <a href="workflow.html">Workflow</a> · <a href="platforms.html">Platforms</a> · <a href="security.html">Security</a> · <a href="compliance.html">Compliance</a> · <a href="deployment.html">Deployment</a> · <a href="faq.html">FAQ</a> · <a href="docs.html">Knowledge Base</a> · <a href="releases.html">Releases</a> · <a href="contact.html">Contact</a></nav>
   <span class="copy">© 2026 Cnova</span>
 </footer>
-<script src="site.js?v=e6ea6293a1" defer></script>
+<script src="site.js?v=286affa1ef" defer></script>
 </body>
 </html>

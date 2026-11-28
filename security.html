@@ -11,31 +11,31 @@
 <meta property="og:type" content="website">
 <link rel="canonical" href="https://cnova.in/security.html">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230f766e'/%3E%3Cpath d='M16 6l8 3v6c0 5-3.4 9.3-8 11-4.6-1.7-8-6-8-11V9z' fill='white'/%3E%3C/svg%3E">
-<link rel="stylesheet" href="style.css?v=cf6f45c3c5">
+<link rel="stylesheet" href="style.css?v=530463ca97">
 </head>
 <body>
 <header class="top">
   <a class="brand" href="./" aria-label="Vaultgate home"><span class="logo"><svg width="18" height="18" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M12 2l8 3v6c0 5.2-3.4 9.9-8 11-4.6-1.1-8-5.8-8-11V5z"/></svg></span><span class="brand-text">Vaultgate<small>by Cnova</small></span></a>
   <button class="menu-btn" type="button" aria-label="Menu" aria-expanded="false" aria-controls="nav"><span></span><span></span><span></span></button>
-  <nav class="links" id="nav" aria-label="Pages"><a href="./">Overview</a><a href="features.html">Features</a><a href="specs.html">Specs</a><a href="workflow.html">Workflow</a><a href="platforms.html">Platforms</a><a href="security.html" aria-current="page">Security</a><a href="compliance.html">Compliance</a><a href="deployment.html">Deployment</a><a href="faq.html">FAQ</a><a href="docs.html">Docs</a><a href="releases.html">Releases</a><a class="nav-cta" href="contact.html">Request a trial</a></nav>
-  <a class="btn primary small cta-top" href="contact.html">Request a trial</a>
+  <nav class="links" id="nav" aria-label="Pages"><a href="./">Overview</a><a href="features.html">Features</a><a href="specs.html">Specs</a><a href="workflow.html">Workflow</a><a href="platforms.html">Platforms</a><a href="security.html" aria-current="page">Security</a><a href="compliance.html">Compliance</a><a href="deployment.html">Deployment</a><a href="faq.html">FAQ</a><a href="docs.html">Knowledge Base</a><a href="releases.html">Releases</a><a class="nav-cta" href="contact.html">Request a demo</a></nav>
+  <a class="btn primary small cta-top" href="contact.html">Request a demo</a>
 </header>
 <main>
 <section class="head">
   <div class="orb orb-a" aria-hidden="true"></div>
   <p class="eyebrow">Security architecture</p>
-  <h1>How Vaultgate protects the keys to everything</h1>
-  <p class="lead">A privileged access platform holds your most sensitive secrets, so it is built to be hard to break into and easy to check.</p>
+  <h1>Security architecture</h1>
+  <p class="lead">A privileged access platform holds the most sensitive secrets in your organisation. Vaultgate is engineered on defence in depth: credentials encrypted individually, sessions isolated from users, evidence protected against alteration, and an appliance hardened from the operating system up.</p>
 </section>
 
 <section class="band">
   <div class="wrap">
     <h2>Protecting credentials</h2>
     <div class="grid two">
-      <div class="card"><div class="ico">🔑</div><h3>Envelope encryption</h3><p>Each credential is sealed with AES-256-GCM under its own data key. Data keys are wrapped by a master key that each appliance generates on first start. A copy of the database alone reveals nothing.</p></div>
-      <div class="card"><div class="ico">🧷</div><h3>Bound to its record</h3><p>Every ciphertext is bound to the record it belongs to, so a secret moved onto another account fails to decrypt.</p></div>
-      <div class="card"><div class="ico">🙈</div><h3>Credential injection</h3><p>In brokered sessions the password goes from the vault to the server through the gateway. It never reaches the user's browser or computer.</p></div>
-      <div class="card"><div class="ico">🛡️</div><h3>Control accounts kept apart</h3><p>Administrator logins used for rotation are visible to administrators only, never offered to users, and never handed out through the API.</p></div>
+      <div class="card"><div class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="8" cy="15" r="4"/><path d="M11 12l9-9M16 7l3 3M14 9l2 2"/></svg></div><h3>Envelope encryption</h3><p>Each credential is encrypted with AES-256-GCM under its own data key, which is in turn wrapped by a master key unique to each appliance. A copy of the database alone discloses nothing.</p></div>
+      <div class="card"><div class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg></div><h3>Record binding</h3><p>Every ciphertext is cryptographically bound to the record it belongs to. A secret transplanted onto another account fails to decrypt.</p></div>
+      <div class="card"><div class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 3l18 18M10.6 6.1A9.8 9.8 0 0 1 12 6c5 0 8.5 4 9.5 6a13 13 0 0 1-2.4 3.2M6.6 6.6C4.6 7.9 3.2 9.8 2.5 12c1 2 4.5 6 9.5 6 1.7 0 3.2-.4 4.5-1.1M9.9 9.9a3 3 0 0 0 4.2 4.2"/></svg></div><h3>Credential injection</h3><p>In brokered sessions the credential travels from the vault to the target through the gateway. It never reaches the user's browser or device.</p></div>
+      <div class="card"><div class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3l7 3v5c0 4.6-3 8.7-7 10-4-1.3-7-5.4-7-10V6z"/><path d="M12 8v5M12 16h.01"/></svg></div><h3>Segregated control accounts</h3><p>The privileged logins used for rotation are visible to administrators only. They are never granted to users and never released through the API.</p></div>
     </div>
   </div>
 </section>
@@ -44,10 +44,10 @@
   <div class="wrap">
     <h2>Protecting sessions</h2>
     <div class="grid two">
-      <div class="card"><h3>Pinned host keys</h3><p>A server's SSH key is pinned on first use. If it changes, connections stop and the event is logged until an administrator checks it, which blocks interception.</p></div>
+      <div class="card"><h3>Pinned host keys</h3><p>Each server's SSH host key is pinned on first use. A changed key blocks the connection and raises an audit event until an administrator verifies it, preventing interception.</p></div>
       <div class="card"><h3>Certificate checks</h3><p>RDP certificates are validated by default. The RemoteApp launcher talks to Vaultgate over HTTPS pinned to the appliance's certificate.</p></div>
       <div class="card"><h3>Single-use tickets</h3><p>Browser sessions open with short-lived, single-use tickets, and the policy is checked again at the moment of connection.</p></div>
-      <div class="card"><h3>Read-only monitoring</h3><p>People watching a live session can't type or click into it: their keyboard and mouse input is dropped.</p></div>
+      <div class="card"><h3>Read-only monitoring</h3><p>Observers of a live session cannot interact with it: their keyboard and mouse input is discarded at the gateway.</p></div>
     </div>
   </div>
 </section>
@@ -56,10 +56,10 @@
   <div class="wrap">
     <h2>Protecting the evidence</h2>
     <div class="grid two">
-      <div class="card"><h3>Chained audit trail</h3><p>Every event is linked to the one before it with HMAC-SHA256. Editing or deleting an entry breaks the chain, and the check is one click. Export it as CSV for your SIEM or archive as well.</p></div>
+      <div class="card"><h3>Chained audit trail</h3><p>Every event is chained to its predecessor with HMAC-SHA256. Altering, deleting or reordering any entry breaks the chain, and integrity is verified in one step. Events are also forwarded to your SIEM as they occur.</p></div>
       <div class="card"><h3>Sealed recordings</h3><p>Each recording's SHA-256 is written into the audit trail when the session ends, and checked every time it is replayed.</p></div>
-      <div class="card"><h3>File contents kept out</h3><p>Transferred files are logged by name, size and hash, and their contents are kept out of the recordings.</p></div>
-      <div class="card"><h3>Never run blind</h3><p>If the disk is close to full, new sessions are refused rather than run without a recording.</p></div>
+      <div class="card"><h3>File transfers logged, not stored</h3><p>Transferred files are recorded by name, size and SHA-256 hash. Their contents are excluded from recordings.</p></div>
+      <div class="card"><h3>No unrecorded sessions</h3><p>When recording storage approaches capacity, new sessions are refused rather than permitted without a recording.</p></div>
     </div>
   </div>
 </section>
@@ -86,16 +86,16 @@
 </section>
 
 <section class="closing">
-  <h2>Questions from your security team?</h2>
-  <p>We're happy to go through the design in detail.</p>
-  <a class="btn primary" href="contact.html">Contact us</a>
+  <h2>Security review</h2>
+  <p>Our engineers will take your security team through the architecture, cryptography and hardening in detail, and support your vendor risk assessment.</p>
+  <a class="btn primary" href="contact.html">Arrange a review</a>
 </section>
 </main>
 <footer class="foot">
-  <div class="foot-brand"><span class="logo"><svg width="18" height="18" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M12 2l8 3v6c0 5.2-3.4 9.9-8 11-4.6-1.1-8-5.8-8-11V5z"/></svg></span><span>Vaultgate<small>Self-hosted privileged access by Cnova</small></span></div>
-  <nav aria-label="Footer"><a href="./">Overview</a> · <a href="features.html">Features</a> · <a href="specs.html">Specs</a> · <a href="workflow.html">Workflow</a> · <a href="platforms.html">Platforms</a> · <a href="security.html">Security</a> · <a href="compliance.html">Compliance</a> · <a href="deployment.html">Deployment</a> · <a href="faq.html">FAQ</a> · <a href="docs.html">Docs</a> · <a href="releases.html">Releases</a> · <a href="contact.html">Contact</a></nav>
+  <div class="foot-brand"><span class="logo"><svg width="18" height="18" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M12 2l8 3v6c0 5.2-3.4 9.9-8 11-4.6-1.1-8-5.8-8-11V5z"/></svg></span><span>Vaultgate<small>Privileged access management by Cnova</small></span></div>
+  <nav aria-label="Footer"><a href="./">Overview</a> · <a href="features.html">Features</a> · <a href="specs.html">Specs</a> · <a href="workflow.html">Workflow</a> · <a href="platforms.html">Platforms</a> · <a href="security.html">Security</a> · <a href="compliance.html">Compliance</a> · <a href="deployment.html">Deployment</a> · <a href="faq.html">FAQ</a> · <a href="docs.html">Knowledge Base</a> · <a href="releases.html">Releases</a> · <a href="contact.html">Contact</a></nav>
   <span class="copy">© 2026 Cnova</span>
 </footer>
-<script src="site.js?v=e6ea6293a1" defer></script>
+<script src="site.js?v=286affa1ef" defer></script>
 </body>
 </html>
