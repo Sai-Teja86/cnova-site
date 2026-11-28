@@ -15,6 +15,7 @@ form?.addEventListener("submit", (e) => {
     `Company: ${f.get("company")}`,
     `Work email: ${f.get("email")}`,
     `Servers and devices to manage: ${f.get("size")}`,
+    `How to run it: ${f.get("deploy")}`,
     "",
     String(f.get("message") || ""),
   ];

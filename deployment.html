@@ -11,7 +11,7 @@
 <meta property="og:type" content="website">
 <link rel="canonical" href="https://cnova.in/deployment.html">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230f766e'/%3E%3Cpath d='M16 6l8 3v6c0 5-3.4 9.3-8 11-4.6-1.7-8-6-8-11V9z' fill='white'/%3E%3C/svg%3E">
-<link rel="stylesheet" href="style.css?v=53ab4f30e5">
+<link rel="stylesheet" href="style.css?v=cf6f45c3c5">
 </head>
 <body>
 <header class="top">
@@ -25,13 +25,24 @@
   <div class="orb orb-a" aria-hidden="true"></div>
   <p class="eyebrow">Deployment</p>
   <h1>Up and running in an afternoon</h1>
-  <p class="lead">Vaultgate ships as a single installer that turns a VM or server into a ready appliance. No internet is needed to install it.</p>
+  <p class="lead">Run Vaultgate on your own VM or server, from a single installer that needs no internet. Or let us host it for you in India, as Vaultgate Cloud.</p>
+</section>
+
+<section class="band">
+  <div class="wrap">
+    <h2>Two ways to run Vaultgate</h2>
+    <p class="sub">The same product, with the same features, either way.</p>
+    <div class="grid two">
+      <div class="card"><h3>On-premises appliance</h3><p>You install Vaultgate on your own hypervisor or hardware, in your own data centre. Credentials, recordings and the audit trail never leave your network, and it can run with no internet at all. Your team runs updates, backups and failover from the appliance console.</p></div>
+      <div class="card"><h3>Vaultgate Cloud <small>early access</small></h3><p>We run Vaultgate for you on a server dedicated to your organization, in India. You get a web address and make your own administrator; we never know your password. We look after the license, updates, backups and recovery. A small connector links your networks, with nothing opened inbound.</p></div>
+    </div>
+  </div>
 </section>
 
 <section class="band">
   <div class="wrap split">
     <div>
-      <h2>Installation</h2>
+      <h2>On-premises installation</h2>
       <ol class="plain">
         <li><b>Boot the installer</b> on a VM or server and choose <i>Install</i>. It runs unattended and needs no internet.</li>
         <li><b>Read the address</b> and one-time setup code on the appliance's screen. Set the network, host name and time there if needed.</li>
@@ -88,9 +99,36 @@
   </div>
 </section>
 
+<section class="band" id="cloud">
+  <div class="wrap split">
+    <div>
+      <h2>Vaultgate Cloud</h2>
+      <ol class="plain">
+        <li><b>We set up your Vaultgate</b> on its own server in AWS's Hyderabad region, with its own database and encryption keys. Nothing is shared with other customers.</li>
+        <li><b>You receive a web address</b> and a one-time setup code, and create your first administrator, with multi-factor sign-in on by default.</li>
+        <li><b>Add a connector</b> for each office or data centre: a small program on one Windows or Linux machine there. Install it with the Windows program from your Vaultgate, or a one-line command on Windows or Linux.</li>
+        <li><b>Add your directory</b>, servers and accounts, and write your first policies, as on-premises.</li>
+      </ol>
+      <p class="sub" style="margin-top:14px">The connector only connects out, over an encrypted tunnel. It reaches only the networks you choose when you make it, never the machine it runs on, and stops at once when you remove it in Vaultgate.</p>
+    </div>
+    <div class="spec">
+      <h3>What we run for you</h3>
+      <dl>
+        <dt>License</dt><dd>Issued and renewed by us; no keys to handle</dd>
+        <dt>Updates</dt><dd>Signed releases, installed by us</dd>
+        <dt>Backups</dt><dd>Encrypted, every night</dd>
+        <dt>Disk snapshots</dt><dd>Every night, last 7 kept</dd>
+        <dt>Hardware failure</dt><dd>Restarts on other hardware automatically, in minutes, with nothing lost</dd>
+        <dt>Connector ports</dt><dd>Outbound 51820/udp and 8444/tcp only</dd>
+      </dl>
+    </div>
+  </div>
+</section>
+
 <section class="band alt">
   <div class="wrap">
     <h2>Running it</h2>
+    <p class="sub">On an on-premises appliance, your team does these from the appliance console. On Vaultgate Cloud, we do them for you.</p>
     <div class="grid three">
       <div class="card"><h3>Failover</h3><p>A primary, a warm standby and a small witness appliance. Users connect to a virtual address that moves to the standby about 45 seconds after the primary fails.</p></div>
       <div class="card"><h3>Backup and restore</h3><p>Encrypted backups of the database, keys and, optionally, recordings. Restore onto a fresh appliance from the setup wizard.</p></div>
@@ -113,6 +151,6 @@
   <nav aria-label="Footer"><a href="./">Overview</a> · <a href="features.html">Features</a> · <a href="specs.html">Specs</a> · <a href="workflow.html">Workflow</a> · <a href="platforms.html">Platforms</a> · <a href="security.html">Security</a> · <a href="compliance.html">Compliance</a> · <a href="deployment.html">Deployment</a> · <a href="faq.html">FAQ</a> · <a href="docs.html">Docs</a> · <a href="releases.html">Releases</a> · <a href="contact.html">Contact</a></nav>
   <span class="copy">© 2026 Cnova</span>
 </footer>
-<script src="site.js?v=9830f1c2a0" defer></script>
+<script src="site.js?v=e6ea6293a1" defer></script>
 </body>
 </html>

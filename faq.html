@@ -11,7 +11,7 @@
 <meta property="og:type" content="website">
 <link rel="canonical" href="https://cnova.in/faq.html">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230f766e'/%3E%3Cpath d='M16 6l8 3v6c0 5-3.4 9.3-8 11-4.6-1.7-8-6-8-11V9z' fill='white'/%3E%3C/svg%3E">
-<link rel="stylesheet" href="style.css?v=53ab4f30e5">
+<link rel="stylesheet" href="style.css?v=cf6f45c3c5">
 </head>
 <body>
 <header class="top">
@@ -33,7 +33,11 @@
     <details open><summary>What is privileged access management?</summary>
       <p>Privileged accounts, such as root, Administrator, database owners and device admins, can change anything on a system. Privileged access management keeps their passwords in a vault, changes them regularly, controls who may use them, and records what is done with them.</p></details>
     <details><summary>Does Vaultgate run in the cloud?</summary>
-      <p>No. Vaultgate is self-hosted: you install it on your own VM or server, and your passwords and recordings never leave your network. The only outbound call it needs is a daily license check-in, and it keeps working for 30 days without one.</p></details>
+      <p>Either way, as you choose. <b>On-premises</b>, you install it on your own VM or server, and your passwords and recordings never leave your network. The only outbound call it needs is a daily license check-in, and it keeps working for 30 days without one. <b>Vaultgate Cloud</b> (early access) is the same product run by us, on a server dedicated to you in AWS's Hyderabad region, with your data kept in India.</p></details>
+    <details><summary>How does Vaultgate Cloud reach servers in my network?</summary>
+      <p>Through a connector: a small program on one Windows or Linux machine in each network. It connects out over an encrypted tunnel, so nothing is opened inbound. It reaches only the networks you choose when you make it, and you can remove it from your Vaultgate at any time.</p></details>
+    <details><summary>Who manages updates and backups on Vaultgate Cloud?</summary>
+      <p>We do: the license, signed updates, nightly encrypted backups, nightly disk snapshots and recovery from hardware failure. Your administrators manage users, accounts, policies, sessions, notifications and log forwarding, as on-premises. We never know your administrators' passwords.</p></details>
     <details><summary>Can it run on a network with no internet at all?</summary>
       <p>Yes. Use offline activation: the appliance shows a request code, we send back a license file made for that appliance, and you install it on the License page. It needs no check-ins and works until your license expires.</p></details>
     <details><summary>Do users need to install anything?</summary>
@@ -62,6 +66,6 @@
   <nav aria-label="Footer"><a href="./">Overview</a> · <a href="features.html">Features</a> · <a href="specs.html">Specs</a> · <a href="workflow.html">Workflow</a> · <a href="platforms.html">Platforms</a> · <a href="security.html">Security</a> · <a href="compliance.html">Compliance</a> · <a href="deployment.html">Deployment</a> · <a href="faq.html">FAQ</a> · <a href="docs.html">Docs</a> · <a href="releases.html">Releases</a> · <a href="contact.html">Contact</a></nav>
   <span class="copy">© 2026 Cnova</span>
 </footer>
-<script src="site.js?v=9830f1c2a0" defer></script>
+<script src="site.js?v=e6ea6293a1" defer></script>
 </body>
 </html>

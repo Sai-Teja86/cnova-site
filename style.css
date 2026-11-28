@@ -286,3 +286,5 @@ td.mono { font-family: ui-monospace, Menlo, Consolas, monospace; white-space: no
   .req-ask { border-right: 0; border-bottom: 1px solid var(--border); }
   .req-ask, .req-how { padding: 14px 16px; }
 }
+.card h3 small { margin-left: 8px; padding: 2px 8px; border-radius: 999px; border: 1px solid var(--accent); color: var(--accent);
+  font-size: 11px; font-weight: 600; letter-spacing: .04em; text-transform: uppercase; vertical-align: middle; }
