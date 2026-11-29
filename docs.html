@@ -139,8 +139,8 @@
         <p>The wizard also offers <b>Restore from a backup</b>, <b>Set up as a standby</b> and <b>Set up as a witness</b>. See <a href="#backup">Backup</a> and <a href="#failover">Failover</a>.</p></article>
       <article id="consoles"><h3>The two web consoles</h3>
         <ul>
-          <li><code>https://&lt;address&gt;/</code>: privileged access. Its menu has <b>Workspace</b> (Dashboard, My Access, Requests, Sessions), <b>Administration</b> (Bulk onboarding, Vault with its Assets and Accounts pages, Applications, Connection Test, and <b>Configuration</b>), <b>Oversight</b> (Rotation by platform, Audit Log, Checkouts) and a link to the appliance console. <b>Configuration</b> opens a page of cards: Control accounts, Credential API, Access Policies, Password Policies, Custom platforms, Users and Security Providers.</li>
-          <li><code>https://&lt;address&gt;/appliance/</code>: the appliance itself. License, Updates, Backup, Standby and failover, Storage, Notifications, Log forwarding, Time, Network tools and the Recovery Kit.</li>
+          <li><code>https://&lt;address&gt;/</code>: privileged access. Its menu has <b>Workspace</b> (Dashboard, My Access, Requests, Sessions), <b>Administration</b> (Bulk onboarding, Vault with its Assets and Accounts pages, Applications, Connection Test, and <b>Configuration</b>), <b>Oversight</b> (Rotation by platform, Audit Log, Checkouts) and a link to the appliance console. <b>Configuration</b> opens a page of cards: Control accounts, Credential API, Access Policies, Password Policies, Custom platforms, Users, Security Providers, Notifications (email) and Log forwarding.</li>
+          <li><code>https://&lt;address&gt;/appliance/</code>: the appliance itself. License, Updates, Backup, Standby and failover, Storage, Time, Network tools and the Recovery Kit.</li>
         </ul>
         <p>Both use the same administrator accounts, and a session started in one carries over to the other in the same browser tab. The menu folds to a column of icons; hover to open it, or click the logo to keep it open. Users sign in from the landing page at the bare address.</p></article>
       <article id="tls"><h3>TLS certificate</h3>
@@ -315,7 +315,7 @@ sftp -P 2200 alice+root@web-01@vaultgate</code></pre>
           <li>A new kernel takes effect at the next restart.</li>
         </ul></article>
       <article id="notifications"><h3>Email notifications</h3>
-        <p>From 0.1.0-47, Vaultgate emails people through your own mail server or relay. Set it up in the <b>appliance console → Notifications</b>; saving asks for your password and authenticator code again.</p>
+        <p>From 0.1.0-47, Vaultgate emails people through your own mail server or relay. Set it up under <b>Configuration → Notifications (email)</b> (before 0.1.0-56: appliance console → Notifications); saving asks for your password and authenticator code again.</p>
         <ol>
           <li><b>Mail server:</b> its host name and port. Choose <b>STARTTLS</b> (usually 587) where you can, <b>TLS</b> (usually 465), or <b>Not encrypted</b> (25) only for an internal relay that needs no sign-in. The server's certificate is checked; for an internal mail server, paste the CA certificate that issued it.</li>
           <li><b>Sign-in:</b> a name and password if your mail server needs them. The password is encrypted like vault secrets and never shown again.</li>
@@ -332,7 +332,7 @@ sftp -P 2200 alice+root@web-01@vaultgate</code></pre>
         <p class="kb-tip">Emails never contain passwords, keys, recordings or command output: they say what happened and link to the console. Approving or denying a request always needs a sign-in. Every email sent or failed is in the audit log.</p></article>
 
       <article id="siem"><h3>Log forwarding to a SIEM</h3>
-        <p>From 0.1.0-48, Vaultgate sends every audit event, as it's written, to your syslog collector or SIEM. Set it up in the <b>appliance console → Log forwarding</b>; saving asks for your password and authenticator code again.</p>
+        <p>From 0.1.0-48, Vaultgate sends every audit event, as it's written, to your syslog collector or SIEM. Set it up under <b>Configuration → Log forwarding</b> (before 0.1.0-56: appliance console → Log forwarding); saving asks for your password and authenticator code again.</p>
         <ol>
           <li><b>Collector:</b> host name or address and port. Choose <b>TLS</b> (usually 6514) where you can; <b>TCP</b> or <b>UDP</b> (514) send in the clear. For TLS the collector's certificate is checked: for an internal CA, paste its certificate.</li>
           <li><b>Framing</b> (TCP and TLS): <b>octet counting</b> (RFC 6587, the standard for syslog over TLS) or <b>one message per line</b>, whichever your collector expects.</li>
