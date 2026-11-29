@@ -4,9 +4,9 @@
 # Downloads the connector program, checks its SHA-256 against the value below, installs it as the
 # vaultgate-connector service and enrolls it with the code. Nothing else is changed on this machine.
 set -eu
-VERSION='0.2.0'
-SHA_AMD64='e9e241a2804279528b5f500383a652acb4a3e78fa9f78455d6d5c87a106ac4cb'
-SHA_ARM64='6e1dbe186ee72c151ce9380fec914d0375290678ac9533e3fcefb55d9e3667a1'
+VERSION='0.3.0'
+SHA_AMD64='062fe7f348f762d6c556d38270daea7db6562aeb7c8e73c7ff9feb8f95a8f256'
+SHA_ARM64='2ad7321879f75b5106b183981796eb3b4d6cdda1cf418479961b5c55f6ac5bf5'
 BASE="${VAULTGATE_CONNECTOR_BASE:-https://cnova.in/connector}"  # tests only: the SHA-256 is checked either way
 CODE="${1:-}"
 [ "$(id -u)" = 0 ] || { echo "Run it as root, for example with sudo." >&2; exit 1; }
