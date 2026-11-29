@@ -366,6 +366,7 @@ sftp -P 2200 alice+root@web-01@vaultgate</code></pre>
           <li><b>Ping</b>: ICMP echo, 1 to 10 packets. No reply doesn't always mean the server is down: many servers and firewalls drop ping.</li>
           <li><b>Traceroute</b>: the routers on the way, over ICMP or UDP. A <code>*</code> row is a router that doesn't answer, which is common; it matters only if the trace stops there.</li>
           <li><b>Port check</b>: opens a TCP connection to the port Vaultgate uses for the asset and shows what the service says first (an SSH server's version, for example). "Refused" means the server answered but nothing listens on that port; "no answer" usually means a firewall drops it.</li>
+          <li><b>All Vaultgate ports</b> (first in the Port list, from 0.1.0-59): checks every port Vaultgate uses at once, three seconds each, lists each as open, closed or no answer, and sums up which are open.</li>
           <li><b>DNS lookup</b>: resolves a name with the appliance's DNS servers, or finds the name of an address.</li>
         </ul>
         <p>Pick an asset to fill in its address and port. Only administrators can run checks, at most three at a time, and each one is recorded in the audit log.</p></article>
