@@ -34,14 +34,14 @@
     <div class="rel-current">
       <div>
         <p class="rel-tag">Current release</p>
-        <h2>Vaultgate 0.1.0-62</h2>
+        <h2>Vaultgate 0.1.0-63</h2>
         <p class="sub">Released 30 November 2026. On-premises: install it from the Updates page of the appliance console. Vaultgate Cloud: Cnova installs it for you. Failover pairs still on 0.1.0-29 or older: update the standby first, then the primary.</p>
       </div>
       <dl class="rel-files">
-        <dt>Installer</dt><dd><code>vaultgate-0.1.0-62-amd64.iso</code> · 438 MB</dd>
-        <dt>SHA-256</dt><dd><code class="hash">45766842c283f3e91e032c0a8460afdeb8ef4647dc58d04cffcbfb52524bf00e</code></dd>
-        <dt>Update</dt><dd><code>vaultgate-0.1.0-62.vgupdate</code> · 49 MB</dd>
-        <dt>SHA-256</dt><dd><code class="hash">df80dc3eb1a81d1b48317bf376ad0bea2678d4b3bb47e22644f82b5e82b98d0f</code></dd>
+        <dt>Installer</dt><dd><code>vaultgate-0.1.0-63-amd64.iso</code> · 438 MB</dd>
+        <dt>SHA-256</dt><dd><code class="hash">fc794d2ca183a09828bafef79ec7dd17c2b76c205524b34ab34e34fa5238e9ad</code></dd>
+        <dt>Update</dt><dd><code>vaultgate-0.1.0-63.vgupdate</code> · 49 MB</dd>
+        <dt>SHA-256</dt><dd><code class="hash">892ff9fdb77c677ed632950dc99576227c5340098183c565d13c3b592387aab4</code></dd>
       </dl>
     </div>
   </div>
@@ -64,6 +64,11 @@
     <h2>Release history</h2>
     <p class="sub">From 0.1.0-53, each release says what it changes on an on-premises appliance and on Vaultgate Cloud (early access). Earlier releases are for on-premises appliances. On Vaultgate Cloud, Cnova installs each release for you.</p>
     <div class="rel-list">
+
+      <article class="rel"><header><h3>0.1.0-63</h3><time datetime="2026-11-30">30 Nov 2026</time><span class="pill">Fix</span></header>
+          <div class="impact"><h4>On-premises</h4><ul><li><b>Domain personal accounts sign in over RDP with Network Level Authentication.</b> Windows checks a domain account's "Log on to" list against the RDP client's computer name, which is the Vaultgate appliance, and refused the sign-in ("User not allowed to logon at this computer"). The list now also names the active appliance, refreshed at every connection, so it stays right after a failover.</li></ul></div>
+          <div class="impact"><h4>Vaultgate Cloud</h4><ul><li>The same fix as on-premises.</li></ul></div>
+        </article>
 
       <article class="rel"><header><h3>0.1.0-62</h3><time datetime="2026-11-30">30 Nov 2026</time><span class="pill">Fix</span></header>
           <div class="impact"><h4>On-premises</h4><ul><li><b>Domain personal accounts can sign in over RDP.</b> A new domain account was refused ("Authentication failure") when the server's RDP domain was given by its DNS name, because Windows then looked the account up among its own local accounts. Vaultgate now signs RDP sessions in with the domain's NetBIOS name, read from Active Directory. This also applies to other domain accounts and to Test login.</li></ul></div>
