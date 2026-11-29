@@ -198,6 +198,8 @@ td.mono { font-family: ui-monospace, Menlo, Consolas, monospace; white-space: no
 .rel time { color: var(--muted); font-size: 14px; }
 .rel ul { margin: 0; padding-left: 20px; display: grid; gap: 6px; color: var(--muted); }
 .rel b { color: var(--text); }
+.rel .impact + .impact { margin-top: 10px; }
+.rel h4 { margin: 0 0 4px; font-size: 13px; letter-spacing: .04em; text-transform: uppercase; color: var(--brass); }
 .pill:not(.ok):not(.plan) { color: var(--muted); background: var(--panel-2); border: 1px solid var(--border); }
 
 .closing { text-align: center; background: var(--dark); color: #fff; padding: clamp(52px, 7vw, 88px) 16px; }

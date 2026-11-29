@@ -11,7 +11,7 @@
 <meta property="og:type" content="website">
 <link rel="canonical" href="https://cnova.in/releases.html">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230f766e'/%3E%3Cpath d='M16 6l8 3v6c0 5-3.4 9.3-8 11-4.6-1.7-8-6-8-11V9z' fill='white'/%3E%3C/svg%3E">
-<link rel="stylesheet" href="style.css?v=530463ca97">
+<link rel="stylesheet" href="style.css?v=7e942bfdae">
 </head>
 <body>
 <header class="top">
@@ -35,7 +35,7 @@
       <div>
         <p class="rel-tag">Current release</p>
         <h2>Vaultgate 0.1.0-58</h2>
-        <p class="sub">Released 29 November 2026. Install it from the Updates page of the appliance console. Failover pairs still on 0.1.0-29 or older: update the standby first, then the primary.</p>
+        <p class="sub">Released 29 November 2026. On-premises: install it from the Updates page of the appliance console. Vaultgate Cloud: Cnova installs it for you. Failover pairs still on 0.1.0-29 or older: update the standby first, then the primary.</p>
       </div>
       <dl class="rel-files">
         <dt>Installer</dt><dd><code>vaultgate-0.1.0-58-amd64.iso</code> · 438 MB</dd>
@@ -62,38 +62,38 @@
 <section class="band" id="history">
   <div class="wrap">
     <h2>Release history</h2>
+    <p class="sub">From 0.1.0-53, each release says what it changes on an on-premises appliance and on Vaultgate Cloud (early access). Earlier releases are for on-premises appliances. On Vaultgate Cloud, Cnova installs each release for you.</p>
     <div class="rel-list">
 
-      <article class="rel"><header><h3>0.1.0-58</h3><time datetime="2026-11-29">29 Nov 2026</time><span class="pill">Maintenance</span></header>
-        <ul>
-          <li>Internal groundwork, with no change to what you see or how the appliance works. Installing it is optional.</li>
-        </ul></article>
+      <article class="rel"><header><h3>0.1.0-58</h3><time datetime="2026-11-29">29 Nov 2026</time><span class="pill plan">Cloud update</span></header>
+          <div class="impact"><h4>On-premises</h4><ul><li>No change to how the appliance works. Installing it is optional.</li></ul></div>
+          <div class="impact"><h4>Vaultgate Cloud</h4><ul><li><b>Removing a connector also removes it from its machine.</b> A connector from version 0.3.1 checks with Vaultgate every ten minutes and uninstalls itself once it has been removed there.</li><li><b>Installing with a new code replaces the connector already on a machine</b>, and the old one is taken off the Connectors list. Uninstalling a connector on its machine also takes it off the list.</li></ul></div>
+        </article>
 
-      <article class="rel"><header><h3>0.1.0-57</h3><time datetime="2026-11-29">29 Nov 2026</time><span class="pill">Maintenance</span></header>
-        <ul>
-          <li>Internal groundwork, with no change to what you see or how the appliance works. Installing it is optional.</li>
-        </ul></article>
+      <article class="rel"><header><h3>0.1.0-57</h3><time datetime="2026-11-29">29 Nov 2026</time><span class="pill plan">Cloud update</span></header>
+          <div class="impact"><h4>On-premises</h4><ul><li>No change to how the appliance works. Installing it is optional.</li></ul></div>
+          <div class="impact"><h4>Vaultgate Cloud</h4><ul><li><b>Ping and traceroute through connectors.</b> From connector 0.3.0, servers in your networks answer ping and ICMP traceroute in Network tools, and traceroute shows the connector as a hop.</li><li>The Connectors page marks connectors older than 0.3.0 and explains how to update them.</li></ul></div>
+        </article>
 
       <article class="rel"><header><h3>0.1.0-56</h3><time datetime="2026-11-29">29 Nov 2026</time><span class="pill">Improvement</span></header>
-        <ul>
-          <li><b>Notifications (email) and Log forwarding</b> now sit under <b>Configuration</b> in the PAM console, beside the other settings. Links in alert emails go there.</li>
-          <li>Network tools shows the <b>Port</b> field only for Port check, not for ping or traceroute.</li>
-        </ul></article>
+          <div class="impact"><h4>On-premises</h4><ul><li><b>Notifications (email) and Log forwarding</b> now sit under <b>Configuration</b> in the PAM console, beside the other settings. Links in alert emails go there.</li><li>Network tools shows the <b>Port</b> field only for Port check, not for ping or traceroute.</li></ul></div>
+          <div class="impact"><h4>Vaultgate Cloud</h4><ul><li>The same two changes as on-premises.</li><li><b>License</b> is shown again, read-only, with the installed version and the latest update.</li><li><b>Backup</b>: take your own encrypted copy at any time. A <b>Move this Vaultgate</b> guide takes you through moving it to your own appliance.</li><li><b>Storage</b> shows disk use and how long recordings are kept (set for your plan).</li><li><b>Connectors</b> shows each connector machine's address, Windows or Linux, connector version, install time, when it was last heard from and its traffic.</li></ul></div>
+        </article>
 
-      <article class="rel"><header><h3>0.1.0-55</h3><time datetime="2026-11-29">29 Nov 2026</time><span class="pill">Maintenance</span></header>
-        <ul>
-          <li>Internal groundwork, with no change to what you see or how the appliance works. Installing it is optional.</li>
-        </ul></article>
+      <article class="rel"><header><h3>0.1.0-55</h3><time datetime="2026-11-29">29 Nov 2026</time><span class="pill plan">Cloud update</span></header>
+          <div class="impact"><h4>On-premises</h4><ul><li>No change to how the appliance works. Installing it is optional.</li></ul></div>
+          <div class="impact"><h4>Vaultgate Cloud</h4><ul><li><b>Run for you.</b> Cnova manages the license, updates, backups, failover, disk, time and recovery kit of a Vaultgate Cloud instance, so those pages are hidden and Vaultgate points you to Cnova instead.</li><li>Your license is installed by Cnova: there is no key to enter.</li></ul></div>
+        </article>
 
-      <article class="rel"><header><h3>0.1.0-54</h3><time datetime="2026-11-28">28 Nov 2026</time><span class="pill">Maintenance</span></header>
-        <ul>
-          <li>Internal groundwork, with no change to what you see or how the appliance works. Installing it is optional.</li>
-        </ul></article>
+      <article class="rel"><header><h3>0.1.0-54</h3><time datetime="2026-11-28">28 Nov 2026</time><span class="pill plan">Cloud update</span></header>
+          <div class="impact"><h4>On-premises</h4><ul><li>No change to how the appliance works. Installing it is optional.</li></ul></div>
+          <div class="impact"><h4>Vaultgate Cloud</h4><ul><li><b>Connector program for Windows and Linux.</b> Install it on one machine in each network with a one-line command, or download a ready Windows program from the Connectors page. It connects out only: nothing to open in your firewall.</li></ul></div>
+        </article>
 
-      <article class="rel"><header><h3>0.1.0-53</h3><time datetime="2026-11-28">28 Nov 2026</time><span class="pill">Maintenance</span></header>
-        <ul>
-          <li>Internal groundwork, with no change to what you see or how the appliance works. Installing it is optional.</li>
-        </ul></article>
+      <article class="rel"><header><h3>0.1.0-53</h3><time datetime="2026-11-28">28 Nov 2026</time><span class="pill plan">Cloud update</span></header>
+          <div class="impact"><h4>On-premises</h4><ul><li>No change to how the appliance works. Installing it is optional.</li></ul></div>
+          <div class="impact"><h4>Vaultgate Cloud</h4><ul><li><b>Connectors page</b> (Configuration → Connectors): link your office and datacenter networks to your Vaultgate Cloud instance with a one-time code. The networks it may reach are fixed in Vaultgate when the code is made.</li></ul></div>
+        </article>
 
       <article class="rel"><header><h3>0.1.0-52</h3><time datetime="2026-11-27">27 Nov 2026</time><span class="pill ok">New</span></header>
         <ul>
