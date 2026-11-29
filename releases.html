@@ -34,14 +34,14 @@
     <div class="rel-current">
       <div>
         <p class="rel-tag">Current release</p>
-        <h2>Vaultgate 0.1.0-60</h2>
+        <h2>Vaultgate 0.1.0-61</h2>
         <p class="sub">Released 29 November 2026. On-premises: install it from the Updates page of the appliance console. Vaultgate Cloud: Cnova installs it for you. Failover pairs still on 0.1.0-29 or older: update the standby first, then the primary.</p>
       </div>
       <dl class="rel-files">
-        <dt>Installer</dt><dd><code>vaultgate-0.1.0-60-amd64.iso</code> · 438 MB</dd>
-        <dt>SHA-256</dt><dd><code class="hash">597c85c8bb1843c33c6db72c5ec3e32109f2d2b9145e8b624123dcd8da395b7c</code></dd>
-        <dt>Update</dt><dd><code>vaultgate-0.1.0-60.vgupdate</code> · 49 MB</dd>
-        <dt>SHA-256</dt><dd><code class="hash">b057d27ba587869576d4f797bf42b351aec75ec5dd7ab035f5f5b8157ca75f09</code></dd>
+        <dt>Installer</dt><dd><code>vaultgate-0.1.0-61-amd64.iso</code> · 438 MB</dd>
+        <dt>SHA-256</dt><dd><code class="hash">612b64f00e975b862bc7d928aa7db2f6eb788a7e320e53a49c638fb3c1b2430d</code></dd>
+        <dt>Update</dt><dd><code>vaultgate-0.1.0-61.vgupdate</code> · 49 MB</dd>
+        <dt>SHA-256</dt><dd><code class="hash">9ce5fe415faa62e8a4462dcb79be3a726e98ddfa164bddc4a1ac1abccd4f320a</code></dd>
       </dl>
     </div>
   </div>
@@ -64,6 +64,11 @@
     <h2>Release history</h2>
     <p class="sub">From 0.1.0-53, each release says what it changes on an on-premises appliance and on Vaultgate Cloud (early access). Earlier releases are for on-premises appliances. On Vaultgate Cloud, Cnova installs each release for you.</p>
     <div class="rel-list">
+
+      <article class="rel"><header><h3>0.1.0-61</h3><time datetime="2026-11-29">29 Nov 2026</time><span class="pill">Improvement</span></header>
+          <div class="impact"><h4>On-premises</h4><ul><li><b>The OU for domain personal accounts is checked in Active Directory.</b> When you save an access policy that gives users their own domain account, Vaultgate checks that the OU exists and that the domain control account may create users in it. If the OU is missing, <b>Create this OU</b> makes it, and any missing OUs above it; this is recorded in the audit log.</li><li>A connection that fails because the OU is missing now says so, instead of pointing at permissions.</li></ul></div>
+          <div class="impact"><h4>Vaultgate Cloud</h4><ul><li>The same changes as on-premises.</li></ul></div>
+        </article>
 
       <article class="rel"><header><h3>0.1.0-60</h3><time datetime="2026-11-29">29 Nov 2026</time><span class="pill">Improvement</span></header>
           <div class="impact"><h4>On-premises</h4><ul><li><b>Domain personal accounts on servers added by IP address.</b> A domain account made for one user may sign in only to named computers, so Vaultgate used to need the server's DNS name. Now it asks the server for its computer name over SMB (port 445, before any sign-in), or looks the address up in DNS, and keeps the server's address as it is.</li></ul></div>
