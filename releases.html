@@ -34,14 +34,14 @@
     <div class="rel-current">
       <div>
         <p class="rel-tag">Current release</p>
-        <h2>Vaultgate 0.1.0-59</h2>
+        <h2>Vaultgate 0.1.0-60</h2>
         <p class="sub">Released 29 November 2026. On-premises: install it from the Updates page of the appliance console. Vaultgate Cloud: Cnova installs it for you. Failover pairs still on 0.1.0-29 or older: update the standby first, then the primary.</p>
       </div>
       <dl class="rel-files">
-        <dt>Installer</dt><dd><code>vaultgate-0.1.0-59-amd64.iso</code> · 438 MB</dd>
-        <dt>SHA-256</dt><dd><code class="hash">add80e2764f371698a0a79ccba30ee56630e3b944780fee46993b3d8e544defc</code></dd>
-        <dt>Update</dt><dd><code>vaultgate-0.1.0-59.vgupdate</code> · 49 MB</dd>
-        <dt>SHA-256</dt><dd><code class="hash">1f7434896c4a56984298571cb7af8052814de9c5998f12ebb5db6272bc7c0a6e</code></dd>
+        <dt>Installer</dt><dd><code>vaultgate-0.1.0-60-amd64.iso</code> · 438 MB</dd>
+        <dt>SHA-256</dt><dd><code class="hash">597c85c8bb1843c33c6db72c5ec3e32109f2d2b9145e8b624123dcd8da395b7c</code></dd>
+        <dt>Update</dt><dd><code>vaultgate-0.1.0-60.vgupdate</code> · 49 MB</dd>
+        <dt>SHA-256</dt><dd><code class="hash">b057d27ba587869576d4f797bf42b351aec75ec5dd7ab035f5f5b8157ca75f09</code></dd>
       </dl>
     </div>
   </div>
@@ -64,6 +64,11 @@
     <h2>Release history</h2>
     <p class="sub">From 0.1.0-53, each release says what it changes on an on-premises appliance and on Vaultgate Cloud (early access). Earlier releases are for on-premises appliances. On Vaultgate Cloud, Cnova installs each release for you.</p>
     <div class="rel-list">
+
+      <article class="rel"><header><h3>0.1.0-60</h3><time datetime="2026-11-29">29 Nov 2026</time><span class="pill">Improvement</span></header>
+          <div class="impact"><h4>On-premises</h4><ul><li><b>Domain personal accounts on servers added by IP address.</b> A domain account made for one user may sign in only to named computers, so Vaultgate used to need the server's DNS name. Now it asks the server for its computer name over SMB (port 445, before any sign-in), or looks the address up in DNS, and keeps the server's address as it is.</li></ul></div>
+          <div class="impact"><h4>Vaultgate Cloud</h4><ul><li>The same change as on-premises. Reverse lookups use your own DNS servers set on the Connectors page.</li></ul></div>
+        </article>
 
       <article class="rel"><header><h3>0.1.0-59</h3><time datetime="2026-11-29">29 Nov 2026</time><span class="pill">Improvement</span></header>
           <div class="impact"><h4>On-premises</h4><ul><li><b>Check all ports at once.</b> In Network tools, Port check offers <b>All Vaultgate ports</b>: every port Vaultgate uses is tested together, each shown as open, closed or no answer, with a summary of what is open. WinRM, Kerberos and DNS join the list.</li><li>Bulk onboarding ignores reverse DNS names that only spell out the address, and uses the server's real name or its address instead.</li></ul></div>
