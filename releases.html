@@ -34,14 +34,14 @@
     <div class="rel-current">
       <div>
         <p class="rel-tag">Current release</p>
-        <h2>Vaultgate 0.1.0-61</h2>
-        <p class="sub">Released 29 November 2026. On-premises: install it from the Updates page of the appliance console. Vaultgate Cloud: Cnova installs it for you. Failover pairs still on 0.1.0-29 or older: update the standby first, then the primary.</p>
+        <h2>Vaultgate 0.1.0-62</h2>
+        <p class="sub">Released 30 November 2026. On-premises: install it from the Updates page of the appliance console. Vaultgate Cloud: Cnova installs it for you. Failover pairs still on 0.1.0-29 or older: update the standby first, then the primary.</p>
       </div>
       <dl class="rel-files">
-        <dt>Installer</dt><dd><code>vaultgate-0.1.0-61-amd64.iso</code> · 438 MB</dd>
-        <dt>SHA-256</dt><dd><code class="hash">612b64f00e975b862bc7d928aa7db2f6eb788a7e320e53a49c638fb3c1b2430d</code></dd>
-        <dt>Update</dt><dd><code>vaultgate-0.1.0-61.vgupdate</code> · 49 MB</dd>
-        <dt>SHA-256</dt><dd><code class="hash">9ce5fe415faa62e8a4462dcb79be3a726e98ddfa164bddc4a1ac1abccd4f320a</code></dd>
+        <dt>Installer</dt><dd><code>vaultgate-0.1.0-62-amd64.iso</code> · 438 MB</dd>
+        <dt>SHA-256</dt><dd><code class="hash">45766842c283f3e91e032c0a8460afdeb8ef4647dc58d04cffcbfb52524bf00e</code></dd>
+        <dt>Update</dt><dd><code>vaultgate-0.1.0-62.vgupdate</code> · 49 MB</dd>
+        <dt>SHA-256</dt><dd><code class="hash">df80dc3eb1a81d1b48317bf376ad0bea2678d4b3bb47e22644f82b5e82b98d0f</code></dd>
       </dl>
     </div>
   </div>
@@ -64,6 +64,11 @@
     <h2>Release history</h2>
     <p class="sub">From 0.1.0-53, each release says what it changes on an on-premises appliance and on Vaultgate Cloud (early access). Earlier releases are for on-premises appliances. On Vaultgate Cloud, Cnova installs each release for you.</p>
     <div class="rel-list">
+
+      <article class="rel"><header><h3>0.1.0-62</h3><time datetime="2026-11-30">30 Nov 2026</time><span class="pill">Fix</span></header>
+          <div class="impact"><h4>On-premises</h4><ul><li><b>Domain personal accounts can sign in over RDP.</b> A new domain account was refused ("Authentication failure") when the server's RDP domain was given by its DNS name, because Windows then looked the account up among its own local accounts. Vaultgate now signs RDP sessions in with the domain's NetBIOS name, read from Active Directory. This also applies to other domain accounts and to Test login.</li></ul></div>
+          <div class="impact"><h4>Vaultgate Cloud</h4><ul><li>The same fix as on-premises.</li></ul></div>
+        </article>
 
       <article class="rel"><header><h3>0.1.0-61</h3><time datetime="2026-11-29">29 Nov 2026</time><span class="pill">Improvement</span></header>
           <div class="impact"><h4>On-premises</h4><ul><li><b>The OU for domain personal accounts is checked in Active Directory.</b> When you save an access policy that gives users their own domain account, Vaultgate checks that the OU exists and that the domain control account may create users in it. If the OU is missing, <b>Create this OU</b> makes it, and any missing OUs above it; this is recorded in the audit log.</li><li>A connection that fails because the OU is missing now says so, instead of pointing at permissions.</li></ul></div>
