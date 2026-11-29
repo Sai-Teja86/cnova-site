@@ -4,8 +4,8 @@
 # "Vaultgate Connector" service and enrolls it with the code. Nothing else is changed on this machine.
 param([string]$Code)
 $ErrorActionPreference = 'Stop'
-$Version = '0.3.2'
-$Sha256 = 'affd0550ed1496c935fe23ef64b1b1e0c871bca91c9fe81ff7c457cec3e1576a'
+$Version = '0.3.3'
+$Sha256 = '6f186111df32120b982b541c274c17e4dfd7c7a2295b3986fc0ec48204c4b271'
 $Url = "https://cnova.in/connector/vaultgate-connector-$Version.exe"
 
 $me = [Security.Principal.WindowsPrincipal][Security.Principal.WindowsIdentity]::GetCurrent()
