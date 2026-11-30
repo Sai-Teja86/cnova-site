@@ -49,10 +49,18 @@
           <tr><td>SAP HANA</td><td>Database</td><td><code>ALTER USER … PASSWORD</code></td><td><span class="pill ok">Available</span></td></tr>
           <tr><td>Cisco IOS and IOS-XE</td><td>Network</td><td>Through a control account on the device, then saved</td><td><span class="pill ok">Available</span></td></tr>
           <tr><td>Fortinet FortiGate</td><td>Security</td><td>Through a control account on the device</td><td><span class="pill ok">Available</span></td></tr>
+          <tr><td>Cisco NX-OS</td><td>Network</td><td><code>username … password</code>, then saved</td><td><span class="pill ok">Available</span></td></tr>
+          <tr><td>Cisco ASA</td><td>Security</td><td><code>username … password</code> at the login's privilege level, then saved</td><td><span class="pill ok">Available</span></td></tr>
+          <tr><td>Palo Alto PAN-OS</td><td>Security</td><td><code>set mgt-config users … password</code>, then committed</td><td><span class="pill ok">Available</span></td></tr>
+          <tr><td>Juniper Junos</td><td>Network</td><td><code>set system login user …</code> in a private configuration, then committed</td><td><span class="pill ok">Available</span></td></tr>
+          <tr><td>Arista EOS</td><td>Network</td><td><code>username … secret</code> keeping privilege and role, then saved</td><td><span class="pill ok">Available</span></td></tr>
+          <tr><td>HPE Aruba AOS-CX</td><td>Network</td><td><code>user … password</code> in the login's group, then saved</td><td><span class="pill ok">Available</span></td></tr>
+          <tr><td>Check Point Gaia</td><td>Security</td><td><code>set user … password</code> in clish, then saved</td><td><span class="pill ok">Available</span></td></tr>
+          <tr><td>F5 BIG-IP</td><td>Network</td><td><code>modify auth user … password</code> in tmsh, then saved</td><td><span class="pill ok">Available</span></td></tr>
+          <tr><td>Huawei VRP</td><td>Network</td><td><code>local-user … password</code> under aaa, then saved</td><td><span class="pill ok">Available</span></td></tr>
+          <tr><td>MikroTik RouterOS</td><td>Network</td><td><code>/user set … password</code></td><td><span class="pill ok">Available</span></td></tr>
+          <tr><td>VyOS and Ubiquiti EdgeOS</td><td>Network</td><td><code>set system login user …</code>, committed and saved</td><td><span class="pill ok">Available</span></td></tr>
           <tr><td>Your own SSH devices</td><td>Any</td><td>Custom platform: commands written as send and expect steps</td><td><span class="pill ok">Available</span></td></tr>
-          <tr><td>Juniper Junos</td><td>Network</td><td><code>set system login user …</code></td><td><span class="pill plan">Planned</span></td></tr>
-          <tr><td>Palo Alto PAN-OS</td><td>Security</td><td><code>set mgt-config users …</code></td><td><span class="pill plan">Planned</span></td></tr>
-          <tr><td>Cisco NX-OS</td><td>Network</td><td><code>username … password</code></td><td><span class="pill plan">Planned</span></td></tr>
           <tr><td>IBM AIX, Oracle Solaris, HP-UX</td><td>Server</td><td><code>passwd</code> through a control account</td><td><span class="pill plan">Planned</span></td></tr>
           <tr><td>LDAP directory accounts</td><td>Directory</td><td>Password modify through a privileged bind</td><td><span class="pill plan">Planned</span></td></tr>
         </tbody>

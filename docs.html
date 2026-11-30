@@ -209,7 +209,7 @@
           <li><b>Linux and Unix:</b> the account changes its own password, or a control account changes it.</li>
           <li><b>Windows:</b> local and domain accounts.</li>
           <li><b>Databases:</b> SQL Server, Oracle, MySQL, MariaDB, PostgreSQL, MongoDB, Redis, Valkey, Cassandra and SAP HANA, each with its own statement. Db2 accounts are operating-system accounts.</li>
-          <li><b>Network devices:</b> Cisco IOS and IOS-XE, and FortiGate, through a control account on the device.</li>
+          <li><b>Network and security devices:</b> Cisco IOS and IOS-XE, Cisco NX-OS, Cisco ASA, Fortinet FortiGate, Palo Alto PAN-OS, Juniper Junos, Arista EOS, HPE Aruba AOS-CX, Check Point Gaia, F5 BIG-IP, Huawei VRP, MikroTik RouterOS, and VyOS or Ubiquiti EdgeOS, through a control account on the device. Choose the device under <b>Operating system</b> on an SSH asset. Vaultgate checks the login exists, changes it, saves or commits the configuration, then signs in with the new password. If the save fails, the old password is put back. On Junos and PAN-OS, rotation is refused while the device has someone else's uncommitted changes, so Vaultgate never commits their work. On Check Point the control account must use clish, not expert mode.</li>
           <li><b>Custom platforms:</b> define your own command steps for systems not listed.</li>
         </ul>
         <p>A database login is a <b>Credential only</b> asset with its <b>Database engine</b> chosen. Without an engine Vaultgate has nothing to sign in to: the password is stored and handed out, but never tested or changed, and you update it with Edit. With an engine, <b>Test</b> signs in to the database with the vaulted password, and the login takes a rotation policy like any server account.</p>
