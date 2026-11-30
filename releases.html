@@ -11,7 +11,7 @@
 <meta property="og:type" content="website">
 <link rel="canonical" href="https://cnova.in/releases.html">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230f766e'/%3E%3Cpath d='M16 6l8 3v6c0 5-3.4 9.3-8 11-4.6-1.7-8-6-8-11V9z' fill='white'/%3E%3C/svg%3E">
-<link rel="stylesheet" href="style.css?v=7e942bfdae">
+<link rel="stylesheet" href="style.css?v=a6ab1a2d5f">
 </head>
 <body>
 <header class="top">
@@ -34,14 +34,14 @@
     <div class="rel-current">
       <div>
         <p class="rel-tag">Current release</p>
-        <h2>Vaultgate 0.1.0-68</h2>
+        <h2>Vaultgate 0.1.0-69</h2>
         <p class="sub">Released 30 November 2026. On-premises: install it from the Updates page of the appliance console. Vaultgate Cloud: Cnova installs it for you. Failover pairs still on 0.1.0-29 or older: update the standby first, then the primary.</p>
       </div>
       <dl class="rel-files">
-        <dt>Installer</dt><dd><code>vaultgate-0.1.0-68-amd64.iso</code> · 438 MB</dd>
-        <dt>SHA-256</dt><dd><code class="hash">1a61038ad2782c5ddfa409dce854ed5eda335991c7b47bb8f1190500f6be47b0</code></dd>
-        <dt>Update</dt><dd><code>vaultgate-0.1.0-68.vgupdate</code> · 49 MB</dd>
-        <dt>SHA-256</dt><dd><code class="hash">2299a536abdcad0b77869704af200dab827b891ae2e5b9c16a55535ae080c191</code></dd>
+        <dt>Installer</dt><dd><code>vaultgate-0.1.0-69-amd64.iso</code> · 438 MB</dd>
+        <dt>SHA-256</dt><dd><code class="hash">2c74dcc3d29507a21e7a3d09c90eec071a048ce938d769ae7d52d8f211193caf</code></dd>
+        <dt>Update</dt><dd><code>vaultgate-0.1.0-69.vgupdate</code> · 49 MB</dd>
+        <dt>SHA-256</dt><dd><code class="hash">31130c6641a7f0df38f2fb27d7bb9836860d9721556ffec6ed83afc68e6a29b3</code></dd>
       </dl>
     </div>
   </div>
@@ -64,6 +64,12 @@
     <h2>Release history</h2>
     <p class="sub">From 0.1.0-53, each release says what it changes on an on-premises appliance and on Vaultgate Cloud (early access). Earlier releases are for on-premises appliances. On Vaultgate Cloud, Cnova installs each release for you.</p>
     <div class="rel-list">
+
+      <article class="rel"><header><h3>0.1.0-69</h3><time datetime="2026-11-30">30 Nov 2026</time><span class="pill">Security</span></header>
+          <div class="impact"><h4>On-premises</h4><ul><li><b>A limit on failed sign-ins from one address.</b> Account lockout stops guessing at one user, but one machine could still try many usernames. Now 20 failed sign-ins from one IP address within 10 minutes, for any usernames, block that address for 15 minutes, on the console and on the SSH gateway. It is recorded in the Audit Log as <code>auth.ip_blocked</code>. Users behind one proxy share an address: see the Knowledge Base if they are blocked together.</li><li><b>Page not found.</b> An unknown console address, or a page your role can't open, now says so instead of opening the dashboard without explanation. Unknown <code>/api/</code> addresses still answer with a JSON error.</li></ul></div>
+          <div class="impact"><h4>Vaultgate Cloud</h4><ul><li>The same changes as on-premises.</li></ul></div>
+          <div class="impact"><h4>Website</h4><ul><li>New <a href="privacy.html">privacy policy</a> and <a href="terms.html">terms</a> pages, the latter with the full end user licence agreement, linked from every page's footer, and a page-not-found page.</li></ul></div>
+        </article>
 
       <article class="rel"><header><h3>0.1.0-68</h3><time datetime="2026-11-30">30 Nov 2026</time><span class="pill">Improvement</span></header>
           <div class="impact"><h4>On-premises</h4><ul><li><b>Eleven more network and security platforms.</b> Passwords of local logins can now be rotated on Cisco NX-OS, Cisco ASA, Palo Alto PAN-OS, Juniper Junos, Arista EOS, HPE Aruba AOS-CX, Check Point Gaia, F5 BIG-IP, Huawei VRP, MikroTik RouterOS, and VyOS or Ubiquiti EdgeOS, alongside Cisco IOS and FortiGate. Choose the device under <b>Operating system</b> on an SSH asset and set a control account.</li><li>Vaultgate checks the login exists before changing it, keeps its privilege level, role or group, and saves or commits the configuration. If the save fails, the old password is put back. On Junos and PAN-OS it won't commit while someone else has uncommitted changes.</li><li>These drivers have been tested against simulated devices. Test a rotation on a lab device before relying on it in production.</li><li><b>Add asset form:</b> the "Database" heading now appears only for Credential only assets, and the Windows note under Operating system only when Windows is chosen.</li></ul></div>
@@ -302,7 +308,7 @@
 </main>
 <footer class="foot">
   <div class="foot-brand"><span class="logo"><svg width="18" height="18" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M12 2l8 3v6c0 5.2-3.4 9.9-8 11-4.6-1.1-8-5.8-8-11V5z"/></svg></span><span>Vaultgate<small>Privileged access management by Cnova</small></span></div>
-  <nav aria-label="Footer"><a href="./">Overview</a> · <a href="features.html">Features</a> · <a href="specs.html">Specs</a> · <a href="workflow.html">Workflow</a> · <a href="platforms.html">Platforms</a> · <a href="security.html">Security</a> · <a href="compliance.html">Compliance</a> · <a href="deployment.html">Deployment</a> · <a href="faq.html">FAQ</a> · <a href="docs.html">Knowledge Base</a> · <a href="releases.html">Releases</a> · <a href="contact.html">Contact</a></nav>
+  <nav aria-label="Footer"><a href="./">Overview</a> · <a href="features.html">Features</a> · <a href="specs.html">Specs</a> · <a href="workflow.html">Workflow</a> · <a href="platforms.html">Platforms</a> · <a href="security.html">Security</a> · <a href="compliance.html">Compliance</a> · <a href="deployment.html">Deployment</a> · <a href="faq.html">FAQ</a> · <a href="docs.html">Knowledge Base</a> · <a href="releases.html">Releases</a> · <a href="contact.html">Contact</a> · <a href="privacy.html">Privacy</a> · <a href="terms.html">Terms</a></nav>
   <span class="copy">© 2026 Cnova</span>
 </footer>
 <script src="site.js?v=286affa1ef" defer></script>
