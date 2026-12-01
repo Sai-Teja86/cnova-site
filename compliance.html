@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Compliance in India · Vaultgate</title>
-<meta name="description" content="How Vaultgate helps you meet CERT-In, the DPDP Act, RBI, SEBI, IRDAI and ISO 27001 expectations for privileged access.">
-<meta property="og:title" content="Compliance in India · Vaultgate">
-<meta property="og:description" content="How Vaultgate helps you meet CERT-In, the DPDP Act, RBI, SEBI, IRDAI and ISO 27001 expectations for privileged access.">
+<title>Compliance and audit · Vaultgate</title>
+<meta name="description" content="How Vaultgate helps you meet ISO 27001, SOC 2, PCI DSS, NIST and data-protection expectations for privileged access.">
+<meta property="og:title" content="Compliance and audit · Vaultgate">
+<meta property="og:description" content="How Vaultgate helps you meet ISO 27001, SOC 2, PCI DSS, NIST and data-protection expectations for privileged access.">
 <meta property="og:url" content="https://cnova.in/compliance.html">
 <meta property="og:type" content="website">
 <link rel="canonical" href="https://cnova.in/compliance.html">
@@ -24,11 +24,11 @@
 <section class="head">
   <div class="orb orb-a" aria-hidden="true"></div>
   <p class="eyebrow">Compliance</p>
-  <h1>Compliance in India</h1>
-  <p class="lead">CERT-In, the DPDP Act, RBI, SEBI and IRDAI each require organisations to control privileged access and demonstrate that control. Vaultgate provides the controls these frameworks expect and the evidence auditors examine, deployed in your own data centre or on a dedicated instance in India.</p>
-  <nav class="toc" aria-label="Regulations">
-    <a href="#certin">CERT-In</a><a href="#dpdp">DPDP Act</a><a href="#rbi">RBI</a><a href="#sebi">SEBI</a><a href="#irdai">IRDAI</a>
-    <a href="#iso">ISO 27001</a><a href="#residency">Data residency</a><a href="#yours">Your part</a>
+  <h1>Compliance and audit</h1>
+  <p class="lead">Security standards, data-protection laws and sector regulators all ask the same of privileged access: control it, record it and prove it. Vaultgate provides the controls these frameworks expect and the evidence auditors examine, on your own infrastructure or on a dedicated instance.</p>
+  <nav class="toc" aria-label="Frameworks">
+    <a href="#iso">ISO 27001</a><a href="#soc2">SOC 2</a><a href="#pci">PCI DSS</a><a href="#nist">NIST 800-53</a><a href="#privacy">Data protection</a>
+    <a href="#regional">Regional rules</a><a href="#residency">Data residency</a><a href="#yours">Your part</a>
   </nav>
 </section>
 
@@ -37,67 +37,11 @@
 
     <p class="note" style="margin-top:0">Regulations apply to your organisation, not to a product, and no regulator certifies PAM tools. What follows maps
       each framework's privileged access expectations to what Vaultgate does. It is a guide for your compliance team, not legal advice:
-      check the current text of each regulation, which regulators revise.</p>
-
-    <div class="spec-block" id="certin">
-      <h2>CERT-In Directions (April 2022)</h2>
-      <p>Issued under section 70B of the IT Act and binding on service providers, intermediaries, data centres and body corporates in India.</p>
-      <div class="reqs">
-        <div class="req"><div class="req-ask"><span class="req-label">Requirement</span>Enable logs on all ICT systems and keep them securely for a rolling 180 days, within Indian jurisdiction</div><div class="req-how"><span class="req-label">How Vaultgate helps</span>The audit log is never deleted. Session recordings can't be set to less than 180 days. Everything stays on the appliance in your own data centre</div></div>
-        <div class="req"><div class="req-ask"><span class="req-label">Requirement</span>Synchronise clocks to NIC or NPL time servers, or to servers traceable to them</div><div class="req-how"><span class="req-label">How Vaultgate helps</span>Time page: set NTP servers from the console (one click for NIC and NPL), see the offset and the servers in use, and get an alert if the clock loses sync</div></div>
-        <div class="req"><div class="req-ask"><span class="req-label">Requirement</span>Report incidents within 6 hours</div><div class="req-how"><span class="req-label">How Vaultgate helps</span>Alerts by email as things happen, every audit event forwarded to your SOC at once, and the full trail of who did what, ready for the report</div></div>
-        <div class="req"><div class="req-ask"><span class="req-label">Requirement</span>Provide logs to CERT-In on request</div><div class="req-how"><span class="req-label">How Vaultgate helps</span>Export the audit log as CSV, or produce a PDF report for any period. Recordings can be exported as evidence packages</div></div>
-      </div>
-    </div>
-
-    <div class="spec-block" id="dpdp">
-      <h2>Digital Personal Data Protection Act 2023 and Rules 2025</h2>
-      <p>Applies to every organisation processing digital personal data in India. Most duties under the Rules take effect in phases after November 2025.</p>
-      <div class="reqs">
-        <div class="req"><div class="req-ask"><span class="req-label">Requirement</span>Reasonable security safeguards, including access control</div><div class="req-how"><span class="req-label">How Vaultgate helps</span>Nobody needs to know server passwords: Vaultgate holds them encrypted, injects them into sessions and changes them after use. Access is by policy, approval and time window</div></div>
-        <div class="req"><div class="req-ask"><span class="req-label">Requirement</span>Visibility of access to personal data, to detect and investigate unauthorised access</div><div class="req-how"><span class="req-label">How Vaultgate helps</span>Every privileged session is recorded, with typed commands for SSH and keystrokes for remote desktops. Sign-ins, approvals and password reveals are all audited</div></div>
-        <div class="req"><div class="req-ask"><span class="req-label">Requirement</span>Keep the logs for at least one year</div><div class="req-how"><span class="req-label">How Vaultgate helps</span>The audit log is kept for the life of the appliance. Set recordings to 365 days or more, or keep them forever</div></div>
-        <div class="req"><div class="req-ask"><span class="req-label">Requirement</span>Notify the Board and affected people of a breach</div><div class="req-how"><span class="req-label">How Vaultgate helps</span>The recorded sessions and audit trail show exactly which systems were reached, by whom and when, which scopes the notification</div></div>
-      </div>
-    </div>
-
-    <div class="spec-block" id="rbi">
-      <h2>Reserve Bank of India</h2>
-      <p>Banks, NBFCs, payment system operators and co-operative banks: the Master Direction on IT Governance, Risk, Controls and Assurance Practices (2023), the Cyber Security Framework for banks, and the IT outsourcing direction.</p>
-      <div class="reqs">
-        <div class="req"><div class="req-ask"><span class="req-label">Requirement</span>Privileged access management: vaulted and rotated administrator passwords</div><div class="req-how"><span class="req-label">How Vaultgate helps</span>Vault with AES-256-GCM envelope encryption; automatic rotation for servers, databases and network devices; passwords changed after each use</div></div>
-        <div class="req"><div class="req-ask"><span class="req-label">Requirement</span>Multi-factor authentication for privileged users</div><div class="req-how"><span class="req-label">How Vaultgate helps</span>Authenticator codes that administrators can require, and single sign-on with your own identity provider</div></div>
-        <div class="req"><div class="req-ask"><span class="req-label">Requirement</span>Monitoring and recording of privileged activity</div><div class="req-how"><span class="req-label">How Vaultgate helps</span>SSH, RDP and VNC sessions recorded and searchable; live monitoring; sessions ended on blocked commands or keywords</div></div>
-        <div class="req"><div class="req-ask"><span class="req-label">Requirement</span>Least privilege and need-based, time-bound access</div><div class="req-how"><span class="req-label">How Vaultgate helps</span>Approval workflows with time windows; personal just-in-time accounts created for a session and removed after it</div></div>
-        <div class="req"><div class="req-ask"><span class="req-label">Requirement</span>Periodic review of privileged access</div><div class="req-how"><span class="req-label">How Vaultgate helps</span>An auditor role that can see and report but not change anything; period reports of users, access, usage and findings</div></div>
-        <div class="req"><div class="req-ask"><span class="req-label">Requirement</span>Logs to the bank's SOC</div><div class="req-how"><span class="req-label">How Vaultgate helps</span>Every audit event forwarded to your SIEM over syslog, encrypted and in order</div></div>
-        <div class="req"><div class="req-ask"><span class="req-label">Requirement</span>Right to audit the vendor and continuity of critical services</div><div class="req-how"><span class="req-label">How Vaultgate helps</span>A self-hosted appliance under your control, with standby and automatic failover, encrypted backups and an offline recovery kit</div></div>
-      </div>
-    </div>
-
-    <div class="spec-block" id="sebi">
-      <h2>SEBI Cybersecurity and Cyber Resilience Framework (CSCRF, 2024)</h2>
-      <p>Stock brokers, depositories, exchanges, asset management companies and other SEBI-regulated entities.</p>
-      <div class="reqs">
-        <div class="req"><div class="req-ask"><span class="req-label">Requirement</span>Privileged identity and access management, with MFA</div><div class="req-how"><span class="req-label">How Vaultgate helps</span>Vault, rotation, approvals, MFA and recorded sessions for every administrator, in one appliance</div></div>
-        <div class="req"><div class="req-ask"><span class="req-label">Requirement</span>Logs collected and monitored by a SOC</div><div class="req-how"><span class="req-label">How Vaultgate helps</span>Real-time forwarding of every audit event to your SIEM, with the tamper-evident chain hash in each message</div></div>
-        <div class="req"><div class="req-ask"><span class="req-label">Requirement</span>Logs and data kept in India</div><div class="req-how"><span class="req-label">How Vaultgate helps</span>On-premises: no cloud service, no data leaves your network. Vaultgate Cloud: a dedicated server in India (AWS Hyderabad)</div></div>
-        <div class="req"><div class="req-ask"><span class="req-label">Requirement</span>Periodic access reviews</div><div class="req-how"><span class="req-label">How Vaultgate helps</span>Auditor role and period reports</div></div>
-      </div>
-    </div>
-
-    <div class="spec-block" id="irdai">
-      <h2>IRDAI Information and Cyber Security Guidelines (2023)</h2>
-      <p>Insurers and insurance intermediaries.</p>
-      <div class="reqs">
-        <div class="req"><div class="req-ask"><span class="req-label">Requirement</span>Control and monitoring of privileged and administrative access</div><div class="req-how"><span class="req-label">How Vaultgate helps</span>Brokered, recorded sessions with no password handed to people; approvals and MFA</div></div>
-        <div class="req"><div class="req-ask"><span class="req-label">Requirement</span>Logs kept for 180 days, in India, with time synchronised</div><div class="req-how"><span class="req-label">How Vaultgate helps</span>Audit log never deleted, recordings at least 180 days, NTP status and alerts, all on your own appliance</div></div>
-      </div>
-    </div>
+      check the current text of each framework, which its owners revise.</p>
 
     <div class="spec-block" id="iso">
       <h2>ISO/IEC 27001:2022</h2>
-      <p>The certification most Indian enterprises hold, and the baseline many sector regulators refer to.</p>
+      <p>The most widely held security certification, and the baseline many sector regulators refer to.</p>
       <div class="reqs">
         <div class="req"><div class="req-ask"><span class="req-label">Control</span>5.15 Access control, 5.18 Access rights</div><div class="req-how"><span class="req-label">How Vaultgate helps</span>Policies by user, group, server and account; approvals; reviews through the auditor role and reports</div></div>
         <div class="req"><div class="req-ask"><span class="req-label">Control</span>8.2 Privileged access rights</div><div class="req-how"><span class="req-label">How Vaultgate helps</span>Privileged accounts vaulted, rotated and reached only through Vaultgate</div></div>
@@ -107,11 +51,61 @@
       </div>
     </div>
 
+    <div class="spec-block" id="soc2">
+      <h2>SOC 2 (Trust Services Criteria)</h2>
+      <p>The attestation most service providers and SaaS companies are asked for by their customers.</p>
+      <div class="reqs">
+        <div class="req"><div class="req-ask"><span class="req-label">Criterion</span>CC6.1 Logical access security over protected information assets</div><div class="req-how"><span class="req-label">How Vaultgate helps</span>Privileged accounts vaulted with AES-256-GCM envelope encryption and reached only through Vaultgate; MFA and single sign-on</div></div>
+        <div class="req"><div class="req-ask"><span class="req-label">Criterion</span>CC6.2, CC6.3 Access granted, changed and removed by authorisation, with least privilege</div><div class="req-how"><span class="req-label">How Vaultgate helps</span>Policies by user, group, server and account; approval workflows with time windows; just-in-time accounts removed after use</div></div>
+        <div class="req"><div class="req-ask"><span class="req-label">Criterion</span>CC7.2 Monitoring of system components for anomalies</div><div class="req-how"><span class="req-label">How Vaultgate helps</span>Recorded sessions, live monitoring, blocked commands, email alerts and SIEM forwarding</div></div>
+        <div class="req"><div class="req-ask"><span class="req-label">Evidence</span>Proof for the auditor over the review period</div><div class="req-how"><span class="req-label">How Vaultgate helps</span>Period reports of users, access, usage and findings, and an auditor role that can see but not change</div></div>
+      </div>
+    </div>
+
+    <div class="spec-block" id="pci">
+      <h2>PCI DSS v4.0</h2>
+      <p>Any organisation that stores, processes or transmits payment card data.</p>
+      <div class="reqs">
+        <div class="req"><div class="req-ask"><span class="req-label">Requirement</span>7 Restrict access by business need to know</div><div class="req-how"><span class="req-label">How Vaultgate helps</span>Access by policy and approval; nobody needs to know server passwords</div></div>
+        <div class="req"><div class="req-ask"><span class="req-label">Requirement</span>8.4 MFA for administrative access</div><div class="req-how"><span class="req-label">How Vaultgate helps</span>Authenticator codes that administrators can require, and single sign-on with your identity provider</div></div>
+        <div class="req"><div class="req-ask"><span class="req-label">Requirement</span>8.6 System and application accounts managed, their passwords protected and changed</div><div class="req-how"><span class="req-label">How Vaultgate helps</span>Automatic rotation for servers, databases and network devices; a credential API so applications stop hard-coding passwords</div></div>
+        <div class="req"><div class="req-ask"><span class="req-label">Requirement</span>10.2 Audit logs of administrative actions; 10.5 a year of history</div><div class="req-how"><span class="req-label">How Vaultgate helps</span>Tamper-evident audit log kept for the life of the appliance; recordings kept 365 days or more</div></div>
+        <div class="req"><div class="req-ask"><span class="req-label">Requirement</span>10.6 Time synchronisation</div><div class="req-how"><span class="req-label">How Vaultgate helps</span>NTP servers set and checked from the console, with an alert if the clock loses sync</div></div>
+      </div>
+    </div>
+
+    <div class="spec-block" id="nist">
+      <h2>NIST SP 800-53 Rev. 5</h2>
+      <p>The control catalogue behind many government and regulated-industry programmes.</p>
+      <div class="reqs">
+        <div class="req"><div class="req-ask"><span class="req-label">Control</span>AC-2 Account management, AC-6 Least privilege</div><div class="req-how"><span class="req-label">How Vaultgate helps</span>Privileged accounts discovered, vaulted and rotated; time-bound, approved access; just-in-time accounts</div></div>
+        <div class="req"><div class="req-ask"><span class="req-label">Control</span>AC-6(9) Log use of privileged functions</div><div class="req-how"><span class="req-label">How Vaultgate helps</span>Every privileged session recorded, with typed commands for SSH and keystrokes for remote desktops</div></div>
+        <div class="req"><div class="req-ask"><span class="req-label">Control</span>IA-2(1) MFA for privileged accounts</div><div class="req-how"><span class="req-label">How Vaultgate helps</span>MFA and single sign-on for every administrator</div></div>
+        <div class="req"><div class="req-ask"><span class="req-label">Control</span>AU-2, AU-9, AU-12 Audit events, protected audit records</div><div class="req-how"><span class="req-label">How Vaultgate helps</span>Tamper-evident, hash-chained audit log, forwarded to your SIEM</div></div>
+        <div class="req"><div class="req-ask"><span class="req-label">Control</span>AU-8 Time stamps</div><div class="req-how"><span class="req-label">How Vaultgate helps</span>NTP status, offset and alerts on the Time page</div></div>
+      </div>
+    </div>
+
+    <div class="spec-block" id="privacy">
+      <h2>Data-protection laws</h2>
+      <p>Laws such as the GDPR and similar national laws require appropriate security for personal data, including control of who can reach it.</p>
+      <div class="reqs">
+        <div class="req"><div class="req-ask"><span class="req-label">Expectation</span>Appropriate technical measures, including access control</div><div class="req-how"><span class="req-label">How Vaultgate helps</span>Nobody needs to know server passwords: Vaultgate holds them encrypted, injects them into sessions and changes them after use</div></div>
+        <div class="req"><div class="req-ask"><span class="req-label">Expectation</span>Ability to detect and investigate unauthorised access</div><div class="req-how"><span class="req-label">How Vaultgate helps</span>Recorded, searchable sessions and an audit trail of sign-ins, approvals and password reveals</div></div>
+        <div class="req"><div class="req-ask"><span class="req-label">Expectation</span>Breach notification with facts</div><div class="req-how"><span class="req-label">How Vaultgate helps</span>The recordings and audit trail show which systems were reached, by whom and when, which scopes the notification</div></div>
+      </div>
+    </div>
+
+    <div class="spec-block" id="regional">
+      <h2>Regional and sector rules</h2>
+      <p>Many countries and sector regulators add specific rules on log retention, time sources and data location. Vaultgate supports them with configurable recording retention (180 days minimum), any NTP servers you choose, and on-premises deployment that keeps every record in your jurisdiction. Detailed mappings for specific regulators, such as financial-sector rules, are available on request.</p>
+    </div>
+
     <div class="spec-block" id="residency">
       <h2>Data residency</h2>
-      <p>On-premises, wherever you run Vaultgate, in India or anywhere else, everything it holds stays on your own appliance. Vaultgate Cloud keeps it on a server dedicated to you in India. Either way, data residency rules are straightforward to meet.</p>
+      <p>On-premises, wherever you run Vaultgate, everything it holds stays on your own appliance. Vaultgate Cloud keeps it on a server dedicated to you. Either way, data residency rules are straightforward to meet.</p>
       <div class="table-wrap"><table><tbody>
-        <tr><th>Deployment</th><td>An appliance on your own hardware or hypervisor, in your own data centre, with no cloud service. Or Vaultgate Cloud: a server dedicated to you in AWS's Hyderabad region</td></tr>
+        <tr><th>Deployment</th><td>An appliance on your own hardware or hypervisor, in your own data centre, with no cloud service. Or Vaultgate Cloud: a server on AWS dedicated to you</td></tr>
         <tr><th>What leaves the appliance</th><td>Nothing you don't send: email alerts to your mail server, events to your SIEM, backups to where you put them. The daily license check-in sends only the appliance's identity, version and usage counts, and offline activation removes it</td></tr>
         <tr><th>Evidence</th><td>Recordings and keystroke logs are encrypted on the appliance, the audit log is tamper-evident, and exports are limited to people you allow and audited</td></tr>
       </tbody></table></div>
@@ -121,8 +115,8 @@
       <h2>Shared responsibilities</h2>
       <div class="table-wrap"><table><tbody>
         <tr><th>Policies and reviews</th><td>Deciding who should have access, and reviewing it on schedule. Vaultgate enforces and records it</td></tr>
-        <tr><th>Incident reporting</th><td>Reporting to CERT-In, the Data Protection Board or your regulator. Vaultgate gives you the facts quickly</td></tr>
-        <tr><th>Retention settings</th><td>Choosing recording retention beyond the 180-day minimum to match your regulator and your own policy</td></tr>
+        <tr><th>Incident reporting</th><td>Reporting to your regulator or data-protection authority. Vaultgate gives you the facts quickly</td></tr>
+        <tr><th>Retention settings</th><td>Choosing recording retention beyond the 180-day minimum to match your regulators and your own policy</td></tr>
         <tr><th>Everything outside privileged access</th><td>Endpoint, network and application controls, and the rest of your security programme</td></tr>
       </tbody></table></div>
       <p class="note">Require a detailed control mapping for an audit or RFP? <a href="contact.html">Contact us</a> and our team will prepare it with you.</p>

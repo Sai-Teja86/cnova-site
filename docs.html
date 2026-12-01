@@ -275,7 +275,7 @@ sftp -P 2200 alice+root@web-01@vaultgate</code></pre>
           <li><b>Downloads</b> are set on the Storage page: <i>Encrypted</i> (default), <i>Plain</i> or <i>Off</i>. Changing it needs your password and MFA code, and is audited.</li>
           <li><b>Encrypted downloads:</b> the console shows a passphrase when you download. The <code>.vgrec</code> file's key also needs a secret that never leaves the appliance, so it opens only on the appliance that made it (or its standby, or an appliance restored from its backup), under <b>Sessions → Open recording file</b>. It's decrypted in your browser. Each download and each opening is in the audit log. Keep the passphrase apart from the file, and keep backups: if the appliance and its backups are lost, its files can't be opened.</li>
           <li><b>Plain downloads:</b> an evidence package with the recording, a player that works in any browser, the session details and typed commands.</li>
-          <li><b>Retention</b> is set on the Storage page. Recordings are kept forever until you set a period, and the shortest period is 180 days (CERT-In asks for 180 days of logs; 365 or more suits the DPDP Rules' one year). An appliance with a shorter period from before 0.1.0-48 is raised to 180 days, and that's audited. The audit log is never deleted.</li>
+          <li><b>Retention</b> is set on the Storage page. Recordings are kept forever until you set a period, and the shortest period is 180 days (many regulations ask for 180 days or one year of logs). An appliance with a shorter period from before 0.1.0-48 is raised to 180 days, and that's audited. The audit log is never deleted.</li>
         </ul></article>
       <article id="audit"><h3>Audit and reports</h3>
         <ul>
@@ -353,7 +353,7 @@ sftp -P 2200 alice+root@web-01@vaultgate</code></pre>
         </ul></article>
 
       <article id="time"><h3>Time and NTP</h3>
-        <p>Audit timestamps and recordings are evidence, so the appliance's clock must be right. In India, CERT-In's directions ask that clocks be synchronised to the NTP servers of NIC or NPL, or to your own NTP servers synchronised to them.</p>
+        <p>Audit timestamps and recordings are evidence, so the appliance's clock must be right. Some regulators require clocks synchronised to national time servers; in India, for example, CERT-In asks for synchronisation to the NTP servers of NIC or NPL, or to your own NTP servers synchronised to them.</p>
         <ul>
           <li>The <b>appliance console → Time</b> page shows whether the clock is synchronised, its offset and each NTP server's state.</li>
           <li>Enter up to 8 servers and save; <b>Use NIC and NPL servers</b> fills in <code>samay1.nic.in</code>, <code>samay2.nic.in</code> and <code>time.nplindia.org</code>. Check CERT-In's current list, and that the appliance can reach UDP port 123. Empty means Debian's public pool.</li>

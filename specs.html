@@ -40,7 +40,7 @@
     <div class="spec-block" id="appliance">
       <h2>Appliance</h2>
       <div class="table-wrap"><table><tbody>
-        <tr><th>Form</th><td>Self-hosted virtual or physical appliance, installed from one ISO. No internet needed to install. Or Vaultgate Cloud, hosted by us in India (early access)</td></tr>
+        <tr><th>Form</th><td>Self-hosted virtual or physical appliance, installed from one ISO. No internet needed to install. Or Vaultgate Cloud, hosted by us (early access)</td></tr>
         <tr><th>Operating system</th><td>Debian 12, hardened: root locked, firewall drops everything not listed under Network, the server screen shows a menu console instead of a login prompt</td></tr>
         <tr><th>Hypervisors</th><td>VMware, Microsoft Hyper-V (generation 1 and 2), Proxmox, KVM, Nutanix AHV. Guest tools included</td></tr>
         <tr><th>Physical</th><td>Any x86-64 server, BIOS or UEFI, Secure Boot supported</td></tr>
@@ -69,7 +69,7 @@
           <tr><td class="mono">1433, 1521, 3306, 5432, …</td><td>Outbound</td><td>Databases, on each one's own port</td></tr>
           <tr><td class="mono">587, 465 or 25/tcp</td><td>Outbound</td><td>Your mail server, when email notifications are on</td></tr>
           <tr><td class="mono">6514/tcp, 514/tcp or udp</td><td>Outbound</td><td>Your syslog collector or SIEM, when log forwarding is on</td></tr>
-          <tr><td class="mono">123/udp</td><td>Outbound</td><td>NTP servers (NIC and NPL in India, or your own)</td></tr>
+          <tr><td class="mono">123/udp</td><td>Outbound</td><td>NTP servers (your own or public)</td></tr>
           <tr><td class="mono">443/tcp</td><td>Outbound</td><td>OpenID Connect provider; license check-in once a day (not needed with offline activation)</td></tr>
         </tbody>
       </table></div>
