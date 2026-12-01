@@ -24,7 +24,8 @@ p { margin: 0 0 1em; }
 .top { position: sticky; top: 0; z-index: 20; display: flex; align-items: center; gap: 18px; padding: 12px clamp(16px, 4vw, 48px); background: var(--dark); border-bottom: 1px solid var(--dark-line); }
 .brand { display: flex; align-items: center; gap: 10px; color: #fff; text-decoration: none; font-weight: 700; font-size: 17px; }
 .brand small, .foot-brand small { display: block; font-weight: 400; font-size: 11px; color: var(--on-dark-muted); letter-spacing: .04em; }
-.logo { display: grid; place-items: center; flex: none; width: 34px; height: 34px; border-radius: 9px; background: linear-gradient(135deg, #0f766e, #14b8a6); box-shadow: 0 0 16px rgba(20,184,166,.45); }
+.logo { display: grid; place-items: center; flex: none; width: 34px; height: 34px; border-radius: 9px; background: #0f766e; box-shadow: 0 0 16px rgba(20,184,166,.35); }
+.logo svg { width: 100%; height: 100%; display: block; }
 .links { display: flex; gap: 4px; margin-left: auto; }
 .links a { color: #bcd3ce; text-decoration: none; font-size: 15px; padding: 6px 10px; border-radius: 8px; }
 .links a:hover { color: #fff; background: rgba(255,255,255,.06); }
