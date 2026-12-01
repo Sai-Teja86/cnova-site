@@ -11,11 +11,11 @@
 <meta property="og:type" content="website">
 <link rel="canonical" href="https://cnova.in/docs.html">
 <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%20120%20120'%3E%3Crect%20width='120'%20height='120'%20rx='28'%20fill='%230F766E'/%3E%3Cg%20fill='none'%20stroke='%23F3F1EA'%20stroke-width='10'%20stroke-linecap='round'%20stroke-linejoin='round'%3E%3Cpath%20d='M21%2040%20L36.5%2080%20L52%2040'/%3E%3Cpath%20d='M98.1%2046.5%20A21%2021%200%201%200%20103%2060%20L88%2060'/%3E%3C/g%3E%3Ccircle%20cx='76'%20cy='60'%20r='5'%20fill='%23E0A94A'/%3E%3C/svg%3E">
-<link rel="stylesheet" href="style.css?v=af3b5544da">
+<link rel="stylesheet" href="style.css?v=8a39a66f57">
 </head>
 <body>
 <header class="top">
-  <a class="brand" href="./" aria-label="Vaultgate home"><span class="logo"><svg width="34" height="34" viewBox="0 0 120 120" aria-hidden="true"><g fill="none" stroke="#F3F1EA" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"><path d="M21 40 L36.5 80 L52 40"/><path d="M98.1 46.5 A21 21 0 1 0 103 60 L88 60"/></g><circle cx="76" cy="60" r="5" fill="#E0A94A"/></svg></span><span class="brand-text">Vaultgate<small>by Cnova</small></span></a>
+  <a class="brand" href="./" aria-label="Vaultgate home"><span class="logo"><svg width="34" height="34" viewBox="0 0 120 120" aria-hidden="true"><g fill="none" stroke="#F3F1EA" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"><path d="M21 40 L36.5 80 L52 40"/><path d="M98.1 46.5 A21 21 0 1 0 103 60 L88 60"/></g><circle cx="76" cy="60" r="5" fill="#E0A94A"/></svg></span><span class="brand-text">Vaultgate<small>Privileged access</small></span></a>
   <button class="menu-btn" type="button" aria-label="Menu" aria-expanded="false" aria-controls="nav"><span></span><span></span><span></span></button>
   <nav class="links" id="nav" aria-label="Pages"><a href="./">Overview</a><a href="features.html">Features</a><a href="specs.html">Specs</a><a href="workflow.html">Workflow</a><a href="platforms.html">Platforms</a><a href="security.html">Security</a><a href="compliance.html">Compliance</a><a href="deployment.html">Deployment</a><a href="faq.html">FAQ</a><a href="docs.html" aria-current="page">Knowledge Base</a><a href="releases.html">Releases</a><a class="nav-cta" href="contact.html">Request a demo</a></nav>
   <a class="btn primary small cta-top" href="contact.html">Request a demo</a>
@@ -155,7 +155,7 @@
         <p>For appliances that can never reach the internet:</p>
         <ol>
           <li>On the License page, under <b>Offline activation</b>, enter the license key and click <b>Make request code</b>.</li>
-          <li>Copy the code or save it as a file, and send it to Cnova from any computer.</li>
+          <li>Copy the code or save it as a file, and send it to us from any computer.</li>
           <li>Upload the license file you receive, or paste its contents, and click <b>Install license file</b>.</li>
         </ol>
         <p>An offline license never checks in: it works until the license expires, plus the grace period. When you renew, repeat these steps. A license file only works on the appliance that made the request.</p></article>
@@ -311,7 +311,7 @@ sftp -P 2200 alice+root@web-01@vaultgate</code></pre>
         </ol>
         <p>If the primary stops answering, the standby takes over the virtual address in about 45 seconds. Live sessions end; users reconnect to the same address. A replaced primary that comes back stops serving by itself and says so. To use it again, factory-reset it on its server console, set it up as the new standby, and pair it from the new primary. There's no automatic switch back.</p></article>
       <article id="updates"><h3>Updates</h3>
-        <p>Updates are signed bundles (<code>.vgupdate</code>) from Cnova. On the <b>Updates</b> page, upload the file. Vaultgate checks its signature, shows its notes, and installs it after your password and MFA code. It saves the current version and database first, and goes back automatically if the new version doesn't start properly.</p>
+        <p>Updates are signed bundles (<code>.vgupdate</code>) from us. On the <b>Updates</b> page, upload the file. Vaultgate checks its signature, shows its notes, and installs it after your password and MFA code. It saves the current version and database first, and goes back automatically if the new version doesn't start properly.</p>
         <ul>
           <li><b>With failover,</b> install on the primary only: it updates the standby and witness first, then itself.</li>
           <li><b>Operating system patches:</b> appliances with internet access install Debian security updates by themselves. Offline appliances get them in update bundles, which install only packages newer than the appliance's own.</li>
@@ -431,12 +431,12 @@ sftp -P 2200 alice+root@web-01@vaultgate</code></pre>
       <article id="ts-license"><h3>License problems</h3>
         <ul>
           <li><b>Can't reach the licensing server:</b> allow outbound 443 to it, or use <a href="#license-offline">offline activation</a>. The appliance keeps working for 30 days meanwhile.</li>
-          <li><b>Issued for another appliance:</b> the license is tied to one appliance. After cloning or rebuilding a VM, activate again, and ask Cnova to release the old seat if needed.</li>
+          <li><b>Issued for another appliance:</b> the license is tied to one appliance. After cloning or rebuilding a VM, activate again, and ask us to release the old seat if needed.</li>
           <li><b>Program files have been changed:</b> the appliance found its files differ from the signed list made at build time. Reinstall from an official installer or apply an official update. The audit log names the files.</li>
         </ul></article>
       <article id="ts-update"><h3>An update was refused</h3>
         <ul>
-          <li><b>Signature not valid:</b> the file was damaged or didn't come from Cnova. Download it again.</li>
+          <li><b>Signature not valid:</b> the file was damaged or didn't come from us. Download it again.</li>
           <li><b>Not newer:</b> that version, or a newer one, is already installed.</li>
           <li><b>Updates ended:</b> the update was released after your license's update date. Renew, or apply the latest security-fix update.</li>
           <li><b>Rolled back:</b> the new version didn't start properly, so the previous one was restored. Send the result from the Updates page to support.</li>
@@ -472,9 +472,9 @@ sftp -P 2200 alice+root@web-01@vaultgate</code></pre>
 </section>
 </main>
 <footer class="foot">
-  <div class="foot-brand"><span class="logo"><svg width="34" height="34" viewBox="0 0 120 120" aria-hidden="true"><g fill="none" stroke="#F3F1EA" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"><path d="M21 40 L36.5 80 L52 40"/><path d="M98.1 46.5 A21 21 0 1 0 103 60 L88 60"/></g><circle cx="76" cy="60" r="5" fill="#E0A94A"/></svg></span><span>Vaultgate<small>Privileged access management by Cnova</small></span></div>
+  <div class="foot-brand"><span class="logo"><svg width="34" height="34" viewBox="0 0 120 120" aria-hidden="true"><g fill="none" stroke="#F3F1EA" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"><path d="M21 40 L36.5 80 L52 40"/><path d="M98.1 46.5 A21 21 0 1 0 103 60 L88 60"/></g><circle cx="76" cy="60" r="5" fill="#E0A94A"/></svg></span><span>Vaultgate<small>Privileged access management</small></span></div>
   <nav aria-label="Footer"><a href="./">Overview</a> · <a href="features.html">Features</a> · <a href="specs.html">Specs</a> · <a href="workflow.html">Workflow</a> · <a href="platforms.html">Platforms</a> · <a href="security.html">Security</a> · <a href="compliance.html">Compliance</a> · <a href="deployment.html">Deployment</a> · <a href="faq.html">FAQ</a> · <a href="docs.html">Knowledge Base</a> · <a href="releases.html">Releases</a> · <a href="contact.html">Contact</a> · <a href="privacy.html">Privacy</a> · <a href="terms.html">Terms</a></nav>
-  <span class="copy">© 2026 Cnova</span>
+  <span class="copy">© 2026 Vaultgate</span>
 </footer>
 <script src="site.js?v=286affa1ef" defer></script>
 </body>
