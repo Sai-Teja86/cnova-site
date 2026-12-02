@@ -299,3 +299,67 @@ td.mono { font-family: ui-monospace, Menlo, Consolas, monospace; white-space: no
 .legal li { margin-bottom: 8px; }
 .legal .eula { font-size: 14px; padding: 4px 22px 10px; border: 1px solid var(--border); border-radius: 10px; }
 .legal .eula h3 { margin: 22px 0 8px; font-size: 15px; }
+
+/* ---------------------------------------------------------------- home: the 3D vault door (CSS 3D, driven by site.js) */
+.vault-stage { position: relative; display: grid; justify-items: center; padding-bottom: 110px; perspective: 1400px; }
+.vault { --rx: 0deg; --ry: 0deg; --crack: 0; --open: 0; position: relative; width: min(100%, 430px); aspect-ratio: 1;
+  perspective: 1100px; transform-style: preserve-3d; transform: rotateX(var(--rx)) rotateY(var(--ry)); transition: transform .25s ease-out; }
+.vault > * { position: absolute; border-radius: 50%; }
+.vault-hole { inset: 7%; background: radial-gradient(circle at 50% 50%, #0b3b3a, #020809 70%); box-shadow: inset 0 0 40px #000; overflow: hidden; }
+.vault-light { position: absolute; inset: 0; background: radial-gradient(circle at 55% 50%, rgba(45,212,191,.9), rgba(224,169,74,.35) 35%, transparent 65%);
+  opacity: calc(var(--crack) * .5 + var(--open) * .9); transition: opacity .6s; }
+.vault-frame { inset: 0; background: radial-gradient(circle, transparent 62%, #0b2226 62.5%, #123a3d 66%, #1e5a5c 70%, #0d2c2f 76%, #3b6f6d 80%, #0b2226 86%);
+  box-shadow: 0 30px 80px rgba(0,0,0,.55), 0 0 60px rgba(20,184,166,.18); transform: translateZ(-2px); }
+.vault-frame::after { content: ""; position: absolute; inset: 0; border-radius: 50%; background: conic-gradient(from 200deg, transparent, rgba(255,255,255,.12), transparent 30%, rgba(224,169,74,.15) 55%, transparent 70%);
+  mask: radial-gradient(circle, transparent 64%, #000 65%); -webkit-mask: radial-gradient(circle, transparent 64%, #000 65%); }
+.vault-door { inset: 9%; transform-style: preserve-3d; transform-origin: 0% 50%;
+  transform: translateZ(14px) rotateY(calc((var(--crack) * 28 + var(--open) * 52) * -1deg)); transition: transform 1.2s cubic-bezier(.3,.7,.2,1); }
+.door-edge, .door-edge span, .door-face { position: absolute; inset: 0; border-radius: 50%; }
+.door-edge { transform-style: preserve-3d; }
+.door-edge span { background: #0a2a2c; border: 2px solid #1b4a4c; transform: translateZ(var(--z)); }
+.door-face { background: radial-gradient(circle at 35% 30%, #2a6f6b, #134a48 45%, #0b2f31 75%); box-shadow: inset 0 0 0 3px #2b7470, inset 0 0 40px rgba(0,0,0,.55), inset 0 2px 0 rgba(255,255,255,.12); transform-style: preserve-3d; }
+.door-ring { position: absolute; inset: 15%; border-radius: 50%; border: 3px solid rgba(224,169,74,.55); box-shadow: 0 0 0 10px rgba(0,0,0,.12), inset 0 0 18px rgba(0,0,0,.35); transform: translateZ(4px); }
+.bolts { position: absolute; inset: 0; }
+.bolts i { position: absolute; left: 50%; top: 50%; width: 9%; height: 4.2%; margin: -2.1% 0 0 -4.5%; border-radius: 3px; background: linear-gradient(180deg, #f0c674, #b7791f 60%, #7a4f12);
+  box-shadow: 0 1px 3px rgba(0,0,0,.5); transform: rotate(var(--a)) translateX(var(--bolt, 530%)) translateZ(2px); transition: transform .7s cubic-bezier(.5,0,.3,1) .9s; }
+.vault.unlocked .bolts i { --bolt: 440%; }
+.door-face::before { content: ""; position: absolute; inset: 4%; border-radius: 50%; border: 2px solid rgba(201,220,216,.12);
+  background: repeating-conic-gradient(from 0deg, rgba(255,255,255,.025) 0 2deg, transparent 2deg 4deg); }
+.door-face::after { content: ""; position: absolute; inset: 8%; border-radius: 50%;
+  background: radial-gradient(circle, #9fb9b4 0 1.6px, transparent 2px) 0 0 / 100% 100%;
+  -webkit-mask: radial-gradient(circle, transparent 92%, #000 93%); mask: radial-gradient(circle, transparent 92%, #000 93%); }
+.dial { position: absolute; inset: 32%; border-radius: 50%; background: radial-gradient(circle at 40% 35%, #f7d58c, #c88a2a 55%, #7a4f12);
+  box-shadow: 0 6px 14px rgba(0,0,0,.45), inset 0 0 0 3px rgba(0,0,0,.15); transform: translateZ(12px) rotate(var(--dial, 0deg)); transition: transform 1.6s cubic-bezier(.4,0,.2,1); }
+.vault.unlocked .dial { --dial: 450deg; }
+.ticks b { position: absolute; left: 50%; top: 2%; width: 2px; height: 7%; margin-left: -1px; background: rgba(60,35,5,.55); transform-origin: 50% 686%; transform: rotate(var(--a)); }
+.spokes i { position: absolute; left: 50%; top: 50%; width: 118%; height: 6%; margin: -3% 0 0 -59%; border-radius: 99px; background: linear-gradient(180deg, #f3d18a, #a86f1c); box-shadow: 0 3px 6px rgba(0,0,0,.35); transform: translateZ(6px); }
+.spokes i:nth-child(2) { transform: translateZ(6px) rotate(60deg); }
+.spokes i:nth-child(3) { transform: translateZ(6px) rotate(120deg); }
+.core { position: absolute; inset: 40%; border-radius: 26%; background: #0f766e; display: grid; place-items: center; box-shadow: 0 0 22px rgba(45,212,191,.6), inset 0 1px 0 rgba(255,255,255,.2); transform: translateZ(22px); }
+.core svg { width: 100%; height: 100%; }
+.vault-stage .demo { position: absolute; left: -4%; bottom: 0; width: min(88%, 360px); font-size: 13px; backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
+  background: rgba(6,20,22,.78); z-index: 2; }
+@media (max-width: 900px) {
+  .vault { width: min(78vw, 340px); }
+  .vault-stage .demo { position: relative; width: 100%; margin-top: 18px; }
+  .vault-stage { padding-bottom: 0; }
+}
+
+/* ---------------------------------------------------------------- features: the access map (canvas, site.js) */
+.head > .access-map { position: absolute; top: 0; right: 0; width: min(620px, 55%); height: 100%; max-width: none; pointer-events: none; }
+.head:has(.access-map) > *:not(.orb):not(.access-map) { z-index: 1; }
+@media (max-width: 900px) { .head > .access-map { width: 100%; opacity: .32; } }
+
+/* ---------------------------------------------------------------- motion across pages (classes set by site.js) */
+.motion .reveal { opacity: 0; transform: translateY(22px); transition: opacity .7s ease, transform .7s cubic-bezier(.2,.7,.2,1); transition-delay: calc(var(--i, 0) * 70ms); }
+.motion .reveal.in { opacity: 1; transform: none; }
+.motion .tilt { transform-style: preserve-3d; transition: transform .2s ease-out, box-shadow .2s; }
+.motion .tilt:hover { transform: perspective(800px) rotateX(var(--tx, 0deg)) rotateY(var(--ty, 0deg)) translateY(-3px); }
+.head::before, .hero::before { content: ""; position: absolute; inset: -40%; pointer-events: none;
+  background: conic-gradient(from 0deg at 60% 40%, transparent, rgba(45,212,191,.07), transparent 25%, rgba(224,169,74,.06) 50%, transparent 70%);
+  animation: aurora 26s linear infinite; }
+@keyframes aurora { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) {
+  .vault, .vault-door, .dial, .bolts i { transition: none !important; }
+  .head::before, .hero::before { animation: none; }
+}

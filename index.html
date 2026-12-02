@@ -11,7 +11,7 @@
 <meta property="og:type" content="website">
 <link rel="canonical" href="https://cnova.in/">
 <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%20120%20120'%3E%3Crect%20width='120'%20height='120'%20rx='28'%20fill='%230F766E'/%3E%3Cg%20fill='none'%20stroke='%23F3F1EA'%20stroke-width='10'%20stroke-linecap='round'%20stroke-linejoin='round'%3E%3Cpath%20d='M21%2040%20L36.5%2080%20L52%2040'/%3E%3Cpath%20d='M98.1%2046.5%20A21%2021%200%201%200%20103%2060%20L88%2060'/%3E%3C/g%3E%3Ccircle%20cx='76'%20cy='60'%20r='5'%20fill='%23E0A94A'/%3E%3C/svg%3E">
-<link rel="stylesheet" href="style.css?v=8a39a66f57">
+<link rel="stylesheet" href="style.css?v=ca301e24a5">
 </head>
 <body>
 <header class="top">
@@ -38,12 +38,27 @@
       <li><b>Mapped to the standards auditors use:</b> ISO 27001, SOC 2, PCI DSS and NIST 800-53</li>
     </ul>
   </div>
-  <div class="demo" aria-label="Example of a password rotation">
-    <div class="demo-head"><span></span><span></span><span></span> Rotation log</div>
-    <div class="line" style="--d:1">Rotating <b>svc_app</b> on <b>prod-db-01</b></div>
-    <div class="line" style="--d:2">New password stored as version 2</div>
-    <div class="line" style="--d:3">Verifying sign-in with the new password…</div>
-    <div class="line ok" style="--d:4">✓ Verified. The previous password is revoked.</div>
+  <div class="vault-stage">
+    <div class="vault" data-vault aria-hidden="true">
+      <div class="vault-hole"><div class="vault-light"></div></div>
+      <div class="vault-frame"></div>
+      <div class="vault-door">
+        <div class="door-edge"><span style="--z:-3px"></span><span style="--z:-6px"></span><span style="--z:-9px"></span><span style="--z:-12px"></span><span style="--z:-15px"></span><span style="--z:-18px"></span><span style="--z:-21px"></span></div>
+        <div class="door-face">
+          <div class="bolts"><i style="--a:0deg"></i><i style="--a:30deg"></i><i style="--a:60deg"></i><i style="--a:90deg"></i><i style="--a:120deg"></i><i style="--a:150deg"></i><i style="--a:180deg"></i><i style="--a:210deg"></i><i style="--a:240deg"></i><i style="--a:270deg"></i><i style="--a:300deg"></i><i style="--a:330deg"></i></div>
+          <div class="door-ring"></div>
+          <div class="dial"><div class="ticks"><b style="--a:0deg"></b><b style="--a:15deg"></b><b style="--a:30deg"></b><b style="--a:45deg"></b><b style="--a:60deg"></b><b style="--a:75deg"></b><b style="--a:90deg"></b><b style="--a:105deg"></b><b style="--a:120deg"></b><b style="--a:135deg"></b><b style="--a:150deg"></b><b style="--a:165deg"></b><b style="--a:180deg"></b><b style="--a:195deg"></b><b style="--a:210deg"></b><b style="--a:225deg"></b><b style="--a:240deg"></b><b style="--a:255deg"></b><b style="--a:270deg"></b><b style="--a:285deg"></b><b style="--a:300deg"></b><b style="--a:315deg"></b><b style="--a:330deg"></b><b style="--a:345deg"></b></div><div class="spokes"><i></i><i></i><i></i></div></div>
+          <div class="core"><svg viewBox="0 0 120 120"><g fill="none" stroke="#F3F1EA" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"><path d="M21 40 L36.5 80 L52 40"/><path d="M98.1 46.5 A21 21 0 1 0 103 60 L88 60"/></g><circle cx="76" cy="60" r="5" fill="#E0A94A"/></svg></div>
+        </div>
+      </div>
+    </div>
+    <div class="demo" aria-label="Example of a password rotation">
+      <div class="demo-head"><span></span><span></span><span></span> Rotation log</div>
+      <div class="line" style="--d:1">Rotating <b>svc_app</b> on <b>prod-db-01</b></div>
+      <div class="line" style="--d:2">New password stored as version 2</div>
+      <div class="line" style="--d:3">Verifying sign-in with the new password…</div>
+      <div class="line ok" style="--d:4">✓ Verified. The previous password is revoked.</div>
+    </div>
   </div>
 </section>
 
@@ -128,6 +143,6 @@
   <nav aria-label="Footer"><a href="./">Overview</a> · <a href="features.html">Features</a> · <a href="specs.html">Specs</a> · <a href="workflow.html">Workflow</a> · <a href="platforms.html">Platforms</a> · <a href="security.html">Security</a> · <a href="compliance.html">Compliance</a> · <a href="deployment.html">Deployment</a> · <a href="faq.html">FAQ</a> · <a href="docs.html">Knowledge Base</a> · <a href="releases.html">Releases</a> · <a href="contact.html">Contact</a> · <a href="privacy.html">Privacy</a> · <a href="terms.html">Terms</a></nav>
   <span class="copy">© 2026 Vaultgate</span>
 </footer>
-<script src="site.js?v=286affa1ef" defer></script>
+<script src="site.js?v=66434511e5" defer></script>
 </body>
 </html>
