@@ -35,14 +35,14 @@
     <div class="rel-current">
       <div>
         <p class="rel-tag">Current release</p>
-        <h2>Vaultgate 0.1.0-74</h2>
+        <h2>Vaultgate 0.1.0-75</h2>
         <p class="sub">Released 2 December 2026. On-premises: install it from the Updates page of the appliance console. Vaultgate Cloud: we install it for you. Failover pairs still on 0.1.0-29 or older: update the standby first, then the primary.</p>
       </div>
       <dl class="rel-files">
-        <dt>Installer</dt><dd><code>vaultgate-0.1.0-74-amd64.iso</code> · 438 MB</dd>
-        <dt>SHA-256</dt><dd><code class="hash">4a17bbd0845925025f8d4cf86ae715893d0c14620c63ac66220b20bf4be93dd2</code></dd>
-        <dt>Update</dt><dd><code>vaultgate-0.1.0-74.vgupdate</code> · 49 MB</dd>
-        <dt>SHA-256</dt><dd><code class="hash">3bd1dc85e0187a26109b8e0decd9b0880a46263ee5092b146d76aa8b04c870c5</code></dd>
+        <dt>Installer</dt><dd><code>vaultgate-0.1.0-75-amd64.iso</code> · 438 MB</dd>
+        <dt>SHA-256</dt><dd><code class="hash">84db654c035a80b2b9d4ef3106cbea84ba866d947a49aa8bfcf13e18baac524c</code></dd>
+        <dt>Update</dt><dd><code>vaultgate-0.1.0-75.vgupdate</code> · 49 MB</dd>
+        <dt>SHA-256</dt><dd><code class="hash">f72ef25e2f7973a9cb60a3d4b50aa2dcf0bb53ec1bfd19f588b6e48c0f558605</code></dd>
       </dl>
     </div>
   </div>
@@ -65,6 +65,11 @@
     <h2>Release history</h2>
     <p class="sub">From 0.1.0-53, each release says what it changes on an on-premises appliance and on Vaultgate Cloud (early access). Earlier releases are for on-premises appliances. On Vaultgate Cloud, we install each release for you.</p>
     <div class="rel-list">
+
+      <article class="rel"><header><h3>0.1.0-75</h3><time datetime="2026-12-02">2 Dec 2026</time><span class="pill">Improvement</span></header>
+          <div class="impact"><h4>On-premises</h4><ul><li><b>Choose the account when you connect.</b> In My Access, a system with both a shared account and your own personal JIT account is now one row with a choice. Your own account is made on the server only when you connect with it.</li><li><b>Applications:</b> set both a shared credential and a database for personal logins, and each user chooses at launch: <b>Launch as</b> the shared login, or <b>Launch with my own login</b>.</li><li><b>Personal JIT accounts list:</b> shows only accounts that exist or existed on a server. The ones a user could get are counted, not listed, since nothing is on a server yet.</li><li><b>Accounts:</b> the rotation badge now says <i>last rotation OK</i> instead of <i>success</i>, and the latest <b>Test</b> result is shown beside it, so a failed sign-in no longer sits under a green badge.</li></ul></div>
+          <div class="impact"><h4>Vaultgate Cloud</h4><ul><li>The same changes as on-premises.</li></ul></div>
+        </article>
 
       <article class="rel"><header><h3>0.1.0-74</h3><time datetime="2026-12-02">2 Dec 2026</time><span class="pill">Improvement</span></header>
           <div class="impact"><h4>On-premises</h4><ul><li>No change to how the appliance works. Installing it is optional.</li></ul></div>
