@@ -10,6 +10,7 @@ const finePointer = matchMedia("(pointer: fine)").matches;
 const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
 const ease = (k) => (k <= 0 ? 0 : k >= 1 ? 1 : k < 0.5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2);
 const span = (t, a, b) => ease((t - a) / (b - a));
+const smooth = (a, b, v) => { const k = clamp((v - a) / (b - a), 0, 1); return k * k * (3 - 2 * k); };
 
 // ------------------------------------------------------------------ the vault door (WebGL)
 
@@ -23,9 +24,9 @@ float sdBox(vec3 p, vec3 b){ vec3 q = abs(p) - b; return length(max(q, 0.)) + mi
 float sdCap(vec3 p, vec3 a, vec3 b, float r){ vec3 pa = p - a, ba = b - a; float h = clamp(dot(pa, ba) / dot(ba, ba), 0., 1.); return length(pa - ba * h) - r; }
 float sdTor(vec3 p, float R, float r){ return length(vec2(length(p.xy) - R, p.z)) - r; }
 vec2 polar(vec2 p, float n){ float s = 2. * PI / n; float k = floor(atan(p.y, p.x) / s + .5); return rot(-k * s) * p; }
-const float HX = -0.86;
-const vec2 DIAL = vec2(0.40, 0.40);
-vec3 doorSpace(vec3 p){ vec3 q = p; q.xz = rot(-uOpen) * (p.xz - vec2(HX, 0.)) + vec2(HX, 0.); return q; }
+const float HX = 0.86;  // the hinge is on the right: the door swings open from left to right
+const vec2 DIAL = vec2(-0.40, 0.40);
+vec3 doorSpace(vec3 p){ vec3 q = p; q.xz = rot(uOpen) * (p.xz - vec2(HX, 0.)) + vec2(HX, 0.); return q; }
 
 vec2 map(vec3 p){
   // the frame: a deep steel collar with a stepped lip, its back plate lit from inside
@@ -148,7 +149,7 @@ void main(){
   } else if (h.y < 3.5) {
     col = metal(vec3(.95, .68, .3), .2, n, v, l, occ, sh);
   } else if (h.y < 4.5) {  // the hub: teal enamel with the cream VG mark and its brass dot
-    vec3 nl = n; nl.xz = rot(-uOpen) * nl.xz;
+    vec3 nl = n; nl.xz = rot(uOpen) * nl.xz;
     if (nl.z > .85) {
       vec2 u = q.xy / .15 * 60. * vec2(1., -1.) + 60.;
       float m = mark(u), dot1 = length(u - vec2(76., 60.)) - 5.;
@@ -187,7 +188,10 @@ function vaultDoor(canvas, hero) {
   gl.vertexAttribPointer(0, 2, gl.FLOAT, false, 0, 0);
   const U = Object.fromEntries(["uRes", "uCam", "uDial", "uHandle", "uBolt", "uOpen", "uGlow"].map((n) => [n, gl.getUniformLocation(prog, n)]));
 
-  const cam = { yaw: 0.3, pitch: 0.12, ty: 0.3, tp: 0.12 };
+  const YAW = -0.3, PITCH = 0.12;
+  const cam = { yaw: YAW, pitch: PITCH, ty: YAW, tp: PITCH };
+  // away: 1 = the pointer is far from the door (open), 0 = right on it (shut and bolted)
+  const door = { away: 1, target: 1 };
   let scroll = 0, start = performance.now(), last = 0, raf = 0, visible = true;
   const size = () => {
     const dpr = Math.min(devicePixelRatio || 1, finePointer ? 1.75 : 1.25);
@@ -202,16 +206,20 @@ function vaultDoor(canvas, hero) {
     // the pointer sets where the camera wants to be; it follows with a short, steady lag
     const k = 1 - Math.exp(-dt * 7);
     cam.yaw += (cam.ty - cam.yaw) * k; cam.pitch += (cam.tp - cam.pitch) * k;
-    const crack = span(t, 2.5, 4.4) * 0.62;
+    door.away += (door.target - door.away) * (1 - Math.exp(-dt * 4.5));
+    // the opening on load, then the pointer: the nearer it comes, the further the door shuts, and it bolts when shut
+    const intro = span(t, 2.5, 4.4), lockOff = span(t, 1.9, 2.7), a = door.away;
+    const unbolt = Math.min(lockOff, smooth(0.04, 0.3, a));
+    const open = intro * a * 0.66 + scroll * 0.45 * a;
     gl.uniform2f(U.uRes, canvas.width, canvas.height);
     gl.uniform2f(U.uCam, cam.yaw, cam.pitch);
-    gl.uniform1f(U.uDial, span(t, 0.2, 1.8) * Math.PI * 5.2);
-    gl.uniform1f(U.uHandle, span(t, 1.3, 2.3) * Math.PI / 2);
-    gl.uniform1f(U.uBolt, 0.07 * (1 - span(t, 1.9, 2.7)));
-    gl.uniform1f(U.uOpen, crack + scroll * 0.7);
-    gl.uniform1f(U.uGlow, clamp(crack * 1.6 + scroll * 1.2, 0, 1.2));
+    gl.uniform1f(U.uDial, span(t, 0.2, 1.8) * Math.PI * 5.2 + (1 - a) * Math.PI * 1.5);
+    gl.uniform1f(U.uHandle, span(t, 1.3, 2.3) * Math.PI / 2 * smooth(0.02, 0.35, a));
+    gl.uniform1f(U.uBolt, 0.07 * (1 - unbolt));
+    gl.uniform1f(U.uOpen, open);
+    gl.uniform1f(U.uGlow, clamp(open * 1.7, 0, 1.2));
     gl.drawArrays(gl.TRIANGLES, 0, 3);
-    const settling = Math.abs(cam.ty - cam.yaw) + Math.abs(cam.tp - cam.pitch) > 0.0005;
+    const settling = Math.abs(cam.ty - cam.yaw) + Math.abs(cam.tp - cam.pitch) + Math.abs(door.target - door.away) > 0.0005;
     if (visible && !still && (t < 4.6 || settling)) raf = requestAnimationFrame(frame);
   };
   const kick = () => { if (!raf && visible) raf = requestAnimationFrame(frame); };
@@ -225,10 +233,13 @@ function vaultDoor(canvas, hero) {
       const r = canvas.getBoundingClientRect(), hr = hero.getBoundingClientRect();
       const x = clamp((e.clientX - (r.left + r.width / 2)) / (hr.width / 2), -1, 1);
       const y = clamp((e.clientY - (r.top + r.height / 2)) / (hr.height / 2), -1, 1);
-      cam.ty = 0.3 + x * 0.5; cam.tp = 0.12 - y * 0.32;
+      cam.ty = YAW + x * 0.5; cam.tp = PITCH - y * 0.32;
+      // distance from the door's centre, in door widths: within about half a door it is shut
+      const d = Math.hypot(e.clientX - (r.left + r.width / 2), e.clientY - (r.top + r.height / 2)) / r.width;
+      door.target = smooth(0.22, 0.85, d);
       kick();
     });
-    hero.addEventListener("pointerleave", () => { cam.ty = 0.3; cam.tp = 0.12; kick(); });
+    hero.addEventListener("pointerleave", () => { cam.ty = YAW; cam.tp = PITCH; door.target = 1; kick(); });
     addEventListener("scroll", () => { scroll = clamp(scrollY / (hero.offsetHeight * 0.85), 0, 1); kick(); }, { passive: true });
   }
   kick();
@@ -295,58 +306,418 @@ const sphere = (n) => Array.from({ length: n }, (_, i) => {
   return { x: Math.cos(t) * r, y, z: Math.sin(t) * r, i };
 });
 
+// --- shared drawing: depth-faded wireframes, curved paths with comet trails, ripples and labelled pills
+const depthAlpha = (z, r = 1) => .18 + .82 * clamp((1 - z / r) / 2, 0, 1);
+function wireSphere(ctx, s, r, alpha, rgb = "45,212,191", lat = 5, lon = 8) {
+  const seg = 36, lines = [];
+  for (let i = 1; i <= lat; i++) { const y = -1 + (2 * i) / (lat + 1), rr = Math.sqrt(1 - y * y); lines.push((t) => [Math.cos(t) * rr, y, Math.sin(t) * rr]); }
+  for (let j = 0; j < lon; j++) { const a = (j / lon) * Math.PI; lines.push((t) => [Math.cos(t) * Math.cos(a), Math.sin(t), Math.cos(t) * Math.sin(a)]); }
+  ctx.lineWidth = 1;
+  for (const f of lines) {
+    let prev = null;
+    for (let i = 0; i <= seg; i++) {
+      const [x, y, z] = f((i / seg) * Math.PI * 2), p = proj(s, x * r, y * r, z * r);
+      if (prev) { ctx.strokeStyle = `rgba(${rgb},${alpha * depthAlpha((p.z + prev.z) / 2, r)})`; ctx.beginPath(); ctx.moveTo(prev.x, prev.y); ctx.lineTo(p.x, p.y); ctx.stroke(); }
+      prev = p;
+    }
+  }
+}
+function orbit(ctx, s, r, tiltOff, alpha, rgb = "143,179,173") {
+  const q = { ...s, tilt: s.tilt + tiltOff };
+  let prev = null;
+  for (let i = 0; i <= 72; i++) {
+    const t = (i / 72) * Math.PI * 2, p = proj(q, Math.cos(t) * r, 0, Math.sin(t) * r);
+    if (prev) { ctx.strokeStyle = `rgba(${rgb},${alpha * depthAlpha((p.z + prev.z) / 2, r)})`; ctx.beginPath(); ctx.moveTo(prev.x, prev.y); ctx.lineTo(p.x, p.y); ctx.stroke(); }
+    prev = p;
+  }
+  return q;
+}
+const bez = (a, c, b, t) => ({ x: (1 - t) ** 2 * a.x + 2 * (1 - t) * t * c.x + t * t * b.x, y: (1 - t) ** 2 * a.y + 2 * (1 - t) * t * c.y + t * t * b.y });
+function comet(ctx, a, c, b, t, rgb, len = .28, width = 2) {
+  const n = 14, head = clamp(t, 0, 1), tail = clamp(t - len, 0, 1);
+  if (head <= 0) return;
+  let prev = bez(a, c, b, tail);
+  for (let i = 1; i <= n; i++) {
+    const k = tail + ((head - tail) * i) / n, p = bez(a, c, b, k);
+    ctx.strokeStyle = `rgba(${rgb},${(i / n) * .9})`; ctx.lineWidth = width * (i / n);
+    ctx.beginPath(); ctx.moveTo(prev.x, prev.y); ctx.lineTo(p.x, p.y); ctx.stroke(); prev = p;
+  }
+  ctx.lineWidth = 1;
+  if (t <= 1) glow(ctx, prev.x, prev.y, 9, `rgba(${rgb},.95)`);
+}
+function ripples(ctx, list, dt) {
+  for (let i = list.length - 1; i >= 0; i--) {
+    const r = list[i]; r.t += dt / 900;
+    if (r.t > 1) { list.splice(i, 1); continue; }
+    ctx.strokeStyle = `rgba(${r.rgb},${(1 - r.t) * .9})`; ctx.lineWidth = 1.5;
+    ctx.beginPath(); ctx.ellipse(r.x, r.y, 4 + r.t * 22, (4 + r.t * 22) * (r.flat || 1), 0, 0, 7); ctx.stroke(); ctx.lineWidth = 1;
+  }
+}
+function pill(ctx, s, text, x, y, rgb = "201,220,216", alpha = 1, align = "left") {
+  if (!s.labels || alpha <= .02) return;
+  ctx.font = MONO;
+  const w = ctx.measureText(text).width + 14, h = 19, x0 = align === "center" ? x - w / 2 : align === "right" ? x - w : x;
+  ctx.globalAlpha = alpha;
+  ctx.fillStyle = "rgba(6,20,22,.82)"; ctx.strokeStyle = `rgba(${rgb},.55)`;
+  ctx.beginPath(); ctx.roundRect ? ctx.roundRect(x0, y - h / 2, w, h, 9) : ctx.rect(x0, y - h / 2, w, h); ctx.fill(); ctx.stroke();
+  ctx.fillStyle = `rgb(${rgb})`; ctx.fillText(text, x0 + 7, y + 4);
+  ctx.globalAlpha = 1;
+}
+const RGB = { teal: "45,212,191", brass: "224,169,74", red: "248,113,113", blue: "147,197,253", violet: "196,181,253", green: "134,239,172", text: "201,220,216" };
+const pick = (list) => list[(Math.random() * list.length) | 0];
+function box3(ctx, s, cx, cy, cz, w, h, d, rgb, alpha = 1) {  // a shaded cuboid, faces drawn back to front
+  const V = [];
+  for (const x of [-w, w]) for (const y of [-h, h]) for (const z of [-d, d]) V.push(proj(s, cx + x, cy + y, cz + z));
+  const F = [[0, 1, 3, 2, -1], [4, 5, 7, 6, 1], [0, 1, 5, 4, -.4], [2, 3, 7, 6, .55], [0, 2, 6, 4, .2], [1, 3, 7, 5, -.2]];
+  F.map((f) => ({ f, z: (V[f[0]].z + V[f[1]].z + V[f[2]].z + V[f[3]].z) / 4 })).sort((a, b) => b.z - a.z).forEach(({ f }) => {
+    ctx.globalAlpha = alpha;
+    ctx.fillStyle = `rgba(${rgb},${.1 + .14 * (f[4] + 1)})`; ctx.strokeStyle = `rgba(${rgb},.75)`;
+    ctx.beginPath(); f.slice(0, 4).forEach((k, i) => (i ? ctx.lineTo(V[k].x, V[k].y) : ctx.moveTo(V[k].x, V[k].y))); ctx.closePath(); ctx.fill(); ctx.stroke();
+  });
+  ctx.globalAlpha = 1;
+  return proj(s, cx, cy, cz);
+}
+
 const SCENES = {
-  // Features: systems on a turning globe, sessions travelling to them from Vaultgate.
+  // Features: systems on a turning globe; each brokered session arcs out from Vaultgate and lands with a ripple.
   globe() {
-    const KINDS = [["circle", C.teal], ["db", C.brass], ["square", C.red], ["circle", C.blue]];
-    const NAMES = ["prod-db-01", "dc01", "fw-edge", "web-03", "core-sw1", "erp-app", "pay-db", "vpn-gw", "k8s-node4", "hr-sql"];
-    const nodes = sphere(46).map((n) => ({ ...n, kind: KINDS[n.i % 4], name: n.i % 5 === 0 ? NAMES[(n.i / 5) % NAMES.length] : "" }));
-    const pulses = [];
+    const KINDS = [["circle", "teal"], ["db", "brass"], ["square", "red"], ["circle", "blue"]];
+    const NAMES = ["prod-db-01", "dc01", "fw-edge", "web-03", "core-sw1", "erp-app", "pay-db", "vpn-gw", "k8s-node4", "hr-sql", "linux-17", "san-ctl"];
+    const nodes = sphere(54).map((n) => ({ ...n, kind: KINDS[n.i % 4], name: NAMES[n.i % NAMES.length] }));
+    const live = [], rip = [];
     return (ctx, s, dt) => {
-      s.a += dt * 0.00012;
-      for (const k of [1, 0.66]) ring(ctx, s, k, C.dim);
-      if (Math.random() < dt / 260 && pulses.length < 9) pulses.push({ to: nodes[(Math.random() * nodes.length) | 0], t: 0 });
-      for (const q of pulses) {
-        const p = proj(s, q.to.x, q.to.y, q.to.z), c = { x: s.cx, y: s.cy };
-        q.t += dt / 1400;
-        line(ctx, c, p, `rgba(45,212,191,${(p.z < .2 ? .6 : .2) * Math.min(1, 2.2 - q.t)})`, p.z < .2 ? 1.4 : 1);
-        const m = lerpP(c, p, Math.min(1, q.t)); ctx.fillStyle = "#e0f7f3"; ctx.beginPath(); ctx.arc(m.x, m.y, 2.2, 0, 7); ctx.fill();
-        if (q.t > 1) { ctx.strokeStyle = `rgba(224,169,74,${Math.max(0, 2 - q.t)})`; ctx.beginPath(); ctx.arc(p.x, p.y, 4 + (q.t - 1) * 14, 0, 7); ctx.stroke(); }
+      s.a += dt * 0.00011;
+      wireSphere(ctx, s, 1, .14);
+      if (Math.random() < dt / 420 && live.length < 6) live.push({ n: pick(nodes), t: 0 });
+      const c = { x: s.cx, y: s.cy };
+      for (let i = live.length - 1; i >= 0; i--) {
+        const q = live[i], n = q.n, p = proj(s, n.x, n.y, n.z), ctrl = proj(s, n.x * .55, n.y * .55 - .55, n.z * .55);
+        const before = q.t; q.t += dt / 1300;
+        if (before < 1 && q.t >= 1) { rip.push({ x: p.x, y: p.y, t: 0, rgb: RGB[n.kind[1]] }); q.p = p; }
+        comet(ctx, c, ctrl, p, q.t, RGB.teal, .35, p.z < .3 ? 2.2 : 1.2);
+        if (q.t > 1) pill(ctx, s, n.name, p.x + 10, p.y - 10, RGB[n.kind[1]], Math.max(0, 1 - (q.t - 1) * 1.2) * (p.z < .4 ? 1 : 0));
+        if (q.t > 2) live.splice(i, 1);
       }
-      for (let i = pulses.length - 1; i >= 0; i--) if (pulses[i].t > 2) pulses.splice(i, 1);
-      for (const n of nodes.map((n) => ({ n, p: proj(s, n.x, n.y, n.z) })).sort((a, b) => b.p.z - a.p.z)) {
-        ctx.globalAlpha = .25 + .75 * (1 - n.p.z) / 2; dot(ctx, n.p, n.n.kind[1], 3.4, n.n.kind[0]);
-        if (n.n.name && n.p.z < -.35) label(ctx, s, n.n.name, n.p.x + 8, n.p.y + 4);
-        ctx.globalAlpha = 1;
+      ripples(ctx, rip, dt);
+      for (const { n, p } of nodes.map((n) => ({ n, p: proj(s, n.x, n.y, n.z) })).sort((a, b) => b.p.z - a.p.z)) {
+        ctx.globalAlpha = depthAlpha(p.z); dot(ctx, p, `rgb(${RGB[n.kind[1]]})`, 3.4, n.kind[0]); ctx.globalAlpha = 1;
       }
       core(ctx, s.cx, s.cy);
     };
   },
 
-  // Specifications: the appliance with its real ports on orbits, traffic going in and out.
+  // Specifications: Vaultgate's real ports on three orbits, with traffic streaming in to it and out from it.
   ports() {
     const orbits = [
-      { r: .5, tilt: .95, speed: 1, color: C.teal, ports: ["443 HTTPS", "2200 SSH gateway"], inbound: true },
-      { r: .85, tilt: .55, speed: -.7, color: C.brass, ports: ["22 SSH", "3389 RDP", "5900 VNC", "445 SMB", "636 LDAPS"] },
-      { r: 1.18, tilt: 1.05, speed: .45, color: C.blue, ports: ["1433 SQL", "1521 Oracle", "5432 PostgreSQL", "6514 Syslog", "123 NTP"] },
+      { r: .55, tilt: .95, speed: 1, rgb: RGB.teal, ports: ["443 HTTPS", "2200 SSH gateway"], inbound: true },
+      { r: .84, tilt: .55, speed: -.7, rgb: RGB.brass, ports: ["22 SSH", "3389 RDP", "5900 VNC", "445 SMB", "636 LDAPS"] },
+      { r: 1.18, tilt: 1.05, speed: .45, rgb: RGB.blue, ports: ["1433 SQL Server", "1521 Oracle", "5432 PostgreSQL", "6514 Syslog", "123 NTP"] },
     ];
     return (ctx, s, dt, now) => {
-      s.a += dt * 0.0001;
+      s.a += dt * 0.00008;
+      ctx.save(); ctx.translate(s.cx, s.cy); ctx.rotate(now * .0004); ctx.strokeStyle = "rgba(45,212,191,.35)"; ctx.setLineDash([2, 7]);
+      ctx.beginPath(); ctx.arc(0, 0, 30, 0, 7); ctx.stroke(); ctx.rotate(-now * .0009); ctx.setLineDash([12, 10]); ctx.beginPath(); ctx.arc(0, 0, 40, 0, 7); ctx.stroke(); ctx.restore(); ctx.setLineDash([]);
+      const all = [];
       for (const o of orbits) {
-        ring(ctx, s, o.r, "rgba(143,179,173,.13)", o.tilt);
+        const q = orbit(ctx, s, o.r, o.tilt, .35);
         o.ports.forEach((name, i) => {
-          const t = now * 0.00012 * o.speed + (i / o.ports.length) * Math.PI * 2;
-          const p = proj({ ...s, tilt: s.tilt + o.tilt }, Math.cos(t) * o.r, 0, Math.sin(t) * o.r);
-          const flow = (now / 1600 + i * .37) % 1, k = o.inbound ? 1 - flow : flow;
-          const m = lerpP({ x: s.cx, y: s.cy }, p, k);
-          line(ctx, { x: s.cx, y: s.cy }, p, `rgba(143,179,173,${p.z < 0 ? .16 : .06})`);
-          ctx.fillStyle = o.color; ctx.globalAlpha = p.z < 0 ? .9 : .35; ctx.beginPath(); ctx.arc(m.x, m.y, 1.8, 0, 7); ctx.fill();
-          dot(ctx, p, o.color, 4, "square"); ctx.globalAlpha = 1;
-          if (p.z < .1) label(ctx, s, name, p.x + 9, p.y + 4, o.inbound ? C.teal : C.text);
+          const t = now * 0.00011 * o.speed + (i / o.ports.length) * Math.PI * 2;
+          all.push({ o, name, p: proj(q, Math.cos(t) * o.r, 0, Math.sin(t) * o.r) });
         });
       }
+      all.sort((a, b) => b.p.z - a.p.z);
+      for (const { o, name, p } of all) {
+        const front = p.z < 0;
+        ctx.strokeStyle = `rgba(${o.rgb},${front ? .7 : .18})`; ctx.lineWidth = front ? 1.4 : 1;
+        ctx.setLineDash([3, 7]); ctx.lineDashOffset = (o.inbound ? 1 : -1) * now * .03;
+        ctx.beginPath(); ctx.moveTo(s.cx, s.cy); ctx.lineTo(p.x, p.y); ctx.stroke(); ctx.setLineDash([]); ctx.lineWidth = 1;
+        ctx.globalAlpha = depthAlpha(p.z, 1.2); dot(ctx, p, `rgb(${o.rgb})`, 4.2, "square"); ctx.globalAlpha = 1;
+        if (front && Math.hypot(p.x - s.cx, p.y - s.cy) > 48) pill(ctx, s, name, p.x + (p.x < s.cx ? -9 : 9), p.y, o.rgb, depthAlpha(p.z, 1.2), p.x < s.cx ? "right" : "left");
+      }
       core(ctx, s.cx, s.cy);
-      label(ctx, s, "inbound", s.cx - 26, s.cy + 34, "rgba(45,212,191,.8)");
+      pill(ctx, s, "in: 443 · 2200   out: the rest", s.cx, s.cy + s.R * 1.32, RGB.text, .8, "center");
+    };
+  },
+
+  // Platforms: what Vaultgate manages, on three orbits; now and then a password is rotated on one of them.
+  platforms() {
+    const orbits = [
+      { r: .5, tilt: .95, speed: 1.1, rgb: RGB.teal, shape: "circle", items: ["Linux", "Windows", "Active Directory", "Unix"] },
+      { r: .84, tilt: .55, speed: -.75, rgb: RGB.brass, shape: "db", items: ["SQL Server", "Oracle", "MySQL", "PostgreSQL", "MariaDB"] },
+      { r: 1.18, tilt: 1.0, speed: .5, rgb: RGB.red, shape: "square", items: ["Cisco IOS", "FortiGate", "PAN-OS", "Junos", "Arista EOS", "F5 BIG-IP", "Check Point", "MikroTik"] },
+    ];
+    let event = null;
+    const rip = [];
+    return (ctx, s, dt, now) => {
+      s.a += dt * 0.00006;
+      const all = [];
+      for (const o of orbits) {
+        const q = orbit(ctx, s, o.r, o.tilt, .35);
+        o.items.forEach((name, i) => {
+          const t = now * 0.0001 * o.speed + (i / o.items.length) * Math.PI * 2;
+          all.push({ o, name, p: proj(q, Math.cos(t) * o.r, 0, Math.sin(t) * o.r) });
+        });
+      }
+      if (!event || event.t > 2.4) {
+        const front = all.filter((x) => x.p.z < -.1);
+        if (front.length) event = { name: pick(front).name, t: 0 };
+      }
+      all.sort((a, b) => b.p.z - a.p.z);
+      for (const it of all) {
+        ctx.globalAlpha = depthAlpha(it.p.z, 1.2); dot(ctx, it.p, `rgb(${it.o.rgb})`, 4.4, it.o.shape); ctx.globalAlpha = 1;
+        if (it.p.z < .05 && Math.hypot(it.p.x - s.cx, it.p.y - s.cy) > 48) pill(ctx, s, it.name, it.p.x + (it.p.x < s.cx ? -10 : 10), it.p.y, it.o.rgb, depthAlpha(it.p.z, 1.2) * .85, it.p.x < s.cx ? "right" : "left");
+      }
+      if (event) {
+        const it = all.find((x) => x.name === event.name), before = event.t;
+        event.t += dt / 1000;
+        if (it) {
+          const c = { x: s.cx, y: s.cy }, ctrl = { x: (s.cx + it.p.x) / 2, y: Math.min(s.cy, it.p.y) - 40 };
+          comet(ctx, c, ctrl, it.p, event.t, RGB.brass, .4, 2.2);
+          if (before < 1 && event.t >= 1) rip.push({ x: it.p.x, y: it.p.y, t: 0, rgb: RGB.brass });
+          if (event.t > 1) pill(ctx, s, "password rotated ✓", it.p.x + 10, it.p.y - 22, RGB.green, Math.max(0, 1 - (event.t - 1.6) * 1.5));
+        }
+      }
+      ripples(ctx, rip, dt);
+      core(ctx, s.cx, s.cy);
+    };
+  },
+
+  // Security: shells of protection around the vault; hostile traffic breaks on the outer shell, approved sessions pass.
+  shield() {
+    const layers = [["TLS 1.3", 1.18, .00012], ["MFA", .9, -.00016], ["Policy", .66, .0002], ["AES-256-GCM", .44, -.00025]];
+    const parts = [], rip = [];
+    return (ctx, s, dt, now) => {
+      layers.forEach(([name, r, spin], i) => {
+        wireSphere(ctx, { ...s, a: now * spin }, r, .08 + i * .05, i === 3 ? RGB.brass : RGB.teal, 4, 6);
+      });
+      if (Math.random() < dt / 380 && parts.length < 12) {
+        const u = Math.random() * 2 - 1, th = Math.random() * Math.PI * 2, rr = Math.sqrt(1 - u * u);
+        parts.push({ d: [Math.cos(th) * rr, u * .7, Math.sin(th) * rr], r: 2, ok: Math.random() < .4, trail: [], hit: false });
+      }
+      for (let i = parts.length - 1; i >= 0; i--) {
+        const q = parts[i];
+        q.r -= dt / 1000 * (q.hit ? -.9 : .75);
+        if (!q.ok && !q.hit && q.r <= 1.18) { q.hit = true; const p = proj(s, q.d[0] * 1.18, q.d[1] * 1.18, q.d[2] * 1.18); rip.push({ x: p.x, y: p.y, t: 0, rgb: RGB.red }); }
+        if (q.ok) for (const [, r] of layers) if (Math.abs(q.r - r) < .02) { const p = proj(s, q.d[0] * r, q.d[1] * r, q.d[2] * r); glow(ctx, p.x, p.y, 12, "rgba(45,212,191,.7)"); }
+        const p = proj(s, q.d[0] * q.r, q.d[1] * q.r, q.d[2] * q.r);
+        q.trail.push(p); if (q.trail.length > 10) q.trail.shift();
+        const rgb = q.ok ? RGB.teal : RGB.red;
+        for (let k = 1; k < q.trail.length; k++) { ctx.strokeStyle = `rgba(${rgb},${k / q.trail.length * .9})`; ctx.lineWidth = 2 * k / q.trail.length; ctx.beginPath(); ctx.moveTo(q.trail[k - 1].x, q.trail[k - 1].y); ctx.lineTo(q.trail[k].x, q.trail[k].y); ctx.stroke(); }
+        ctx.lineWidth = 1;
+        if ((q.ok && q.r < .08) || q.r > 2.1) { if (q.ok) glow(ctx, s.cx, s.cy, 40, "rgba(45,212,191,.8)"); parts.splice(i, 1); }
+      }
+      ripples(ctx, rip, dt);
+      core(ctx, s.cx, s.cy, 12);
+      layers.forEach(([name, r], i) => {
+        const a = -.75 + i * .5, x = s.cx + Math.cos(a) * s.R * r, y = s.cy + Math.sin(a) * s.R * r;
+        ctx.fillStyle = `rgb(${i === 3 ? RGB.brass : RGB.teal})`; ctx.beginPath(); ctx.arc(x, y, 2.5, 0, 7); ctx.fill();
+        pill(ctx, s, name, x + 8, y, i === 3 ? RGB.brass : RGB.teal, .9);
+      });
+    };
+  },
+
+  // Compliance: the audit log as a hash chain. New events are sealed to the one before; a check runs down the chain.
+  chain() {
+    const STD = ["ISO 27001", "SOC 2", "PCI DSS v4.0", "NIST 800-53", "DPDP Act", "CERT-In"];
+    const hex = (i) => ((i * 2654435761) >>> 0).toString(16).padStart(8, "0").slice(0, 6);
+    let shift = 0;
+    return (ctx, s, dt, now) => {
+      shift += dt / 2400;
+      const q = { ...s, a: -.62 + Math.sin(now * .00014) * .1, tilt: .42 };
+      const n = 5, base = Math.floor(shift), f = shift - base, gap = .4;
+      const verify = (now / 3800) % 1.4;
+      const pos = [];
+      for (let i = 0; i < n; i++) pos.push({ id: base + i, x: (i - f - (n - 1) / 2) * gap + .32 });
+      for (let i = 0; i < n - 1; i++) {
+        const a = proj(q, pos[i].x + .13, 0, 0), b = proj(q, pos[i + 1].x - .13, 0, 0);
+        line(ctx, a, b, `rgba(${RGB.brass},${i === n - 2 ? .3 + .6 * f : .85})`, 2);
+      }
+      pos.forEach((b, i) => {
+        const fade = i === 0 ? 1 - f : i === n - 1 ? Math.min(1, f * 2) : 1;
+        const checked = Math.abs((b.x + 1.2) / 2.4 - verify) < .08;
+        const c = box3(ctx, q, b.x, 0, 0, .13, .13, .13, checked ? RGB.green : RGB.teal, fade);
+        ctx.globalAlpha = fade; pill(ctx, s, `#${hex(b.id)}`, c.x, c.y + 38 * c.k, checked ? RGB.green : RGB.text, fade, "center"); ctx.globalAlpha = 1;
+        if (checked) glow(ctx, c.x, c.y, 30, "rgba(134,239,172,.55)");
+      });
+      const last = proj(q, pos[n - 1].x, 0, 0);
+      if (f < .4) glow(ctx, last.x, last.y, 44, `rgba(45,212,191,${.7 * (1 - f / .4)})`);
+      STD.forEach((name, i) => {
+        const t = now * .0001 + (i / STD.length) * Math.PI * 2;
+        const p = proj(s, Math.cos(t) * 1.25, -.78 + Math.sin(t) * .08, Math.sin(t) * .45);
+        pill(ctx, s, name, p.x, p.y, RGB.brass, depthAlpha(p.z, .6) * .95, "center");
+      });
+    };
+  },
+
+  // Deployment: your data centre (primary, standby, witness) and Vaultgate Cloud over an outbound connector. Every
+  // few seconds the primary fails and the standby takes over the address, as automatic failover does.
+  sites() {
+    const racks = [["Primary", -1.15, .05, .2], ["Standby", -.45, .05, .2], ["Witness", -.8, .05, -.45]];
+    return (ctx, s, dt, now) => {
+      const q = { ...s, cx: s.cx - s.R * .05, cy: s.cy + s.R * .08, R: s.R * .85, a: -.25 + Math.sin(now * .00012) * .15, tilt: .45 };
+      const cyc = (now / 1000) % 11, down = cyc > 5.5 && cyc < 9.5, moved = cyc > 6.6 && cyc < 10.2;
+      const floor = [[-1.5, -.8], [-.1, -.8], [-.1, .65], [-1.5, .65]].map(([x, z]) => proj(q, x, .3, z));
+      ctx.fillStyle = "rgba(45,212,191,.05)"; ctx.strokeStyle = "rgba(143,179,173,.25)"; ctx.setLineDash([3, 5]);
+      ctx.beginPath(); floor.forEach((p, i) => (i ? ctx.lineTo(p.x, p.y) : ctx.moveTo(p.x, p.y))); ctx.closePath(); ctx.fill(); ctx.stroke(); ctx.setLineDash([]);
+      const P = racks.map(([name, x, y, z], i) => {
+        const bad = i === 0 && down;
+        const c = box3(ctx, q, x, y - .12, z, .09, .26, .09, bad ? RGB.red : i === 2 ? RGB.blue : RGB.teal);
+        for (let l = 0; l < 4; l++) { const led = proj(q, x - .095, y - .3 + l * .1, z - .05); ctx.fillStyle = bad ? "#f87171" : (Math.floor(now / 300 + l + i) % 3 ? "#86efac" : "#14532d"); ctx.fillRect(led.x - 1.5, led.y - 1.5, 3, 3); }
+        return { name, c: proj(q, x, y - .5, z), under: proj(q, x, y + .32, z), base: c, bad };
+      });
+      for (const [a, b] of [[0, 2], [1, 2], [0, 1]]) line(ctx, P[a].base, P[b].base, `rgba(${RGB.text},.25)`, 1, [2, 4]);
+      if (!down) { const m = lerpP(P[0].base, P[1].base, (now / 1200) % 1); glow(ctx, m.x, m.y, 9, "rgba(45,212,191,.9)"); }
+      else { const m = lerpP(P[2].base, P[1].base, (now / 500) % 1); glow(ctx, m.x, m.y, 9, "rgba(147,197,253,.9)"); }
+      const vipOn = moved ? P[1] : P[0];
+      pill(ctx, s, "virtual address", vipOn.c.x, vipOn.c.y - 6, RGB.brass, 1, "center");
+      P.forEach((r) => pill(ctx, s, r.bad ? `${r.name}: down` : r.name, r.under.x, r.under.y + 6, r.bad ? RGB.red : RGB.text, .9, "center"));
+      const conn = proj(q, -.2, .25, -.65), cloud = proj(q, .95, -.25, -.1), ctrl = proj(q, .45, -.9, -.35);
+      dot(ctx, conn, `rgb(${RGB.brass})`, 4.6, "square");
+      ctx.strokeStyle = "rgba(224,169,74,.35)"; ctx.lineWidth = 6; ctx.beginPath(); ctx.moveTo(conn.x, conn.y); ctx.quadraticCurveTo(ctrl.x, ctrl.y, cloud.x, cloud.y); ctx.stroke(); ctx.lineWidth = 1;
+      for (let k = 0; k < 5; k++) { const t = ((now / 1800) + k / 5) % 1, p = bez(conn, ctrl, cloud, t); glow(ctx, p.x, p.y, 7, "rgba(224,169,74,.95)"); }
+      pill(ctx, s, "connector: outbound only", conn.x + 20, conn.y + 22, RGB.brass, .9, "center");
+      wireSphere(ctx, { ...s, cx: cloud.x, cy: cloud.y, R: s.R * .9, a: now * .0002, tilt: .4 }, .32, .25, RGB.teal, 3, 5);
+      core(ctx, cloud.x, cloud.y, 13);
+      pill(ctx, s, "Vaultgate Cloud", cloud.x, cloud.y + 46, RGB.teal, .95, "center");
+    };
+  },
+
+  // Knowledge Base: the real articles, grouped round their categories. Typing in the search lights up what matches;
+  // otherwise a reader moves from article to article.
+  graph() {
+    const cats = [], palette = [RGB.teal, RGB.brass, RGB.blue, RGB.violet, RGB.green, RGB.red];
+    let cur = null;
+    document.querySelectorAll(".kb-body > *").forEach((el) => {
+      if (el.classList.contains("kb-cat")) cats.push(cur = { name: el.textContent.trim(), arts: [] });
+      else if (el.tagName === "ARTICLE" && cur) cur.arts.push({ el, title: el.querySelector("h3")?.textContent.trim() || el.id });
+    });
+    if (!cats.length) return SCENES.answers();
+    const hubs = sphere(Math.max(cats.length, 2)).slice(0, cats.length);
+    let seed = 7;
+    const rnd = () => ((seed = (seed * 16807) % 2147483647) / 2147483647);
+    const nodes = [];
+    cats.forEach((c, i) => {
+      const h = hubs[i], H = [h.x * .7, h.y * .7, h.z * .7];
+      c.pos = H; c.rgb = palette[i % palette.length];
+      c.arts.forEach((a) => {
+        const v = [rnd() - .5, rnd() - .5, rnd() - .5], l = Math.hypot(...v) || 1, r = .16 + rnd() * .14;
+        a.pos = [H[0] + v[0] / l * r, H[1] + v[1] / l * r, H[2] + v[2] / l * r]; a.cat = c; nodes.push(a);
+      });
+    });
+    const q = document.getElementById("kb-q");
+    let reader = { a: pick(nodes), t: 0 };
+    return (ctx, s, dt, now) => {
+      s.a += dt * .00007;
+      const searching = q && q.value.trim().length > 0;
+      const P = (v) => proj(s, v[0], v[1], v[2]);
+      for (const c of cats) {
+        const hp = P(c.pos);
+        line(ctx, { x: s.cx, y: s.cy }, hp, `rgba(${c.rgb},${searching ? .08 : .22})`);
+        for (const a of c.arts) line(ctx, hp, P(a.pos), `rgba(${c.rgb},${(searching ? (a.el.hidden ? .03 : .5) : .2) * depthAlpha(hp.z)})`);
+      }
+      const drawn = nodes.map((a) => ({ a, p: P(a.pos) })).sort((x, y) => y.p.z - x.p.z);
+      for (const { a, p } of drawn) {
+        const on = searching && !a.el.hidden;
+        ctx.globalAlpha = (searching ? (on ? 1 : .12) : depthAlpha(p.z)) ;
+        if (on) glow(ctx, p.x, p.y, 14, `rgba(${a.cat.rgb},.8)`);
+        dot(ctx, p, `rgb(${a.cat.rgb})`, on ? 4.2 : 3.2); ctx.globalAlpha = 1;
+      }
+      if (searching) {
+        const hits = drawn.filter(({ a }) => !a.el.hidden);
+        hits.forEach(({ a, p }, i) => {
+          comet(ctx, { x: s.cx, y: s.cy }, { x: (s.cx + p.x) / 2, y: (s.cy + p.y) / 2 - 30 }, p, ((now / 1400) + i * .13) % 1.3, a.cat.rgb, .3, 1.6);
+        });
+        hits.slice(-7).forEach(({ a, p }) => pill(ctx, s, a.title, p.x + 9, p.y, a.cat.rgb, .95));
+        if (!hits.length) pill(ctx, s, "no match", s.cx, s.cy + 40, RGB.red, .9, "center");
+      } else {
+        reader.t += dt / 1700;
+        if (reader.t > 1.6) reader = { a: pick(nodes), t: 0 };
+        const p = P(reader.a.pos), hp = P(reader.a.cat.pos);
+        comet(ctx, hp, { x: (hp.x + p.x) / 2, y: Math.min(hp.y, p.y) - 18 }, p, reader.t, reader.a.cat.rgb, .45, 1.8);
+        if (reader.t > 1) pill(ctx, s, reader.a.title, p.x + 10, p.y, reader.a.cat.rgb, Math.min(1, (reader.t - 1) * 4));
+        for (const c of cats) { const hp2 = P(c.pos); if (hp2.z < .1) pill(ctx, s, c.name, hp2.x, hp2.y - 14, c.rgb, depthAlpha(hp2.z, .7) * .9, "center"); }
+      }
+      core(ctx, s.cx, s.cy, 12);
+    };
+  },
+
+  // FAQ: the page's own questions on a globe; one at a time is answered and shown.
+  answers() {
+    const qs = [...document.querySelectorAll("details summary")].map((x) => x.textContent.trim()).slice(0, 16);
+    const list = qs.length ? qs : Array.from({ length: 12 }, (_, i) => `Question ${i + 1}`);
+    const nodes = sphere(list.length).map((n, i) => ({ ...n, q: list[i].length > 42 ? `${list[i].slice(0, 40)}…` : list[i] }));
+    let cur = null;
+    const done = new Set();
+    return (ctx, s, dt, now) => {
+      s.a += dt * .0001;
+      wireSphere(ctx, s, 1, .1);
+      if (!cur || cur.t > 2.6) {
+        const front = nodes.map((n) => ({ n, p: proj(s, n.x, n.y, n.z) })).filter((x) => x.p.z < -.2);
+        if (front.length) { cur = { n: pick(front).n, t: 0 }; }
+      }
+      const c = { x: s.cx, y: s.cy };
+      for (const { n, p } of nodes.map((n) => ({ n, p: proj(s, n.x, n.y, n.z) })).sort((a, b) => b.p.z - a.p.z)) {
+        const active = cur && cur.n === n && cur.t > 1;
+        ctx.globalAlpha = depthAlpha(p.z);
+        if (active) glow(ctx, p.x, p.y, 20, "rgba(45,212,191,.85)");
+        ctx.font = `bold ${Math.round(14 * p.k)}px system-ui, sans-serif`; ctx.textAlign = "center";
+        ctx.fillStyle = active || done.has(n.i) ? `rgb(${RGB.teal})` : `rgb(${RGB.brass})`;
+        ctx.fillText(active || done.has(n.i) ? "✓" : "?", p.x, p.y + 5); ctx.textAlign = "start"; ctx.globalAlpha = 1;
+      }
+      if (cur) {
+        const p = proj(s, cur.n.x, cur.n.y, cur.n.z), before = cur.t;
+        cur.t += dt / 1000;
+        comet(ctx, c, { x: (c.x + p.x) / 2, y: Math.min(c.y, p.y) - 30 }, p, cur.t, RGB.teal, .4, 2);
+        if (before < 1 && cur.t >= 1) done.add(cur.n.i);
+        if (cur.t > 1) pill(ctx, s, cur.n.q, Math.min(p.x + 12, s.w - 300), p.y - 18, RGB.teal, Math.min(1, (cur.t - 1) * 4) * Math.max(0, 1 - (cur.t - 2.2) * 3));
+        if (done.size > nodes.length * .7) done.clear();
+      }
+      core(ctx, s.cx, s.cy, 12);
+    };
+  },
+
+  // Contact: a message from you across the globe to our team, and the reply back.
+  contact() {
+    return (ctx, s, dt, now) => {
+      s.a += dt * .00008;
+      wireSphere(ctx, s, .95, .16);
+      const you = proj(s, -.75, .25, -.6), us = { x: s.cx + s.R * 1.05, y: s.cy - s.R * .45, k: 1 };
+      const ctrl = { x: (you.x + us.x) / 2, y: Math.min(you.y, us.y) - s.R * .7 };
+      ctx.strokeStyle = "rgba(143,179,173,.3)"; ctx.setLineDash([3, 6]); ctx.beginPath(); ctx.moveTo(you.x, you.y); ctx.quadraticCurveTo(ctrl.x, ctrl.y, us.x, us.y); ctx.stroke(); ctx.setLineDash([]);
+      const k = (now / 2400) % 2;
+      if (k < 1) comet(ctx, you, ctrl, us, k * 1.1, RGB.brass, .35, 2.2);
+      else comet(ctx, us, ctrl, you, (k - 1) * 1.1, RGB.teal, .35, 2.2);
+      glow(ctx, you.x, you.y, 22, "rgba(224,169,74,.7)"); dot(ctx, you, `rgb(${RGB.brass})`, 5.5);
+      pill(ctx, s, "you", you.x, you.y + 22, RGB.brass, 1, "center");
+      core(ctx, us.x, us.y, 14);
+      pill(ctx, s, k < 1 ? "request received" : "our team replies", us.x, us.y + 38, RGB.teal, 1, "center");
+    };
+  },
+
+  // Privacy: what we hold stays inside its boundary; anything heading out is turned back.
+  contained() {
+    const parts = Array.from({ length: 30 }, () => ({ a: Math.random() * 7, b: Math.random() * 7, r: .25 + Math.random() * .55, v: .4 + Math.random(), trail: [] }));
+    const rip = [];
+    let leak = null;
+    return (ctx, s, dt, now) => {
+      s.a += dt * .0001;
+      wireSphere(ctx, s, 1, .32);
+      for (const q of parts) {
+        const t = now * .00035 * q.v;
+        const p = proj(s, Math.cos(q.a + t) * q.r, Math.sin(q.b + t * .7) * q.r * .8, Math.sin(q.a + t) * q.r);
+        q.trail.push(p); if (q.trail.length > 6) q.trail.shift();
+        for (let k = 1; k < q.trail.length; k++) { ctx.strokeStyle = `rgba(${RGB.teal},${k / q.trail.length * .5 * depthAlpha(p.z)})`; ctx.beginPath(); ctx.moveTo(q.trail[k - 1].x, q.trail[k - 1].y); ctx.lineTo(q.trail[k].x, q.trail[k].y); ctx.stroke(); }
+        ctx.globalAlpha = depthAlpha(p.z); dot(ctx, p, `rgb(${RGB.teal})`, 2.3); ctx.globalAlpha = 1;
+      }
+      if (!leak || leak.t > 2) { const th = Math.random() * 7; leak = { d: [Math.cos(th), (Math.random() - .5) * .6, Math.sin(th)], t: 0, hit: false }; }
+      leak.t += dt / 1000;
+      const r = leak.t < 1 ? leak.t : 1 - (leak.t - 1) * .6;
+      const p = proj(s, leak.d[0] * r, leak.d[1] * r, leak.d[2] * r);
+      if (!leak.hit && leak.t >= 1) { leak.hit = true; rip.push({ x: p.x, y: p.y, t: 0, rgb: RGB.brass }); }
+      glow(ctx, p.x, p.y, 8, "rgba(224,169,74,.9)");
+      ripples(ctx, rip, dt);
+      pill(ctx, s, "your data stays here", s.cx, s.cy - s.R - 14, RGB.teal, .9, "center");
+      core(ctx, s.cx, s.cy, 11);
     };
   },
 
@@ -376,160 +747,6 @@ const SCENES = {
     };
   },
 
-  // Platforms: three orbits of what Vaultgate manages, by kind.
-  platforms() {
-    const orbits = [
-      { r: .5, tilt: .95, speed: 1.2, color: C.teal, items: ["Linux", "Windows", "AD", "Unix"] },
-      { r: .84, tilt: .55, speed: -.8, color: C.brass, items: ["SQL Server", "Oracle", "MySQL", "PostgreSQL", "MariaDB"] },
-      { r: 1.18, tilt: 1.0, speed: .5, color: C.red, items: ["Cisco IOS", "FortiGate", "PAN-OS", "Junos", "Arista", "F5", "Check Point", "MikroTik"] },
-    ];
-    return (ctx, s, dt, now) => {
-      for (const o of orbits) {
-        ring(ctx, s, o.r, "rgba(143,179,173,.14)", o.tilt);
-        const placed = o.items.map((name, i) => {
-          const t = now * 0.0001 * o.speed + (i / o.items.length) * Math.PI * 2;
-          return { name, p: proj({ ...s, tilt: s.tilt + o.tilt }, Math.cos(t) * o.r, 0, Math.sin(t) * o.r) };
-        }).sort((a, b) => b.p.z - a.p.z);
-        for (const { name, p } of placed) {
-          ctx.globalAlpha = .3 + .7 * (1 - p.z) / 2; dot(ctx, p, o.color, 4.2, o.color === C.brass ? "db" : o.color === C.red ? "square" : "circle");
-          if (p.z < 0) label(ctx, s, name, p.x + 9, p.y + 4); ctx.globalAlpha = 1;
-        }
-      }
-      core(ctx, s.cx, s.cy);
-    };
-  },
-
-  // Security: layered shells around the vault; hostile traffic stops at the outer shell, approved sessions reach in.
-  shield() {
-    const layers = [["TLS 1.3", 1.15], ["MFA", .9], ["Policy", .68], ["AES-256-GCM", .46]];
-    const parts = [];
-    return (ctx, s, dt, now) => {
-      s.a += dt * 0.00009;
-      layers.forEach(([name, r], i) => {
-        const g = ctx.createRadialGradient(s.cx, s.cy, s.R * r * .7, s.cx, s.cy, s.R * r);
-        g.addColorStop(0, "rgba(45,212,191,0)"); g.addColorStop(1, `rgba(45,212,191,${.05 + i * .025})`);
-        ctx.fillStyle = g; ctx.beginPath(); ctx.arc(s.cx, s.cy, s.R * r, 0, 7); ctx.fill();
-        ctx.strokeStyle = `rgba(45,212,191,${.22 + i * .08})`; ctx.beginPath(); ctx.arc(s.cx, s.cy, s.R * r, 0, 7); ctx.stroke();
-        ring(ctx, s, r, `rgba(45,212,191,${.08 + i * .04})`, .9);
-        const ang = -.9 + i * .55, x = s.cx + Math.cos(ang) * s.R * r, y = s.cy + Math.sin(ang) * s.R * r;
-        ctx.fillStyle = i === 3 ? C.brass : C.teal; ctx.beginPath(); ctx.arc(x, y, 2.5, 0, 7); ctx.fill();
-        label(ctx, s, name, x + 8, y + 4, i === 3 ? C.brass : C.text);
-      });
-      if (Math.random() < dt / 500 && parts.length < 14) {
-        const a = Math.random() * Math.PI * 2, ok = Math.random() < .45;
-        parts.push({ a, t: 0, ok });
-      }
-      for (const q of parts) {
-        q.t += dt / 2200;
-        const stopAt = q.ok ? 1 : .38, k = q.ok ? q.t : Math.min(q.t, stopAt) - Math.max(0, q.t - stopAt) * .8;
-        const r = 1.7 - k * 1.7;
-        const p = proj(s, Math.cos(q.a) * r, Math.sin(q.a * 1.7) * .3 * r, Math.sin(q.a) * r);
-        ctx.fillStyle = q.ok ? C.teal : C.red; ctx.globalAlpha = Math.max(0, 1 - Math.max(0, q.t - (q.ok ? .9 : .5)) * 3);
-        ctx.beginPath(); ctx.arc(p.x, p.y, 2.6, 0, 7); ctx.fill();
-        if (!q.ok && Math.abs(q.t - stopAt) < .06) glow(ctx, p.x, p.y, 16, "rgba(248,113,113,.8)");
-        ctx.globalAlpha = 1;
-      }
-      for (let i = parts.length - 1; i >= 0; i--) if (parts[i].t > 1.3) parts.splice(i, 1);
-      core(ctx, s.cx, s.cy, 12);
-    };
-  },
-
-  // Compliance: the audit log as a hash chain, each new event sealed to the one before.
-  chain() {
-    const STD = ["ISO 27001", "SOC 2", "PCI DSS", "NIST 800-53", "DPDP"];
-    let shift = 0;
-    const hex = (i) => ((i * 2654435761) >>> 0).toString(16).padStart(8, "0").slice(0, 6);
-    return (ctx, s, dt, now) => {
-      shift += dt / 2600;
-      s.a = -.55 + Math.sin(now * .00015) * .12;
-      const n = 7, base = Math.floor(shift), f = shift - base;
-      const boxes = [];
-      for (let i = 0; i < n; i++) {
-        const u = i - f, x = (u - (n - 1) / 2) * .36 + .15;
-        boxes.push({ id: base + i, p: proj(s, x, 0, 0), u });
-      }
-      for (let i = 0; i < n - 1; i++) line(ctx, boxes[i].p, boxes[i + 1].p, `rgba(224,169,74,${.25 + .5 * (i === n - 2 ? 1 - f : 1)})`, 1.5);
-      for (const b of boxes) {
-        const w = 26 * b.p.k, alpha = clamp(1 - Math.abs(b.u - (n - 1) / 2) / ((n - 1) / 2), 0, 1);
-        ctx.globalAlpha = .2 + .8 * alpha;
-        ctx.fillStyle = "rgba(15,118,110,.35)"; ctx.strokeStyle = C.teal; ctx.lineWidth = 1.2;
-        ctx.beginPath(); ctx.rect(b.p.x - w, b.p.y - w * .62, w * 2, w * 1.24); ctx.fill(); ctx.stroke();
-        ctx.beginPath(); ctx.moveTo(b.p.x - w, b.p.y - w * .62); ctx.lineTo(b.p.x - w * .7, b.p.y - w * .95); ctx.lineTo(b.p.x + w * 1.3, b.p.y - w * .95); ctx.lineTo(b.p.x + w, b.p.y - w * .62); ctx.stroke();
-        label(ctx, s, `#${hex(b.id)}`, b.p.x, b.p.y + 4, C.text, "center");
-        ctx.globalAlpha = 1;
-      }
-      const last = boxes[n - 1];
-      glow(ctx, last.p.x, last.p.y, 34, "rgba(45,212,191,.6)", Math.max(0, 1 - f * 2));
-      STD.forEach((name, i) => {
-        const t = now * .00011 + i / STD.length * Math.PI * 2;
-        const p = proj(s, Math.cos(t) * 1.1, -.7 + Math.sin(t * 2) * .05, Math.sin(t) * .5);
-        ctx.globalAlpha = .4 + .6 * (1 - p.z) / 2; label(ctx, s, name, p.x, p.y, C.brass, "center"); ctx.globalAlpha = 1;
-      });
-    };
-  },
-
-  // Deployment: your data centre (primary, standby, witness) and Vaultgate Cloud reached by an outbound connector.
-  sites() {
-    const dc = [["Primary", -.75, -.25, 0], ["Standby", -1.05, .3, .2], ["Witness", -.45, .35, -.2]];
-    return (ctx, s, dt, now) => {
-      s.a = Math.sin(now * .00016) * .35;
-      const P = dc.map(([n, x, y, z]) => ({ n, p: proj(s, x, y, z) }));
-      const cloud = proj(s, .85, -.15, 0), conn = proj(s, .1, .45, .1);
-      for (let i = 0; i < 3; i++) for (let j = i + 1; j < 3; j++) line(ctx, P[i].p, P[j].p, "rgba(143,179,173,.3)");
-      const beat = (now / 1100) % 1;
-      for (const [a, b] of [[0, 1], [0, 2]]) { const m = lerpP(P[a].p, P[b].p, beat); glow(ctx, m.x, m.y, 8, "rgba(45,212,191,.9)"); }
-      line(ctx, conn, cloud, "rgba(224,169,74,.55)", 1.5, [6, 6]);
-      const out = (now / 1500) % 1, m = lerpP(conn, cloud, out);
-      glow(ctx, m.x, m.y, 10, "rgba(224,169,74,.9)");
-      ctx.strokeStyle = "rgba(143,179,173,.18)"; ctx.setLineDash([3, 5]);
-      ctx.beginPath(); ctx.ellipse(proj(s, -.75, .1, 0).x, proj(s, -.75, .1, 0).y, s.R * .62, s.R * .55, 0, 0, 7); ctx.stroke(); ctx.setLineDash([]);
-      P.forEach(({ n, p }, i) => { glow(ctx, p.x, p.y, 18, i ? "rgba(147,197,253,.5)" : "rgba(45,212,191,.7)"); dot(ctx, p, i === 0 ? C.teal : C.blue, 5, "square"); label(ctx, s, n, p.x + 10, p.y + 4); });
-      dot(ctx, conn, C.brass, 4.5); label(ctx, s, "connector", conn.x + 9, conn.y + 4, C.brass);
-      core(ctx, cloud.x, cloud.y, 14); label(ctx, s, "Vaultgate Cloud", cloud.x, cloud.y + 34, C.text, "center");
-      const lbl = proj(s, -.75, -.7, 0); label(ctx, s, "your data centre", lbl.x, lbl.y, "rgba(201,220,216,.7)", "center");
-    };
-  },
-
-  // Knowledge Base: topics linked to each other, a highlight travelling along the links.
-  graph(topics = ["Install", "Setup", "Users", "Policies", "Rotation", "Sessions", "Recording", "Backup", "Failover", "Updates", "Recovery kit", "API", "Connectors", "Audit"]) {
-    const nodes = sphere(topics.length).map((n, i) => ({ ...n, name: topics[i] }));
-    const edges = [];
-    nodes.forEach((a, i) => nodes.map((b, j) => ({ j, d: (a.x - b.x) ** 2 + (a.y - b.y) ** 2 + (a.z - b.z) ** 2 })).sort((p, q) => p.d - q.d).slice(1, 3).forEach(({ j }) => { if (i < j) edges.push([i, j]); }));
-    let walk = { e: 0, t: 0 };
-    return (ctx, s, dt) => {
-      s.a += dt * .00011;
-      const P = nodes.map((n) => proj(s, n.x, n.y, n.z));
-      for (const [i, j] of edges) line(ctx, P[i], P[j], `rgba(143,179,173,${P[i].z + P[j].z < 0 ? .3 : .1})`);
-      walk.t += dt / 900;
-      if (walk.t > 1) walk = { e: (Math.random() * edges.length) | 0, t: 0 };
-      const [i, j] = edges[walk.e] || [0, 1], m = lerpP(P[i], P[j], walk.t);
-      glow(ctx, m.x, m.y, 12, "rgba(224,169,74,.85)");
-      nodes.map((n, k) => ({ n, p: P[k] })).sort((a, b) => b.p.z - a.p.z).forEach(({ n, p }) => {
-        ctx.globalAlpha = .3 + .7 * (1 - p.z) / 2; dot(ctx, p, C.teal, 4.2);
-        if (p.z < .15) label(ctx, s, n.name, p.x + 9, p.y + 4); ctx.globalAlpha = 1;
-      });
-    };
-  },
-
-  // FAQ: questions that light up as answered.
-  answers() {
-    const nodes = sphere(26);
-    const done = new Map();
-    return (ctx, s, dt, now) => {
-      s.a += dt * .0001;
-      if (Math.random() < dt / 400) done.set((Math.random() * nodes.length) | 0, now);
-      for (const n of nodes.map((n) => ({ n, p: proj(s, n.x, n.y, n.z) })).sort((a, b) => b.p.z - a.p.z)) {
-        const at = done.get(n.n.i), age = at ? (now - at) / 1000 : 9, on = age < 2.5;
-        ctx.globalAlpha = .3 + .7 * (1 - n.p.z) / 2;
-        if (on) glow(ctx, n.p.x, n.p.y, 18 * n.p.k, "rgba(45,212,191,.8)", 1 - age / 2.5);
-        ctx.font = `bold ${Math.round(13 * n.p.k)}px system-ui, sans-serif`; ctx.textAlign = "center";
-        ctx.fillStyle = on ? C.teal : C.brass; ctx.fillText(on ? "✓" : "?", n.p.x, n.p.y + 4); ctx.textAlign = "start";
-        ctx.globalAlpha = 1;
-      }
-      core(ctx, s.cx, s.cy, 11);
-    };
-  },
-
   // Releases: versions along a helix, the newest at the front.
   helix() {
     const versions = Array.from({ length: 24 }, (_, i) => `0.1.0-${74 - i}`).filter((v) => v !== "0.1.0-73");
@@ -547,45 +764,6 @@ const SCENES = {
         if (i < 8 && p.z < .3) label(ctx, s, v, p.x + 10, p.y + 4, i === 0 ? C.brass : C.text);
         ctx.globalAlpha = 1;
       });
-    };
-  },
-
-  // Contact: a message from you reaching our team, and the reply.
-  contact() {
-    const stars = sphere(40);
-    return (ctx, s, dt, now) => {
-      s.a += dt * .00008;
-      for (const n of stars) { const p = proj(s, n.x * 1.2, n.y * 1.2, n.z * 1.2); ctx.globalAlpha = .15 + .4 * (1 - p.z) / 2; dot(ctx, p, C.blue, 1.6); }
-      ctx.globalAlpha = 1;
-      const you = { x: s.cx - s.R * .8, y: s.cy + s.R * .25 }, us = { x: s.cx + s.R * .7, y: s.cy - s.R * .2 };
-      ctx.strokeStyle = "rgba(224,169,74,.45)"; ctx.lineWidth = 1.4; ctx.beginPath(); ctx.moveTo(you.x, you.y);
-      ctx.quadraticCurveTo(s.cx, s.cy - s.R * .9, us.x, us.y); ctx.stroke(); ctx.lineWidth = 1;
-      const k = (now / 2200) % 2, fwd = k < 1, u = fwd ? k : 2 - k;
-      const q = { x: (1 - u) ** 2 * you.x + 2 * (1 - u) * u * s.cx + u * u * us.x, y: (1 - u) ** 2 * you.y + 2 * (1 - u) * u * (s.cy - s.R * .9) + u * u * us.y };
-      glow(ctx, q.x, q.y, 12, fwd ? "rgba(224,169,74,.95)" : "rgba(45,212,191,.95)");
-      glow(ctx, you.x, you.y, 20, "rgba(224,169,74,.7)"); dot(ctx, { ...you, k: 1 }, C.brass, 6);
-      label(ctx, s, "you", you.x, you.y + 26, C.text, "center");
-      core(ctx, us.x, us.y, 14); label(ctx, s, "our team", us.x, us.y + 34, C.text, "center");
-    };
-  },
-
-  // Privacy: data moving inside your network's boundary, and staying there.
-  contained() {
-    const parts = Array.from({ length: 34 }, () => ({ a: Math.random() * 7, b: Math.random() * 7, r: .3 + Math.random() * .55, v: .4 + Math.random() }));
-    return (ctx, s, dt, now) => {
-      s.a += dt * .0001;
-      ring(ctx, s, 1, "rgba(45,212,191,.35)"); ring(ctx, s, 1, "rgba(45,212,191,.22)", Math.PI / 2); ring(ctx, s, 1, "rgba(45,212,191,.15)", Math.PI / 4);
-      for (const q of parts) {
-        const t = now * .0004 * q.v;
-        const p = proj(s, Math.cos(q.a + t) * q.r, Math.sin(q.b + t * .7) * q.r * .8, Math.sin(q.a + t) * q.r);
-        ctx.globalAlpha = .35 + .65 * (1 - p.z) / 2; dot(ctx, p, C.teal, 2.4);
-      }
-      ctx.globalAlpha = 1;
-      const tries = (now / 3000) % 1, edge = proj(s, Math.min(1, .4 + tries * 1.2) * 1, 0, 0);
-      dot(ctx, edge, C.brass, 3.2);
-      if (tries > .5) glow(ctx, edge.x, edge.y, 20, "rgba(224,169,74,.7)", 1 - (tries - .5) * 2);
-      label(ctx, s, "your network", s.cx, s.cy - s.R - 10, "rgba(201,220,216,.75)", "center");
-      core(ctx, s.cx, s.cy, 11);
     };
   },
 
