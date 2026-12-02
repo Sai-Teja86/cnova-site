@@ -297,9 +297,10 @@ sftp -P 2200 alice+root@web-01@vaultgate</code></pre>
               <li><b>Windows servers not in a domain:</b> a local account in Administrators.</li>
               <li><b>Linux servers:</b> a local account that may use sudo.</li>
               <li><b>Databases</b> (SQL Server, Oracle, MySQL, MariaDB, PostgreSQL): a login that administers the whole server.</li>
+              <li><b>Network and security devices</b> (every platform Vaultgate rotates, from Cisco IOS to FortiGate and PAN-OS): a local administrator login with the platform's full rights, saved to the configuration. Vaultgate signs in as it once to prove it works. It works even when RADIUS or TACACS+ is down.</li>
             </ul>
-            The account is called <code>vg-emergency</code> unless you choose another name. A tag limits it to tagged servers. Each system needs a control account that may create accounts there. Vaultgate never takes over an existing account of the same name.</li>
-          <li>For systems it can't create an account on yet, such as network devices, choose an account you already manage under <b>Other accounts in the kit</b>. Automatic rotation stops for it.</li>
+            The account is called <code>vg-emergency</code> unless you choose another name. A tag limits it to tagged systems. Each system needs a control account that may create accounts there. Vaultgate never takes over an existing account of the same name.</li>
+          <li>To keep an account you already manage in the kit too, such as a device's existing fallback admin, choose it under <b>Other accounts in the kit</b>. Automatic rotation stops for it.</li>
           <li>Create the codes and give each holder one. They're shown once.</li>
           <li>Download the kit, keep copies away from the appliance and the codes, and test-open it once with the network off.</li>
         </ol>

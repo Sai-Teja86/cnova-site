@@ -34,14 +34,14 @@
     <div class="rel-current">
       <div>
         <p class="rel-tag">Current release</p>
-        <h2>Vaultgate 0.1.0-70</h2>
+        <h2>Vaultgate 0.1.0-71</h2>
         <p class="sub">Released 2 December 2026. On-premises: install it from the Updates page of the appliance console. Vaultgate Cloud: we install it for you. Failover pairs still on 0.1.0-29 or older: update the standby first, then the primary.</p>
       </div>
       <dl class="rel-files">
-        <dt>Installer</dt><dd><code>vaultgate-0.1.0-70-amd64.iso</code> · 438 MB</dd>
-        <dt>SHA-256</dt><dd><code class="hash">1059539f37eb52877c1bf03478359b266ed8420ab664b0ef61734cf5db512378</code></dd>
-        <dt>Update</dt><dd><code>vaultgate-0.1.0-70.vgupdate</code> · 49 MB</dd>
-        <dt>SHA-256</dt><dd><code class="hash">5399a4d23240281b0ddffdb7af6ee7f2acd4274ccd8bfb2fec0f7d5cefcf01b4</code></dd>
+        <dt>Installer</dt><dd><code>vaultgate-0.1.0-71-amd64.iso</code> · 438 MB</dd>
+        <dt>SHA-256</dt><dd><code class="hash">2ec77846dad2069cb21c5e4f570868cf6126b9991ce762dc4330da49a8acfd18</code></dd>
+        <dt>Update</dt><dd><code>vaultgate-0.1.0-71.vgupdate</code> · 49 MB</dd>
+        <dt>SHA-256</dt><dd><code class="hash">a674b355dd5975ae04e538828b58e0055ceea23133dcbfadedd2bc2ea8145c24</code></dd>
       </dl>
     </div>
   </div>
@@ -64,6 +64,11 @@
     <h2>Release history</h2>
     <p class="sub">From 0.1.0-53, each release says what it changes on an on-premises appliance and on Vaultgate Cloud (early access). Earlier releases are for on-premises appliances. On Vaultgate Cloud, we install each release for you.</p>
     <div class="rel-list">
+
+      <article class="rel"><header><h3>0.1.0-71</h3><time datetime="2026-12-02">2 Dec 2026</time><span class="pill">Feature</span></header>
+          <div class="impact"><h4>On-premises</h4><ul><li><b>Emergency accounts on network and security devices.</b> On the Recovery Kit page, tick <b>Network and security devices</b> and Vaultgate creates a local administrator login on each, with the platform's full rights: privilege 15 on Cisco IOS, ASA, Arista and Huawei, network-admin on NX-OS, administrators on Aruba, super_admin on FortiGate, super-user on Junos, superuser on PAN-OS, adminRole on Check Point Gaia, admin on F5 BIG-IP, full on MikroTik, and a VyOS login. It is saved to the device's configuration, and Vaultgate signs in as it once to prove it works. Every customer gets a break-glass login, whether or not they use RADIUS or TACACS+.</li><li>Vaultgate never takes over a login that already exists, and deletes a new login again if the device won't save it.</li><li><b>FortiGate rotation fix:</b> rotating a login the FortiGate doesn't have now stops with "no local login" instead of starting a new administrator.</li><li>These device commands are tested against simulated devices. Try one on a lab device before relying on it in production.</li></ul></div>
+          <div class="impact"><h4>Vaultgate Cloud</h4><ul><li>The FortiGate rotation fix. We run the recovery kit for Vaultgate Cloud.</li></ul></div>
+        </article>
 
       <article class="rel"><header><h3>0.1.0-70</h3><time datetime="2026-12-02">2 Dec 2026</time><span class="pill">Feature</span></header>
           <div class="impact"><h4>On-premises</h4><ul><li><b>Emergency accounts made by Vaultgate.</b> On the Recovery Kit page, choose Active Directory domains, Windows servers not in a domain, Linux servers or databases, and Vaultgate creates an emergency account with full rights on each, called <code>vg-emergency</code> unless you choose another name. A domain gets one account in the OU and groups you set. Linux accounts may use sudo, and database logins administer the whole server.</li><li><b>Only the kit opens them.</b> Emergency accounts don't appear in Accounts, and no policy, checkout, connection test or the credential API can use them. A sign-in with one means the kit was opened.</li><li><b>One Recovery Kit page</b> now holds the emergency accounts and their state, other accounts you add to the kit (such as network device admins), the codes, the download, a <b>Change passwords</b> button for every account in the kit, and the history of changes.</li><li>The new VG logo in the console.</li></ul></div>
