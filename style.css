@@ -302,6 +302,10 @@ td.mono { font-family: ui-monospace, Menlo, Consolas, monospace; white-space: no
 
 /* ---------------------------------------------------------------- home: the 3D vault door (CSS 3D, driven by site.js) */
 .vault-stage { position: relative; display: grid; justify-items: center; padding-bottom: 110px; perspective: 1400px; }
+.vault-gl { display: block; width: min(100%, 520px); aspect-ratio: 1; opacity: 0; transition: opacity .9s ease; }
+.vault-gl.on { opacity: 1; }
+.vault-gl:not(.on) { position: absolute; }
+.vault:not(.shown) { display: none; }
 .vault { --rx: 0deg; --ry: 0deg; --crack: 0; --open: 0; position: relative; width: min(100%, 430px); aspect-ratio: 1;
   perspective: 1100px; transform-style: preserve-3d; transform: rotateX(var(--rx)) rotateY(var(--ry)); transition: transform .25s ease-out; }
 .vault > * { position: absolute; border-radius: 50%; }
@@ -340,15 +344,15 @@ td.mono { font-family: ui-monospace, Menlo, Consolas, monospace; white-space: no
 .vault-stage .demo { position: absolute; left: -4%; bottom: 0; width: min(88%, 360px); font-size: 13px; backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
   background: rgba(6,20,22,.78); z-index: 2; }
 @media (max-width: 900px) {
-  .vault { width: min(78vw, 340px); }
+  .vault, .vault-gl { width: min(86vw, 400px); }
   .vault-stage .demo { position: relative; width: 100%; margin-top: 18px; }
   .vault-stage { padding-bottom: 0; }
 }
 
 /* ---------------------------------------------------------------- features: the access map (canvas, site.js) */
-.head > .access-map { position: absolute; top: 0; right: 0; width: min(620px, 55%); height: 100%; max-width: none; pointer-events: none; }
-.head:has(.access-map) > *:not(.orb):not(.access-map) { z-index: 1; }
-@media (max-width: 900px) { .head > .access-map { width: 100%; opacity: .32; } }
+.head > .scene { position: absolute; top: 0; right: 0; width: min(620px, 55%); height: 100%; max-width: none; pointer-events: none; }
+.head:has(.scene) > *:not(.orb):not(.scene) { z-index: 1; }
+@media (max-width: 900px) { .head > .scene { width: 100%; opacity: .3; } }
 
 /* ---------------------------------------------------------------- motion across pages (classes set by site.js) */
 .motion .reveal { opacity: 0; transform: translateY(22px); transition: opacity .7s ease, transform .7s cubic-bezier(.2,.7,.2,1); transition-delay: calc(var(--i, 0) * 70ms); }
