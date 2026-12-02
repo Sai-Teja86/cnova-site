@@ -306,7 +306,8 @@ sftp -P 2200 alice+root@web-01@vaultgate</code></pre>
           <li>Download the kit, keep copies away from the appliance and the codes, and test-open it once with the network off.</li>
         </ol>
         <p>Emergency accounts don't appear in Accounts, and no policy, checkout, connection test or the credential API can use them: only the kit opens them. A sign-in with one means the kit was opened, so set an alert on the account name in your SIEM.</p>
-        <p>Their passwords never change on their own. Use <b>Change passwords</b> after the kit has been used, or on a schedule such as every quarter, then download the new kit and destroy the old copies. The codes stay the same. The console warns whenever the kit people hold is out of date, and the page's <b>History</b> lists every change.</p></article>
+        <p>Their passwords never change on their own. Use <b>Change passwords</b> after the kit has been used, or on a schedule such as every quarter, then download the new kit and destroy the old copies. The codes stay the same. The console warns whenever the kit people hold is out of date, and the page's <b>History</b> lists every change.</p>
+        <p><b>On Vaultgate Cloud</b> the Recovery Kit page works the same way, under <code>/appliance/</code>. The kit and codes are yours alone: we run the instance, but never make, hold or open your kit. Emergency accounts reach your systems through your connectors, and the kit opens offline if the cloud is unreachable.</p></article>
       <article id="standby"><h3>Warm standby</h3>
         <ol>
           <li>Install a second appliance, ideally on another host or site, and choose <b>Set up as a standby</b> in its wizard. It shows a pairing code once.</li>
