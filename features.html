@@ -207,7 +207,7 @@
         <li>Day and hour windows, and a maximum session length</li>
         <li>Access requests with a reason and duration, approved or refused by an approver</li>
         <li>No self-approval; access ends on time, and revoking it ends live sessions</li>
-        <li>Personal JIT accounts: each user or vendor gets their own account on Linux and Windows servers, in Active Directory (allowed only on the covered servers) or on a database, created when they connect and removed when access ends</li>
+        <li>Personal JIT accounts: each user or vendor gets their own account on Linux and Windows servers, in Active Directory (allowed only on the covered servers), on a database or on a network device, created when they connect and removed when access ends</li>
         <li>Roles: administrator, approver, auditor and user</li>
       </ul>
       <details class="how"><summary>How it works</summary>
@@ -217,7 +217,7 @@
 <li><b>Approval.</b> If approval is needed, the user asks with a reason and a duration. An approver decides; nobody can approve their own request. Access opens for the approved time only.</li>
 <li><b>Withdrawal.</b> Revoking a grant ends the sessions that depend on it at once.</li>
 </ol>
-<p><b>Personal JIT accounts:</b> instead of sharing one account, a policy can give each person their own. At the first connection Vaultgate creates the account on the server, in Active Directory or on the database, with the groups or roles the policy names and a random password it keeps to itself. The person works under their own name, so the server's own logs show who did what. Ten minutes after their last session ends, or as soon as access is withdrawn, the account is removed; a removal that fails is retried every five minutes and shown to administrators until it succeeds.</p>
+<p><b>Personal JIT accounts:</b> instead of sharing one account, a policy can give each person their own. At the first connection Vaultgate creates the account on the server, in Active Directory, on the database or on the network device, with the groups or roles the policy names and a random password it keeps to itself. The person works under their own name, so the server's own logs show who did what. Ten minutes after their last session ends, or as soon as access is withdrawn, the account is removed; a removal that fails is retried every five minutes and shown to administrators until it succeeds.</p>
       </details>
       </div>
     </div>
