@@ -34,14 +34,14 @@
     <div class="rel-current">
       <div>
         <p class="rel-tag">Current release</p>
-        <h2>Vaultgate 0.1.0-69</h2>
-        <p class="sub">Released 30 November 2026. On-premises: install it from the Updates page of the appliance console. Vaultgate Cloud: we install it for you. Failover pairs still on 0.1.0-29 or older: update the standby first, then the primary.</p>
+        <h2>Vaultgate 0.1.0-70</h2>
+        <p class="sub">Released 2 December 2026. On-premises: install it from the Updates page of the appliance console. Vaultgate Cloud: we install it for you. Failover pairs still on 0.1.0-29 or older: update the standby first, then the primary.</p>
       </div>
       <dl class="rel-files">
-        <dt>Installer</dt><dd><code>vaultgate-0.1.0-69-amd64.iso</code> · 438 MB</dd>
-        <dt>SHA-256</dt><dd><code class="hash">2c74dcc3d29507a21e7a3d09c90eec071a048ce938d769ae7d52d8f211193caf</code></dd>
-        <dt>Update</dt><dd><code>vaultgate-0.1.0-69.vgupdate</code> · 49 MB</dd>
-        <dt>SHA-256</dt><dd><code class="hash">31130c6641a7f0df38f2fb27d7bb9836860d9721556ffec6ed83afc68e6a29b3</code></dd>
+        <dt>Installer</dt><dd><code>vaultgate-0.1.0-70-amd64.iso</code> · 438 MB</dd>
+        <dt>SHA-256</dt><dd><code class="hash">1059539f37eb52877c1bf03478359b266ed8420ab664b0ef61734cf5db512378</code></dd>
+        <dt>Update</dt><dd><code>vaultgate-0.1.0-70.vgupdate</code> · 49 MB</dd>
+        <dt>SHA-256</dt><dd><code class="hash">5399a4d23240281b0ddffdb7af6ee7f2acd4274ccd8bfb2fec0f7d5cefcf01b4</code></dd>
       </dl>
     </div>
   </div>
@@ -64,6 +64,11 @@
     <h2>Release history</h2>
     <p class="sub">From 0.1.0-53, each release says what it changes on an on-premises appliance and on Vaultgate Cloud (early access). Earlier releases are for on-premises appliances. On Vaultgate Cloud, we install each release for you.</p>
     <div class="rel-list">
+
+      <article class="rel"><header><h3>0.1.0-70</h3><time datetime="2026-12-02">2 Dec 2026</time><span class="pill">Feature</span></header>
+          <div class="impact"><h4>On-premises</h4><ul><li><b>Emergency accounts made by Vaultgate.</b> On the Recovery Kit page, choose Active Directory domains, Windows servers not in a domain, Linux servers or databases, and Vaultgate creates an emergency account with full rights on each, called <code>vg-emergency</code> unless you choose another name. A domain gets one account in the OU and groups you set. Linux accounts may use sudo, and database logins administer the whole server.</li><li><b>Only the kit opens them.</b> Emergency accounts don't appear in Accounts, and no policy, checkout, connection test or the credential API can use them. A sign-in with one means the kit was opened.</li><li><b>One Recovery Kit page</b> now holds the emergency accounts and their state, other accounts you add to the kit (such as network device admins), the codes, the download, a <b>Change passwords</b> button for every account in the kit, and the history of changes.</li><li>The new VG logo in the console.</li></ul></div>
+          <div class="impact"><h4>Vaultgate Cloud</h4><ul><li>The new VG logo. We run the recovery kit for Vaultgate Cloud, so its page stays hidden.</li></ul></div>
+        </article>
 
       <article class="rel"><header><h3>0.1.0-69</h3><time datetime="2026-11-30">30 Nov 2026</time><span class="pill">Security</span></header>
           <div class="impact"><h4>On-premises</h4><ul><li><b>A limit on failed sign-ins from one address.</b> Account lockout stops guessing at one user, but one machine could still try many usernames. Now 20 failed sign-ins from one IP address within 10 minutes, for any usernames, block that address for 15 minutes, on the console and on the SSH gateway. It is recorded in the Audit Log as <code>auth.ip_blocked</code>. Users behind one proxy share an address: see the Knowledge Base if they are blocked together.</li><li><b>Page not found.</b> An unknown console address, or a page your role can't open, now says so instead of opening the dashboard without explanation. Unknown <code>/api/</code> addresses still answer with a JSON error.</li></ul></div>

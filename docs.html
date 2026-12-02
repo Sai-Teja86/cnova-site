@@ -289,13 +289,22 @@ sftp -P 2200 alice+root@web-01@vaultgate</code></pre>
         <p>The <b>Backup</b> page (appliance console) creates an encrypted file with the database, vault master key, signing keys, TLS certificate and, optionally, recordings. You choose a passphrase. It isn't stored, so without it the file can't be opened.</p>
         <p>To restore, install the same version or later on a new server and choose <b>Restore from a backup</b> in the setup wizard. Passwords rotated after the backup aren't in it. The license keeps working for 14 days: release the old appliance's seat, then activate the key again.</p></article>
       <article id="recovery-kit"><h3>Recovery kit</h3>
-        <p>For the day Vaultgate itself is down. The <b>Recovery Kit</b> seals chosen emergency accounts, such as a domain administrator, into one HTML file that opens in a browser with no network. Opening it needs a set number of recovery codes, for example any 2 of 3, each held by a different person.</p>
+        <p>For the day Vaultgate itself is down. Vaultgate creates <b>emergency accounts</b> with full rights on your systems and seals their passwords into one HTML file that opens in a browser with no network. Opening it needs a set number of recovery codes, for example any 2 of 3, each held by a different person.</p>
         <ol>
-          <li>Choose only the accounts needed to get systems back. Automatic rotation stops for them.</li>
+          <li>On the <b>Recovery Kit</b> page, under <b>Create emergency accounts</b>, choose what to cover:
+            <ul>
+              <li><b>Active Directory domains:</b> one account per domain, in the OU and groups you set (Domain Admins by default). It covers every server in the domain.</li>
+              <li><b>Windows servers not in a domain:</b> a local account in Administrators.</li>
+              <li><b>Linux servers:</b> a local account that may use sudo.</li>
+              <li><b>Databases</b> (SQL Server, Oracle, MySQL, MariaDB, PostgreSQL): a login that administers the whole server.</li>
+            </ul>
+            The account is called <code>vg-emergency</code> unless you choose another name. A tag limits it to tagged servers. Each system needs a control account that may create accounts there. Vaultgate never takes over an existing account of the same name.</li>
+          <li>For systems it can't create an account on yet, such as network devices, choose an account you already manage under <b>Other accounts in the kit</b>. Automatic rotation stops for it.</li>
           <li>Create the codes and give each holder one. They're shown once.</li>
           <li>Download the kit, keep copies away from the appliance and the codes, and test-open it once with the network off.</li>
         </ol>
-        <p>The console warns when a password in the kit changes. Download a new kit; the codes stay the same.</p></article>
+        <p>Emergency accounts don't appear in Accounts, and no policy, checkout, connection test or the credential API can use them: only the kit opens them. A sign-in with one means the kit was opened, so set an alert on the account name in your SIEM.</p>
+        <p>Their passwords never change on their own. Use <b>Change passwords</b> after the kit has been used, or on a schedule such as every quarter, then download the new kit and destroy the old copies. The codes stay the same. The console warns whenever the kit people hold is out of date, and the page's <b>History</b> lists every change.</p></article>
       <article id="standby"><h3>Warm standby</h3>
         <ol>
           <li>Install a second appliance, ideally on another host or site, and choose <b>Set up as a standby</b> in its wizard. It shows a pairing code once.</li>
