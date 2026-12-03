@@ -11,7 +11,7 @@
 <meta property="og:type" content="website">
 <link rel="canonical" href="https://cnova.in/releases.html">
 <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%20120%20120'%3E%3Crect%20width='120'%20height='120'%20rx='28'%20fill='%230F766E'/%3E%3Cg%20fill='none'%20stroke='%23F3F1EA'%20stroke-width='10'%20stroke-linecap='round'%20stroke-linejoin='round'%3E%3Cpath%20d='M21%2040%20L36.5%2080%20L52%2040'/%3E%3Cpath%20d='M98.1%2046.5%20A21%2021%200%201%200%20103%2060%20L88%2060'/%3E%3C/g%3E%3Ccircle%20cx='76'%20cy='60'%20r='5'%20fill='%23E0A94A'/%3E%3C/svg%3E">
-<link rel="stylesheet" href="style.css?v=dc0d780f02">
+<link rel="stylesheet" href="style.css?v=820edf3d24">
 </head>
 <body>
 <header class="top">
@@ -35,14 +35,14 @@
     <div class="rel-current">
       <div>
         <p class="rel-tag">Current release</p>
-        <h2>Vaultgate 0.1.0-82</h2>
+        <h2>Vaultgate 0.1.0-83</h2>
         <p class="sub">Released 3 December 2026. On-premises: install it from the Updates page of the appliance console. Vaultgate Cloud: we install it for you. Failover pairs still on 0.1.0-29 or older: update the standby first, then the primary.</p>
       </div>
       <dl class="rel-files">
-        <dt>Installer</dt><dd><code>vaultgate-0.1.0-82-amd64.iso</code> · 438 MB</dd>
-        <dt>SHA-256</dt><dd><code class="hash">7ed2b44000d98cf13a74078236fd6000c40f83b3957e328d8448b7d783aa935d</code></dd>
-        <dt>Update</dt><dd><code>vaultgate-0.1.0-82.vgupdate</code> · 49 MB</dd>
-        <dt>SHA-256</dt><dd><code class="hash">612c9dddb52a503dec6ab8539db5f83d75704595b11744c2baa70f6730d23589</code></dd>
+        <dt>Installer</dt><dd><code>vaultgate-0.1.0-83-amd64.iso</code> · 438 MB</dd>
+        <dt>SHA-256</dt><dd><code class="hash">6e8119dfd03cc023f870eab27b22caa4329f1695e09e90acaa7a4a4679d9a5c7</code></dd>
+        <dt>Update</dt><dd><code>vaultgate-0.1.0-83.vgupdate</code> · 49 MB</dd>
+        <dt>SHA-256</dt><dd><code class="hash">5ffe439139460f52a2fef356822986191bfa663ab2aea26cd9bf5a562f049755</code></dd>
       </dl>
     </div>
   </div>
@@ -65,6 +65,12 @@
     <h2>Release history</h2>
     <p class="sub">From 0.1.0-53, each release says what it changes on an on-premises appliance and on Vaultgate Cloud (early access). Earlier releases are for on-premises appliances. On Vaultgate Cloud, we install each release for you.</p>
     <div class="rel-list">
+
+      <article class="rel"><header><h3>0.1.0-83</h3><time datetime="2026-12-03">3 Dec 2026</time><span class="pill">Security</span></header>
+          <div class="impact"><h4>On-premises</h4><ul><li><b>API reference.</b> The appliance no longer serves an API description to anyone who can reach it (the old <code>/api/docs</code> page, which was also blank). The full reference is now on our website, with an OpenAPI file for Postman, and a signed-in administrator can download their appliance's own file from <b>Configuration → API reference</b>.</li></ul></div>
+          <div class="impact"><h4>Vaultgate Cloud</h4><ul><li>The same changes as on-premises.</li></ul></div>
+          <div class="impact"><h4>Website</h4><ul><li>New <a href="api.html">API reference</a> page.</li></ul></div>
+        </article>
 
       <article class="rel"><header><h3>0.1.0-82</h3><time datetime="2026-12-03">3 Dec 2026</time><span class="pill">Feature</span></header>
           <div class="impact"><h4>On-premises</h4><ul><li><b>One policy for many users and servers.</b> An access policy can now name any number of users, Vaultgate groups, directory groups and roles, and give them access to any number of servers, tags and accounts. Tick them in the policy editor instead of making one policy per user or server. Existing policies keep working unchanged.</li><li><b>Create an account on the server from the console.</b> In Add account, <i>Create it on the server</i> makes the login through the server's control account, on Linux and Windows servers, Active Directory, databases and network devices, in the groups or roles you list. It has a random password nobody sees, is vaulted and is rotated from the start. Deleting it can delete it on the server too. Vaultgate never takes over an existing login.</li></ul></div>
