@@ -40,14 +40,14 @@
     <div class="rel-current">
       <div>
         <p class="rel-tag">Current release</p>
-        <h2>Vaultgate 0.1.0-88</h2>
+        <h2>Vaultgate 0.1.0-89</h2>
         <p class="sub">Released 3 December 2026. On-premises: install it from the Updates page of the appliance console. Vaultgate Cloud: we install it for you. Failover pairs still on 0.1.0-29 or older: update the standby first, then the primary.</p>
       </div>
       <dl class="rel-files">
-        <dt>Installer</dt><dd><code>vaultgate-0.1.0-88-amd64.iso</code> · 439 MB</dd>
-        <dt>SHA-256</dt><dd><code class="hash">aa30e17b5d0537d18995b105b66736972adfcc32d84c9d61c84ecf98da6a52a7</code></dd>
+        <dt>Installer</dt><dd><code>vaultgate-0.1.0-89-amd64.iso</code> · 439 MB</dd>
+        <dt>SHA-256</dt><dd><code class="hash">56014891d6fd2fafcb082ad0c9d8d9b428a96e75c72eeb22b612d6b14baa0859</code></dd>
         <dt>Update</dt><dd><code>vaultgate-0.1.0-84.vgupdate</code> · 49 MB</dd>
-        <dt>SHA-256</dt><dd><code class="hash">46d1c6cd58e7400800ccc1e9eec7e30251c26dc46e86173d6e7272659b376e25</code></dd>
+        <dt>SHA-256</dt><dd><code class="hash">ec06d633ae717e217ab29e47922ffad0cada5780ed269869becfca24e8dee5ff</code></dd>
       </dl>
     </div>
   </div>
@@ -70,6 +70,11 @@
     <h2>Release history</h2>
     <p class="sub">From 0.1.0-53, each release says what it changes on an on-premises appliance and on Vaultgate Cloud (early access). Earlier releases are for on-premises appliances. On Vaultgate Cloud, we install each release for you.</p>
     <div class="rel-list">
+
+      <article class="rel"><header><h3>0.1.0-89</h3><time datetime="2026-12-03">3 Dec 2026</time><span class="pill">Fix</span></header>
+          <div class="impact"><h4>On-premises</h4><ul><li><b>Privileged Sessions no longer reloads every 10 seconds.</b> The page checks every 15 seconds and redraws only when a session started, ended or changed, and it keeps your place on the page.</li></ul></div>
+          <div class="impact"><h4>Vaultgate Cloud</h4><ul><li>The same changes as on-premises.</li></ul></div>
+        </article>
 
       <article class="rel"><header><h3>0.1.0-88</h3><time datetime="2026-12-03">3 Dec 2026</time><span class="pill">Feature</span></header>
           <div class="impact"><h4>On-premises</h4><ul><li><b>Hover notes.</b> Hover over a button, or tab to it, for a short note on what it does. Greyed-out buttons say why, such as "works on one account at a time".</li><li><b>Session icons.</b> On Privileged Sessions the actions are icons (Monitor, Terminate, Replay, Download, Timeline, Input log), each with its note.</li><li><b>Pop-ups.</b> Clicking outside a pop-up, or pressing Esc, closes it. If you typed in it, Vaultgate asks whether to discard your changes or keep editing.</li><li><b>Application form.</b> Grouped in four steps, with a note under the sign-in choice saying what each option does.</li><li><b>Connection Test and My Access</b> have tabs: Servers and network devices, and Applications. Control accounts are tagged <b>control</b> in Connection Test.</li></ul></div>
