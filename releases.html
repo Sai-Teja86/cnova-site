@@ -35,14 +35,14 @@
     <div class="rel-current">
       <div>
         <p class="rel-tag">Current release</p>
-        <h2>Vaultgate 0.1.0-79</h2>
+        <h2>Vaultgate 0.1.0-80</h2>
         <p class="sub">Released 3 December 2026. On-premises: install it from the Updates page of the appliance console. Vaultgate Cloud: we install it for you. Failover pairs still on 0.1.0-29 or older: update the standby first, then the primary.</p>
       </div>
       <dl class="rel-files">
-        <dt>Installer</dt><dd><code>vaultgate-0.1.0-79-amd64.iso</code> · 438 MB</dd>
-        <dt>SHA-256</dt><dd><code class="hash">8e2a6b22bb2f8bd70e862fd2bad7fa8b90c8e37017c9ef75ab2fcc3735270b9e</code></dd>
-        <dt>Update</dt><dd><code>vaultgate-0.1.0-79.vgupdate</code> · 49 MB</dd>
-        <dt>SHA-256</dt><dd><code class="hash">96f515cd4edb722eb4eb4492e67aa75ade1d3347e95472855a8a47fce81aa702</code></dd>
+        <dt>Installer</dt><dd><code>vaultgate-0.1.0-80-amd64.iso</code> · 438 MB</dd>
+        <dt>SHA-256</dt><dd><code class="hash">ca52f4ad38cb7d238add6fea9cfb398e340c427ec2cf9753db2e6e19155c54af</code></dd>
+        <dt>Update</dt><dd><code>vaultgate-0.1.0-80.vgupdate</code> · 49 MB</dd>
+        <dt>SHA-256</dt><dd><code class="hash">cde3af6921dce08bd1d9735135982980e2f3c26a30eb8550bd115746e1a45293</code></dd>
       </dl>
     </div>
   </div>
@@ -65,6 +65,11 @@
     <h2>Release history</h2>
     <p class="sub">From 0.1.0-53, each release says what it changes on an on-premises appliance and on Vaultgate Cloud (early access). Earlier releases are for on-premises appliances. On Vaultgate Cloud, we install each release for you.</p>
     <div class="rel-list">
+
+      <article class="rel"><header><h3>0.1.0-80</h3><time datetime="2026-12-03">3 Dec 2026</time><span class="pill">Security</span></header>
+          <div class="impact"><h4>On-premises</h4><ul><li><b>RDS sign-in accounts are local accounts only.</b> The account Vaultgate starts applications with on an RDS server must now be a local, non-administrator account on that server, stored as <code>.\svc-rds</code>. If a user breaks out of a RemoteApp, they hold a login that works on that one server only, not a domain identity that could read Active Directory or sign in elsewhere. The Knowledge Base explains why. Existing sign-in accounts keep working.</li></ul></div>
+          <div class="impact"><h4>Vaultgate Cloud</h4><ul><li>The same changes as on-premises.</li></ul></div>
+        </article>
 
       <article class="rel"><header><h3>0.1.0-79</h3><time datetime="2026-12-03">3 Dec 2026</time><span class="pill">Improvement</span></header>
           <div class="impact"><h4>On-premises</h4><ul><li><b>RDS sign-in accounts on the Applications page.</b> Add the account Vaultgate starts applications with on each RDS server right there. These accounts don't appear in Accounts, no access policy can grant them, and nobody can open a session with them or see their passwords. One is the default for new applications, and you can choose another per application.</li><li>An application can no longer use a control account to sign in to the RDS server, since users couldn't launch it. An existing one now says which application and account to fix, instead of "control accounts are managed by administrators only".</li><li>An account that an application signs in with can't be deleted until the application uses another one.</li></ul></div>
