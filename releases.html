@@ -35,14 +35,14 @@
     <div class="rel-current">
       <div>
         <p class="rel-tag">Current release</p>
-        <h2>Vaultgate 0.1.0-81</h2>
+        <h2>Vaultgate 0.1.0-82</h2>
         <p class="sub">Released 3 December 2026. On-premises: install it from the Updates page of the appliance console. Vaultgate Cloud: we install it for you. Failover pairs still on 0.1.0-29 or older: update the standby first, then the primary.</p>
       </div>
       <dl class="rel-files">
-        <dt>Installer</dt><dd><code>vaultgate-0.1.0-81-amd64.iso</code> · 438 MB</dd>
-        <dt>SHA-256</dt><dd><code class="hash">7636b97e1c9b54a1091b821f4257beaa00ee50bd317406fddfdc0fcf1c622169</code></dd>
-        <dt>Update</dt><dd><code>vaultgate-0.1.0-81.vgupdate</code> · 49 MB</dd>
-        <dt>SHA-256</dt><dd><code class="hash">2478f78b4582c87f4c1f99d4ee5140add4354e77e49b74b2d5f65b7e469acc72</code></dd>
+        <dt>Installer</dt><dd><code>vaultgate-0.1.0-82-amd64.iso</code> · 438 MB</dd>
+        <dt>SHA-256</dt><dd><code class="hash">7ed2b44000d98cf13a74078236fd6000c40f83b3957e328d8448b7d783aa935d</code></dd>
+        <dt>Update</dt><dd><code>vaultgate-0.1.0-82.vgupdate</code> · 49 MB</dd>
+        <dt>SHA-256</dt><dd><code class="hash">612c9dddb52a503dec6ab8539db5f83d75704595b11744c2baa70f6730d23589</code></dd>
       </dl>
     </div>
   </div>
@@ -65,6 +65,11 @@
     <h2>Release history</h2>
     <p class="sub">From 0.1.0-53, each release says what it changes on an on-premises appliance and on Vaultgate Cloud (early access). Earlier releases are for on-premises appliances. On Vaultgate Cloud, we install each release for you.</p>
     <div class="rel-list">
+
+      <article class="rel"><header><h3>0.1.0-82</h3><time datetime="2026-12-03">3 Dec 2026</time><span class="pill">Feature</span></header>
+          <div class="impact"><h4>On-premises</h4><ul><li><b>One policy for many users and servers.</b> An access policy can now name any number of users, Vaultgate groups, directory groups and roles, and give them access to any number of servers, tags and accounts. Tick them in the policy editor instead of making one policy per user or server. Existing policies keep working unchanged.</li><li><b>Create an account on the server from the console.</b> In Add account, <i>Create it on the server</i> makes the login through the server's control account, on Linux and Windows servers, Active Directory, databases and network devices, in the groups or roles you list. It has a random password nobody sees, is vaulted and is rotated from the start. Deleting it can delete it on the server too. Vaultgate never takes over an existing login.</li></ul></div>
+          <div class="impact"><h4>Vaultgate Cloud</h4><ul><li>The same changes as on-premises.</li></ul></div>
+        </article>
 
       <article class="rel"><header><h3>0.1.0-81</h3><time datetime="2026-12-03">3 Dec 2026</time><span class="pill">Feature</span></header>
           <div class="impact"><h4>On-premises</h4><ul><li><b>RDS servers on the Applications page.</b> Add an RDS server there, or use <b>Move to Applications</b> on an RDP server under Assets. No access policy then reaches it, whether by server, tag or all servers: users get in only by launching an application. Its accounts move with it and are managed there, with Test, Edit (password and password policy), Rotate now and <b>Connect (admin)</b> for troubleshooting.</li><li><b>Direct access</b> per RDS server: name the users or groups who may also open a session to the server itself, with which ordinary account, and whether each session needs approval. It's kept as access policies tagged <i>direct access</i>, whose approval, hours and session controls you can tune on the Access Policies page.</li><li><b>Move to Assets</b> puts a server back, removing its Direct access.</li></ul></div>
