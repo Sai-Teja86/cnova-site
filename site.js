@@ -1,4 +1,4 @@
-// Phone menu toggle, knowledge base search and section highlight, and the trial request form (opens the visitor's mail app; nothing is sent from this site). Motion is in motion.js.
+// Light/dark switch, phone menu toggle, knowledge base search and section highlight, and the trial request form (opens the visitor's mail app; nothing is sent from this site). Motion is in motion.js.
 const header = document.querySelector(".top");
 const btn = document.querySelector(".menu-btn");
 btn?.addEventListener("click", () => {
@@ -55,3 +55,13 @@ if (q) {
   articles.forEach((a) => seen.observe(a));
 }
 
+
+// Light/dark switch: follows the system until the visitor picks one; the pick is remembered on this browser.
+document.querySelector(".theme-btn")?.addEventListener("click", () => {
+  const root = document.documentElement;
+  const dark = root.dataset.theme ? root.dataset.theme === "dark" : matchMedia("(prefers-color-scheme: dark)").matches;
+  const next = dark ? "light" : "dark";
+  const system = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+  try { next === system ? localStorage.removeItem("vg-theme") : localStorage.setItem("vg-theme", next); } catch (e) { /* storage off: this page only */ }
+  if (next === system) delete root.dataset.theme; else root.dataset.theme = next;
+});

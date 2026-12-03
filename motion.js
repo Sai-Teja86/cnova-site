@@ -67,10 +67,10 @@ vec3 normal(vec3 p){
 
 // a studio: a warm softbox above left, a teal rim light right, a low brass bounce
 vec3 env(vec3 r){
-  vec3 c = mix(vec3(.006, .012, .014), vec3(.03, .06, .065), r.y * .5 + .5);
+  vec3 c = mix(vec3(.006, .009, .02), vec3(.025, .045, .09), r.y * .5 + .5);
   c += vec3(1., .93, .82) * pow(max(dot(r, normalize(vec3(-.55, .75, .6))), 0.), 22.) * 5.5;
   c += vec3(1., .93, .82) * pow(max(dot(r, normalize(vec3(-.55, .75, .6))), 0.), 4.) * .25;
-  c += vec3(.12, .85, .72) * pow(max(dot(r, normalize(vec3(.9, .05, .35))), 0.), 10.) * 1.1;
+  c += vec3(.45, .62, 1.) * pow(max(dot(r, normalize(vec3(.9, .05, .35))), 0.), 10.) * 1.1;
   c += vec3(1., .66, .28) * pow(max(dot(r, normalize(vec3(.1, -.95, .4))), 0.), 6.) * .35;
   return c;
 }
@@ -135,15 +135,15 @@ void main(){
   if (h.y < 1.5) {
     float rr = length(p.xy);
     if (p.z < -.5 && rr < .9) {  // the lit inside of the vault
-      col = mix(vec3(.02, .06, .06), vec3(.2, 1., .85), smoothstep(.9, 0., rr)) * (.25 + 1.6 * uGlow) + vec3(1., .72, .32) * smoothstep(.5, 0., rr) * uGlow * .6;
+      col = mix(vec3(.02, .035, .08), vec3(1., .84, .5), smoothstep(.9, 0., rr)) * (.25 + 1.6 * uGlow) + vec3(1., .72, .32) * smoothstep(.5, 0., rr) * uGlow * .6;
     } else {
       float brush = .5 + .5 * sin(rr * 160. + sin(atan(p.y, p.x) * 3.) * 2.);
-      col = metal(vec3(.2, .25, .26) * (.9 + .1 * brush), .32, n, v, l, occ, sh);
+      col = metal(vec3(.2, .23, .3) * (.9 + .1 * brush), .32, n, v, l, occ, sh);
     }
   } else if (h.y < 2.5) {  // brushed, blued steel: fine concentric grain
     float rr = length(q.xy);
     float grain = .5 + .5 * sin(rr * 210. + 1.3) * .6 + .2 * sin(rr * 31.);
-    vec3 base = mix(vec3(.14, .34, .33), vec3(.22, .44, .42), grain);
+    vec3 base = mix(vec3(.11, .16, .27), vec3(.18, .25, .38), grain);
     col = metal(base, .2 + .08 * grain, n, v, l, occ, sh);
     col *= .9 + .1 * smoothstep(.83, .78, rr);
   } else if (h.y < 3.5) {
@@ -153,7 +153,7 @@ void main(){
     if (nl.z > .85) {
       vec2 u = q.xy / .15 * 60. * vec2(1., -1.) + 60.;
       float m = mark(u), dot1 = length(u - vec2(76., 60.)) - 5.;
-      vec3 enamel = metal(vec3(.04, .42, .38), .12, n, v, l, occ, sh) + vec3(.02, .18, .16) * .5;
+      vec3 enamel = metal(vec3(.04, .1, .24), .12, n, v, l, occ, sh) + vec3(.02, .06, .16) * .5;
       col = mix(vec3(.95, .93, .87) * (.55 + .45 * max(dot(n, l), 0.)) + env(reflect(-v, n)) * .08, enamel, smoothstep(-.8, .8, m));
       col = mix(metal(vec3(1., .72, .3), .15, n, v, l, occ, sh), col, smoothstep(-.8, .8, dot1));
     } else {
@@ -164,7 +164,7 @@ void main(){
     float a = atan(dp.y, dp.x), rr = length(dp);
     float tick = smoothstep(.06, .0, abs(fract(a / (2. * PI) * 40.) - .5) * 2. - .82) * step(.085, rr);
     col = metal(vec3(.92, .66, .3), .25, n, v, l, occ, sh) * (1. - .55 * tick);
-    col = mix(col, vec3(.2, .9, .78), smoothstep(.012, .0, abs(dp.y)) * step(0., dp.x) * step(rr, .06));
+    col = mix(col, vec3(1., .85, .5), smoothstep(.012, .0, abs(dp.y)) * step(0., dp.x) * step(rr, .06));
   }
   col = col * 1.15 / (1. + col * .75);  // filmic roll-off
   col = pow(col, vec3(.4545));
@@ -253,7 +253,7 @@ if (vaultCanvas && !vaultDoor(vaultCanvas, vaultCanvas.closest(".hero"))) {
 
 // ------------------------------------------------------------------ page-head scenes (2D canvas, simple 3D)
 
-const C = { teal: "#2dd4bf", brass: "#e0a94a", red: "#f87171", blue: "#93c5fd", text: "#c9dcd8", dim: "rgba(143,179,173,.16)" };
+const C = { teal: "#d9b86a", brass: "#8fb0e6", red: "#f87171", blue: "#93c5fd", text: "#c8d3e6", dim: "rgba(143,160,189,.16)" };
 const MONO = "11px ui-monospace, Menlo, Consolas, monospace";
 
 // A point on a unit sphere/space turned by `a` around the vertical axis and tilted, projected around the scene centre.
@@ -270,11 +270,11 @@ function glow(ctx, x, y, r, color, alpha = 1) {
   ctx.globalAlpha = alpha; ctx.fillStyle = g; ctx.beginPath(); ctx.arc(x, y, r, 0, 7); ctx.fill(); ctx.globalAlpha = 1;
 }
 function core(ctx, x, y, size = 13) {
-  glow(ctx, x, y, size * 2.2, "rgba(45,212,191,.9)");
-  ctx.fillStyle = "#0f766e"; ctx.beginPath();
+  glow(ctx, x, y, size * 2.2, "rgba(217,184,106,.9)");
+  ctx.fillStyle = "#0e2a52"; ctx.beginPath();
   ctx.roundRect ? ctx.roundRect(x - size, y - size, size * 2, size * 2, size * .55) : ctx.rect(x - size, y - size, size * 2, size * 2);
   ctx.fill();
-  ctx.fillStyle = "#f3f1ea"; ctx.font = `bold ${Math.round(size * .9)}px system-ui, sans-serif`; ctx.textAlign = "center";
+  ctx.fillStyle = "#f3dc9c"; ctx.font = `bold ${Math.round(size * .9)}px system-ui, sans-serif`; ctx.textAlign = "center";
   ctx.fillText("VG", x, y + size * .33); ctx.textAlign = "start";
 }
 function dot(ctx, p, color, r = 3.4, shape = "circle") {
@@ -308,7 +308,7 @@ const sphere = (n) => Array.from({ length: n }, (_, i) => {
 
 // --- shared drawing: depth-faded wireframes, curved paths with comet trails, ripples and labelled pills
 const depthAlpha = (z, r = 1) => .18 + .82 * clamp((1 - z / r) / 2, 0, 1);
-function wireSphere(ctx, s, r, alpha, rgb = "45,212,191", lat = 5, lon = 8) {
+function wireSphere(ctx, s, r, alpha, rgb = "217,184,106", lat = 5, lon = 8) {
   const seg = 36, lines = [];
   for (let i = 1; i <= lat; i++) { const y = -1 + (2 * i) / (lat + 1), rr = Math.sqrt(1 - y * y); lines.push((t) => [Math.cos(t) * rr, y, Math.sin(t) * rr]); }
   for (let j = 0; j < lon; j++) { const a = (j / lon) * Math.PI; lines.push((t) => [Math.cos(t) * Math.cos(a), Math.sin(t), Math.cos(t) * Math.sin(a)]); }
@@ -358,12 +358,12 @@ function pill(ctx, s, text, x, y, rgb = "201,220,216", alpha = 1, align = "left"
   ctx.font = MONO;
   const w = ctx.measureText(text).width + 14, h = 19, x0 = align === "center" ? x - w / 2 : align === "right" ? x - w : x;
   ctx.globalAlpha = alpha;
-  ctx.fillStyle = "rgba(6,20,22,.82)"; ctx.strokeStyle = `rgba(${rgb},.55)`;
+  ctx.fillStyle = "rgba(4,11,23,.84)"; ctx.strokeStyle = `rgba(${rgb},.55)`;
   ctx.beginPath(); ctx.roundRect ? ctx.roundRect(x0, y - h / 2, w, h, 9) : ctx.rect(x0, y - h / 2, w, h); ctx.fill(); ctx.stroke();
   ctx.fillStyle = `rgb(${rgb})`; ctx.fillText(text, x0 + 7, y + 4);
   ctx.globalAlpha = 1;
 }
-const RGB = { teal: "45,212,191", brass: "224,169,74", red: "248,113,113", blue: "147,197,253", violet: "196,181,253", green: "134,239,172", text: "201,220,216" };
+const RGB = { teal: "217,184,106", brass: "143,176,230", red: "248,113,113", blue: "147,197,253", violet: "196,181,253", green: "134,239,172", text: "200,211,230" };
 const pick = (list) => list[(Math.random() * list.length) | 0];
 function box3(ctx, s, cx, cy, cz, w, h, d, rgb, alpha = 1) {  // a shaded cuboid, faces drawn back to front
   const V = [];
@@ -415,7 +415,7 @@ const SCENES = {
     ];
     return (ctx, s, dt, now) => {
       s.a += dt * 0.00008;
-      ctx.save(); ctx.translate(s.cx, s.cy); ctx.rotate(now * .0004); ctx.strokeStyle = "rgba(45,212,191,.35)"; ctx.setLineDash([2, 7]);
+      ctx.save(); ctx.translate(s.cx, s.cy); ctx.rotate(now * .0004); ctx.strokeStyle = "rgba(217,184,106,.35)"; ctx.setLineDash([2, 7]);
       ctx.beginPath(); ctx.arc(0, 0, 30, 0, 7); ctx.stroke(); ctx.rotate(-now * .0009); ctx.setLineDash([12, 10]); ctx.beginPath(); ctx.arc(0, 0, 40, 0, 7); ctx.stroke(); ctx.restore(); ctx.setLineDash([]);
       const all = [];
       for (const o of orbits) {
@@ -498,13 +498,13 @@ const SCENES = {
         const q = parts[i];
         q.r -= dt / 1000 * (q.hit ? -.9 : .75);
         if (!q.ok && !q.hit && q.r <= 1.18) { q.hit = true; const p = proj(s, q.d[0] * 1.18, q.d[1] * 1.18, q.d[2] * 1.18); rip.push({ x: p.x, y: p.y, t: 0, rgb: RGB.red }); }
-        if (q.ok) for (const [, r] of layers) if (Math.abs(q.r - r) < .02) { const p = proj(s, q.d[0] * r, q.d[1] * r, q.d[2] * r); glow(ctx, p.x, p.y, 12, "rgba(45,212,191,.7)"); }
+        if (q.ok) for (const [, r] of layers) if (Math.abs(q.r - r) < .02) { const p = proj(s, q.d[0] * r, q.d[1] * r, q.d[2] * r); glow(ctx, p.x, p.y, 12, "rgba(217,184,106,.7)"); }
         const p = proj(s, q.d[0] * q.r, q.d[1] * q.r, q.d[2] * q.r);
         q.trail.push(p); if (q.trail.length > 10) q.trail.shift();
         const rgb = q.ok ? RGB.teal : RGB.red;
         for (let k = 1; k < q.trail.length; k++) { ctx.strokeStyle = `rgba(${rgb},${k / q.trail.length * .9})`; ctx.lineWidth = 2 * k / q.trail.length; ctx.beginPath(); ctx.moveTo(q.trail[k - 1].x, q.trail[k - 1].y); ctx.lineTo(q.trail[k].x, q.trail[k].y); ctx.stroke(); }
         ctx.lineWidth = 1;
-        if ((q.ok && q.r < .08) || q.r > 2.1) { if (q.ok) glow(ctx, s.cx, s.cy, 40, "rgba(45,212,191,.8)"); parts.splice(i, 1); }
+        if ((q.ok && q.r < .08) || q.r > 2.1) { if (q.ok) glow(ctx, s.cx, s.cy, 40, "rgba(217,184,106,.8)"); parts.splice(i, 1); }
       }
       ripples(ctx, rip, dt);
       core(ctx, s.cx, s.cy, 12);
@@ -540,7 +540,7 @@ const SCENES = {
         if (checked) glow(ctx, c.x, c.y, 30, "rgba(134,239,172,.55)");
       });
       const last = proj(q, pos[n - 1].x, 0, 0);
-      if (f < .4) glow(ctx, last.x, last.y, 44, `rgba(45,212,191,${.7 * (1 - f / .4)})`);
+      if (f < .4) glow(ctx, last.x, last.y, 44, `rgba(217,184,106,${.7 * (1 - f / .4)})`);
       STD.forEach((name, i) => {
         const t = now * .0001 + (i / STD.length) * Math.PI * 2;
         const p = proj(s, Math.cos(t) * 1.25, -.78 + Math.sin(t) * .08, Math.sin(t) * .45);
@@ -557,7 +557,7 @@ const SCENES = {
       const q = { ...s, cx: s.cx - s.R * .05, cy: s.cy + s.R * .08, R: s.R * .85, a: -.25 + Math.sin(now * .00012) * .15, tilt: .45 };
       const cyc = (now / 1000) % 11, down = cyc > 5.5 && cyc < 9.5, moved = cyc > 6.6 && cyc < 10.2;
       const floor = [[-1.5, -.8], [-.1, -.8], [-.1, .65], [-1.5, .65]].map(([x, z]) => proj(q, x, .3, z));
-      ctx.fillStyle = "rgba(45,212,191,.05)"; ctx.strokeStyle = "rgba(143,179,173,.25)"; ctx.setLineDash([3, 5]);
+      ctx.fillStyle = "rgba(217,184,106,.05)"; ctx.strokeStyle = "rgba(143,160,189,.25)"; ctx.setLineDash([3, 5]);
       ctx.beginPath(); floor.forEach((p, i) => (i ? ctx.lineTo(p.x, p.y) : ctx.moveTo(p.x, p.y))); ctx.closePath(); ctx.fill(); ctx.stroke(); ctx.setLineDash([]);
       const P = racks.map(([name, x, y, z], i) => {
         const bad = i === 0 && down;
@@ -566,7 +566,7 @@ const SCENES = {
         return { name, c: proj(q, x, y - .5, z), under: proj(q, x, y + .32, z), base: c, bad };
       });
       for (const [a, b] of [[0, 2], [1, 2], [0, 1]]) line(ctx, P[a].base, P[b].base, `rgba(${RGB.text},.25)`, 1, [2, 4]);
-      if (!down) { const m = lerpP(P[0].base, P[1].base, (now / 1200) % 1); glow(ctx, m.x, m.y, 9, "rgba(45,212,191,.9)"); }
+      if (!down) { const m = lerpP(P[0].base, P[1].base, (now / 1200) % 1); glow(ctx, m.x, m.y, 9, "rgba(217,184,106,.9)"); }
       else { const m = lerpP(P[2].base, P[1].base, (now / 500) % 1); glow(ctx, m.x, m.y, 9, "rgba(147,197,253,.9)"); }
       const vipOn = moved ? P[1] : P[0];
       pill(ctx, s, "virtual address", vipOn.c.x, vipOn.c.y - 6, RGB.brass, 1, "center");
@@ -659,7 +659,7 @@ const SCENES = {
       for (const { n, p } of nodes.map((n) => ({ n, p: proj(s, n.x, n.y, n.z) })).sort((a, b) => b.p.z - a.p.z)) {
         const active = cur && cur.n === n && cur.t > 1;
         ctx.globalAlpha = depthAlpha(p.z);
-        if (active) glow(ctx, p.x, p.y, 20, "rgba(45,212,191,.85)");
+        if (active) glow(ctx, p.x, p.y, 20, "rgba(217,184,106,.85)");
         ctx.font = `bold ${Math.round(14 * p.k)}px system-ui, sans-serif`; ctx.textAlign = "center";
         ctx.fillStyle = active || done.has(n.i) ? `rgb(${RGB.teal})` : `rgb(${RGB.brass})`;
         ctx.fillText(active || done.has(n.i) ? "✓" : "?", p.x, p.y + 5); ctx.textAlign = "start"; ctx.globalAlpha = 1;
@@ -728,7 +728,7 @@ const SCENES = {
     return (ctx, s, dt, now) => {
       s.a = Math.sin(now * 0.00018) * .25;
       const pts = steps.map((_, i) => { const u = i / (steps.length - 1); return proj(s, (u - .5) * 2.2, Math.sin(u * Math.PI) * -.45, Math.cos(u * Math.PI) * .35); });
-      for (let i = 0; i < pts.length - 1; i++) line(ctx, pts[i], pts[i + 1], "rgba(143,179,173,.25)", 1.2, [4, 5]);
+      for (let i = 0; i < pts.length - 1; i++) line(ctx, pts[i], pts[i + 1], "rgba(143,160,189,.25)", 1.2, [4, 5]);
       if (Math.random() < dt / 900 && tokens.length < 4) tokens.push({ t: 0 });
       const lit = new Array(steps.length).fill(0);
       for (const tk of tokens) {
@@ -740,7 +740,7 @@ const SCENES = {
       }
       for (let i = tokens.length - 1; i >= 0; i--) if (tokens[i].t > steps.length - 1) tokens.splice(i, 1);
       pts.forEach((p, i) => {
-        glow(ctx, p.x, p.y, 22 * p.k, "rgba(45,212,191,.55)", .3 + lit[i] * .7);
+        glow(ctx, p.x, p.y, 22 * p.k, "rgba(217,184,106,.55)", .3 + lit[i] * .7);
         ctx.fillStyle = i === steps.length - 1 ? C.brass : C.teal; ctx.beginPath(); ctx.arc(p.x, p.y, 5.5 * p.k, 0, 7); ctx.fill();
         label(ctx, s, steps[i], p.x, p.y + 22 * p.k, C.text, "center");
       });
@@ -814,7 +814,7 @@ function startScene(canvas) {
     raf = 0;
     const dt = Math.min(64, now - (last || now)); last = now;
     ctx.clearRect(0, 0, s.w, s.h);
-    glow(ctx, s.cx, s.cy, s.R * 1.3, "rgba(45,212,191,.14)");
+    glow(ctx, s.cx, s.cy, s.R * 1.3, "rgba(217,184,106,.14)");
     draw(ctx, s, still ? 0 : dt, still ? 4000 : now);
     if (visible && !still && !document.hidden) raf = requestAnimationFrame(tick);
   };
