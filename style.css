@@ -403,3 +403,8 @@ td.mono { font-family: var(--mono); white-space: nowrap; }
 .links a { font-size: 14px; padding: 6px 8px; white-space: nowrap; }
 .btn { white-space: nowrap; }
 @media (max-width: 1180px) { .links a { font-size: 16px; padding: 12px 10px; } }
+
+/* numbers: lining figures (Playfair's old-style figures drop below the line) */
+h1, h2, .stat b, .brand { font-variant-numeric: lining-nums; font-feature-settings: "lnum" 1; }
+td, th { font-variant-numeric: tabular-nums lining-nums; }
+.stat b { font-family: var(--sans); font-weight: 650; font-variant-numeric: tabular-nums lining-nums; letter-spacing: -.02em; }
