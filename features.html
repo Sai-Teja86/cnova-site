@@ -137,7 +137,7 @@
 <p>Controls are set per policy. When several policies apply to a session, their blocked commands and words add up.</p>
 <ul>
 <li><b>Commands (SSH).</b> The gateway rebuilds each line as it's typed and, when Enter is pressed, matches it against the policy's patterns. A blocked line is cancelled instead of sent, the user sees why, and the attempt is audited. On Windows servers every command in a chained line is checked on its own, program paths are reduced to the program name, and <code>cmd /c</code> and <code>powershell -Command</code> wrappers are unwrapped. Like any typed-line filter it complements least-privilege accounts rather than replacing them, which is what personal JIT accounts give you.</li>
-<li><b>Keyword guard (RDP, VNC, applications).</b> Typed text is checked as it's entered. The policy chooses whether a match warns the user or ends the session; either way it's audited.</li>
+<li><b>Keyword guard (RDP, VNC, applications).</b> Typed text is checked as it's entered, following the cursor so a word typed out of order is still found. The policy chooses whether a match warns the user or ends the session; either way it's audited.</li>
 <li><b>Files (RDP).</b> Uploads and downloads are separate rights. Each file is checked on the way: its type is read from its contents, not its name, and text, Office and zip files are searched for blocked words. Allowed transfers are logged with name, size and SHA-256.</li>
 <li><b>Files (SSH).</b> SCP and SFTP through the gateway need their own right in the policy.</li>
 <li><b>Clipboard and printing.</b> The clipboard is allowed or blocked per policy. Printing from remote desktops is off.</li>

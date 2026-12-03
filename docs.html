@@ -279,10 +279,10 @@
         <ul>
           <li><b>RDP file transfer:</b> upload and download are separate switches, both off by default. Files go through a per-session drive that is wiped afterwards, and each file's name, size and SHA-256 are logged.</li>
           <li><b>File checks:</b> policies can block file types (by their real contents) and blocked words inside text, Office and zip files, in both directions.</li>
-          <li><b>Blocked words:</b> in RDP, VNC and application sessions, typing a listed word warns the user or ends the session.</li>
+          <li><b>Blocked words:</b> in RDP, VNC and application sessions, typing a listed word warns the user or ends the session. Vaultgate follows the cursor as well as the letters: a word typed out of order, such as <code>rop table</code> and then a <code>d</code> at the start of the line, is still found, whether the cursor went there with the arrow keys, Home, or Delete and Backspace in the middle. After a click or the Up and Down keys it can't know where the cursor landed, so it tries what you type next at every place in the text before it. Text from before such a click never blocks you by itself, only a word that the new typing is part of.</li>
           <li><b>Paste box:</b> with the clipboard off, users paste into a box that is checked before the text is typed into the session.</li>
         </ul>
-        <p>These are deterrents. Least-privilege accounts are the real control.</p></article>
+        <p>These are deterrents. Least-privilege accounts are the real control: the guard can't see autocomplete, menus or what is already on the server, nor which window has focus, and it can still be beaten by many separate clicks and edits. The keystroke log shows what was typed, in order, for a reviewer.</p></article>
 
       <h2 class="kb-cat">Daily use</h2>
       <article id="sessions"><h3>Browser sessions</h3>
