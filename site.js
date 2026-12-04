@@ -65,3 +65,50 @@ document.querySelector(".theme-btn")?.addEventListener("click", () => {
   try { next === system ? localStorage.removeItem("vg-theme") : localStorage.setItem("vg-theme", next); } catch (e) { /* storage off: this page only */ }
   if (next === system) delete root.dataset.theme; else root.dataset.theme = next;
 });
+
+// Contents row: on pages that have one (Features, Specs, Workflow, Compliance, API, Releases) it moves out of the page head and
+// stays under the header while you read, with the area you are in marked, so you never have to scroll back up to jump elsewhere.
+const toc = document.querySelector(".toc");
+const siteHeader = document.querySelector(".top");
+const setBarOffset = () => document.documentElement.style.setProperty("--top-h", `${siteHeader?.offsetHeight || 60}px`);
+setBarOffset();
+addEventListener("resize", setBarOffset);
+if (document.fonts?.ready) document.fonts.ready.then(setBarOffset);
+if (toc) {
+  const main = document.querySelector("main");
+  (toc.closest(".head") || main?.firstElementChild)?.insertAdjacentElement("afterend", toc);
+  toc.classList.add("toc-bar");
+  document.documentElement.classList.add("has-bar");
+  const chips = [...toc.querySelectorAll('a[href^="#"]')].map((a) => ({ a, el: document.getElementById(decodeURIComponent(a.getAttribute("href").slice(1))) })).filter((c) => c.el);
+  let spy = 0, current = null;
+  const spyNow = () => {
+    spy = 0;
+    const line = (siteHeader?.offsetHeight || 60) + toc.offsetHeight + 24;
+    let on = null;
+    for (const c of chips) if (c.el.getBoundingClientRect().top <= line) on = c;
+    if (innerHeight + scrollY >= document.documentElement.scrollHeight - 4 && chips.length) on = chips[chips.length - 1];  // the last area can't reach the line at the very end
+    if (on === current) return;
+    current = on;
+    for (const c of chips) { c.a.classList.toggle("on", c === on); if (c === on) c.a.setAttribute("aria-current", "true"); else c.a.removeAttribute("aria-current"); }
+    if (on) toc.scrollTo({ left: on.a.offsetLeft - (toc.clientWidth - on.a.offsetWidth) / 2, behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+  };
+  const queueSpy = () => { if (!spy) spy = requestAnimationFrame(spyNow); };
+  addEventListener("scroll", queueSpy, { passive: true });
+  addEventListener("resize", queueSpy);
+  addEventListener("hashchange", queueSpy);
+  spyNow();
+}
+
+// Back to top: a round button that appears once you have scrolled a screen or so, on every page.
+const toTop = document.createElement("button");
+toTop.type = "button";
+toTop.className = "to-top";
+toTop.setAttribute("aria-label", "Back to top");
+toTop.setAttribute("title", "Back to top");
+toTop.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V6M6 11l6-6 6 6"/></svg>';
+toTop.addEventListener("click", () => scrollTo({ top: 0, behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" }));
+document.body.appendChild(toTop);
+let topQueued = 0;
+const showTop = () => { topQueued = 0; toTop.classList.toggle("show", scrollY > innerHeight * 0.9); };
+addEventListener("scroll", () => { if (!topQueued) topQueued = requestAnimationFrame(showTop); }, { passive: true });
+showTop();

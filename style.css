@@ -413,3 +413,22 @@ td, th { font-variant-numeric: tabular-nums lining-nums; }
 .vault-hint { margin: 6px 0 0; font-size: 14px; color: var(--on-dark-muted); text-align: center; }
 .vault-hint[hidden] { display: none; }
 .vault-gl { -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
+
+/* contents row kept under the header, and the back-to-top button */
+.toc-bar { position: sticky; top: var(--top-h, 60px); z-index: 15; flex-wrap: nowrap; margin: 0; padding: 10px clamp(16px, 5vw, 72px); overflow-x: auto; overscroll-behavior-x: contain;
+  background: color-mix(in srgb, var(--dark) 94%, transparent); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); border-bottom: 1px solid rgba(201,161,74,.28);
+  scrollbar-width: none; }
+.toc-bar::-webkit-scrollbar { display: none; }
+.toc-bar a { flex: none; white-space: nowrap; }
+.toc-bar a.on { color: #0a1a33; background: #d9b86a; border-color: #d9b86a; font-weight: 600; }
+/* padding and margin add up when jumping to a heading, so the page's own padding is dropped and each target keeps the margin */
+html.has-bar { scroll-padding-top: 0; }
+html.has-bar [id] { scroll-margin-top: calc(var(--top-h, 60px) + 66px); }
+.to-top { position: fixed; right: 16px; bottom: 16px; z-index: 30; display: grid; place-items: center; width: 46px; height: 46px; padding: 0; border-radius: 50%;
+  border: 1px solid rgba(201,161,74,.6); background: #0a1a33; color: #d9b86a; cursor: pointer; box-shadow: 0 8px 24px rgba(0,0,0,.35);
+  opacity: 0; transform: translateY(10px); pointer-events: none; transition: opacity .2s ease, transform .2s ease; -webkit-tap-highlight-color: transparent; }
+.to-top.show { opacity: 1; transform: none; pointer-events: auto; }
+.to-top:hover { background: #12305e; }
+.to-top:focus-visible { outline: 2px solid #d9b86a; outline-offset: 3px; }
+.to-top svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+@media (prefers-reduced-motion: reduce) { .to-top { transition: none; } }
