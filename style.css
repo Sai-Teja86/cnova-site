@@ -408,3 +408,8 @@ td.mono { font-family: var(--mono); white-space: nowrap; }
 h1, h2, .stat b, .brand { font-variant-numeric: lining-nums; font-feature-settings: "lnum" 1; }
 td, th { font-variant-numeric: tabular-nums lining-nums; }
 .stat b { font-family: var(--sans); font-weight: 650; font-variant-numeric: tabular-nums lining-nums; letter-spacing: -.02em; }
+
+/* on a phone the vault is tapped: a short line says so */
+.vault-hint { margin: 6px 0 0; font-size: 14px; color: var(--on-dark-muted); text-align: center; }
+.vault-hint[hidden] { display: none; }
+.vault-gl { -webkit-tap-highlight-color: transparent; touch-action: manipulation; }

@@ -285,7 +285,13 @@ function vaultDoor(canvas, hero) {
   // away: 1 = the pointer is far from the door (open), 0 = right on it (shut and bolted)
   const door = { away: 1, target: 1 };
   let scroll = 0, start = performance.now(), last = 0, raf = 0, visible = true;
-  const preview = Number(new URLSearchParams(location.search).get("vault-t")) || 0;  // ?vault-t=3 shows the door three seconds into its opening
+  const params = new URLSearchParams(location.search);
+  const preview = Number(params.get("vault-t")) || 0;  // ?vault-t=3 shows the door three seconds into its opening
+  // On a phone there is no pointer to follow: the vault starts open, a tap locks it, and another tap unlocks and opens it.
+  // (?vault-touch=1 tries this on a computer, ?vault-touch=1&vault-locked=1 starts it locked.)
+  const touch = !finePointer || params.get("vault-touch") === "1";
+  const lock = { prog: params.get("vault-locked") === "1" ? 0 : 1, target: params.get("vault-locked") === "1" ? 0 : 1 };  // 1 = open, 0 = locked
+  const hint = document.querySelector("[data-vault-hint]");
   const size = () => {
     const dpr = Math.min(devicePixelRatio || 1, finePointer ? 1.75 : 1.25);
     canvas.width = Math.round(canvas.clientWidth * dpr);
@@ -301,15 +307,27 @@ function vaultDoor(canvas, hero) {
     cam.yaw += (cam.ty - cam.yaw) * k; cam.pitch += (cam.tp - cam.pitch) * k;
     door.away += (door.target - door.away) * (1 - Math.exp(-dt * 4.5));
     // the opening on load, then the pointer: the nearer it comes, the further the door shuts, and it bolts when shut
-    const intro = span(t, 2.7, 5.0), lockOff = span(t, 2.0, 2.8), a = door.away;
-    const unbolt = Math.min(lockOff, smooth(0.04, 0.3, a));
-    const open = intro * a * 0.98 + scroll * 0.2 * a;
-    // the lights come on in the door's grooves and brass as it unlocks, ease off once it is open
-    const lights = span(t, 0.9, 2.1) * (1 - 0.6 * span(t, 3.0, 5.0)) * (0.8 + 0.2 * Math.sin(t * 5)) * smooth(0.04, 0.3, a);
+    let unbolt, open, lights, dial, handle;
+    const a = door.away;
+    if (touch) {  // one progress value runs both ways: unlock (lights, handwheel, bolts), then swing open; closing is the reverse
+      const p = lock.prog = still ? lock.target : lock.prog + clamp(lock.target - lock.prog, -dt / 2.4, dt / 2.4);
+      unbolt = span(p, 0.12, 0.38); open = span(p, 0.38, 1) * 0.98;
+      lights = span(p, 0, 0.3) * (1 - 0.6 * span(p, 0.55, 1)) * (0.8 + 0.2 * Math.sin(now / 200));
+      dial = p * Math.PI * 5.2; handle = span(p, 0.1, 0.4) * Math.PI / 2;
+    } else {
+      // the opening on load, then the pointer: the nearer it comes, the further the door shuts, and it bolts when shut
+      const intro = span(t, 2.7, 5.0), lockOff = span(t, 2.0, 2.8);
+      unbolt = Math.min(lockOff, smooth(0.04, 0.3, a));
+      open = intro * a * 0.98 + scroll * 0.2 * a;
+      // the lights come on in the door's grooves and brass as it unlocks, ease off once it is open
+      lights = span(t, 0.9, 2.1) * (1 - 0.6 * span(t, 3.0, 5.0)) * (0.8 + 0.2 * Math.sin(t * 5)) * smooth(0.04, 0.3, a);
+      dial = span(t, 0.2, 1.8) * Math.PI * 5.2 + (1 - a) * Math.PI * 1.5;
+      handle = span(t, 1.3, 2.3) * Math.PI / 2 * smooth(0.02, 0.35, a);
+    }
     gl.uniform2f(U.uRes, canvas.width, canvas.height);
     gl.uniform2f(U.uCam, cam.yaw, cam.pitch);
-    gl.uniform1f(U.uDial, span(t, 0.2, 1.8) * Math.PI * 5.2 + (1 - a) * Math.PI * 1.5);
-    gl.uniform1f(U.uHandle, span(t, 1.3, 2.3) * Math.PI / 2 * smooth(0.02, 0.35, a));
+    gl.uniform1f(U.uDial, dial);
+    gl.uniform1f(U.uHandle, handle);
     gl.uniform1f(U.uBolt, 0.07 * (1 - unbolt));
     gl.uniform1f(U.uOpen, open);
     gl.uniform1f(U.uGlow, clamp(open * 1.7, 0, 1.2));
@@ -317,14 +335,27 @@ function vaultDoor(canvas, hero) {
     gl.uniform1f(U.uShow, smooth(0.03, 0.6, open));
     gl.drawArrays(gl.TRIANGLES, 0, 3);
     const settling = Math.abs(cam.ty - cam.yaw) + Math.abs(cam.tp - cam.pitch) + Math.abs(door.target - door.away) > 0.0005;
-    if (visible && !still && (t < 5.2 || settling)) raf = requestAnimationFrame(frame);
+    if (visible && !still && (touch ? lock.prog !== lock.target : (t < 5.2 || settling))) raf = requestAnimationFrame(frame);
   };
   const kick = () => { if (!raf && visible) raf = requestAnimationFrame(frame); };
   size();
   canvas.classList.add("on");
   addEventListener("resize", () => { size(); kick(); });
   new IntersectionObserver(([e]) => { visible = e.isIntersecting; kick(); }).observe(canvas);
-  if (!still) {
+  if (touch) {
+    canvas.removeAttribute("aria-hidden");
+    canvas.setAttribute("role", "button"); canvas.tabIndex = 0;
+    const say = () => {
+      const open = lock.target === 1;
+      canvas.setAttribute("aria-label", open ? "Vault door, open. Tap to lock it." : "Vault door, locked. Tap to unlock and open it.");
+      if (hint) { hint.hidden = false; hint.textContent = open ? "Tap the vault to lock it" : "Tap the vault to unlock it"; }
+    };
+    const toggle = () => { lock.target = lock.target === 1 ? 0 : 1; say(); kick(); };
+    canvas.addEventListener("click", toggle);
+    canvas.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); toggle(); } });
+    canvas.style.cursor = "pointer";
+    say();
+  } else if (!still) {
     // Turn the door's face toward the pointer: the offset from the door's own centre, over half the hero, sets the angle.
     hero.addEventListener("pointermove", (e) => {
       const r = canvas.getBoundingClientRect(), hr = hero.getBoundingClientRect();
