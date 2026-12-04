@@ -16,7 +16,8 @@ const smooth = (a, b, v) => { const k = clamp((v - a) / (b - a), 0, 1); return k
 
 const VAULT_SHADER = `
 precision highp float;
-uniform vec2 uRes; uniform vec2 uCam; uniform float uDial, uHandle, uBolt, uOpen, uGlow;
+uniform vec2 uRes; uniform vec2 uCam; uniform float uDial, uHandle, uBolt, uOpen, uGlow, uLights, uShow;
+uniform sampler2D uRoom;  // the room behind the door, drawn once on a canvas
 #define PI 3.14159265
 mat2 rot(float a){ float c = cos(a), s = sin(a); return mat2(c, s, -s, c); }
 float sdCyl(vec3 p, float r, float h){ vec2 d = abs(vec2(length(p.xy), p.z)) - vec2(r, h); return min(max(d.x, d.y), 0.) + length(max(d, 0.)); }
@@ -134,8 +135,10 @@ void main(){
   vec3 col;
   if (h.y < 1.5) {
     float rr = length(p.xy);
-    if (p.z < -.5 && rr < .9) {  // the lit inside of the vault
-      col = mix(vec3(.02, .035, .08), vec3(1., .84, .5), smoothstep(.9, 0., rr)) * (.25 + 1.6 * uGlow) + vec3(1., .72, .32) * smoothstep(.5, 0., rr) * uGlow * .6;
+    if (p.z < -.5 && rr < .9) {  // the inside of the vault: a room, seen through the opening like a window onto a deeper wall
+      vec3 pd = ro + rd * ((-1.4 - ro.z) / rd.z);
+      vec3 room = pow(texture2D(uRoom, pd.xy / 2.6 + .5).rgb, vec3(2.2));
+      col = mix(vec3(.012, .02, .045), room * 1.9, uShow) + vec3(1., .72, .32) * smoothstep(.9, 0., rr) * uGlow * .025;
     } else {
       float brush = .5 + .5 * sin(rr * 160. + sin(atan(p.y, p.x) * 3.) * 2.);
       col = metal(vec3(.2, .23, .3) * (.9 + .1 * brush), .32, n, v, l, occ, sh);
@@ -146,8 +149,9 @@ void main(){
     vec3 base = mix(vec3(.11, .16, .27), vec3(.18, .25, .38), grain);
     col = metal(base, .2 + .08 * grain, n, v, l, occ, sh);
     col *= .9 + .1 * smoothstep(.83, .78, rr);
+    col += vec3(1., .72, .3) * uLights * (smoothstep(.022, .0, abs(rr - .72)) + smoothstep(.016, .0, abs(rr - .47)) * .8) * 1.4;  // the grooves light up as it unlocks
   } else if (h.y < 3.5) {
-    col = metal(vec3(.95, .68, .3), .2, n, v, l, occ, sh);
+    col = metal(vec3(.95, .68, .3), .2, n, v, l, occ, sh) + vec3(1., .66, .24) * uLights * .55;
   } else if (h.y < 4.5) {  // the hub: teal enamel with the cream VG mark and its brass dot
     vec3 nl = n; nl.xz = rot(uOpen) * nl.xz;
     if (nl.z > .85) {
@@ -171,10 +175,86 @@ void main(){
   gl_FragColor = vec4(col, 1.);
 }`;
 
+// The room behind the vault door: a server room seen down its length, with the organisation's infrastructure on the far wall.
+// Drawn on a canvas once (no libraries, no images) and read by the shader.
+function drawRoom(N) {
+  const c = document.createElement("canvas"); c.width = c.height = N;
+  const x = c.getContext("2d");
+  const gold = "#d9b86a", blue = "#6fa8ff", S = N / 1024;
+  x.scale(S, S);
+  // walls, ceiling and floor drawn in perspective toward a far wall
+  const g = x.createLinearGradient(0, 0, 0, 1024);
+  g.addColorStop(0, "#050c1a"); g.addColorStop(.46, "#0a1830"); g.addColorStop(.5, "#0a1830"); g.addColorStop(1, "#050c19");
+  x.fillStyle = g; x.fillRect(0, 0, 1024, 1024);
+  const W = { l: 300, r: 724, t: 340, b: 600 };  // the far wall
+  const quad = (pts, fill) => { x.beginPath(); pts.forEach(([a, b], i) => (i ? x.lineTo(a, b) : x.moveTo(a, b))); x.closePath(); x.fillStyle = fill; x.fill(); };
+  quad([[0, 0], [W.l, W.t], [W.r, W.t], [1024, 0]], "#0a1a32");  // ceiling
+  quad([[0, 1024], [W.l, W.b], [W.r, W.b], [1024, 1024]], "#10264a");  // floor
+  quad([[0, 0], [W.l, W.t], [W.l, W.b], [0, 1024]], "#0c1d3c");  // left wall
+  quad([[1024, 0], [W.r, W.t], [W.r, W.b], [1024, 1024]], "#0c1d3c");  // right wall
+  quad([[W.l, W.t], [W.r, W.t], [W.r, W.b], [W.l, W.b]], "#12306a");  // the far wall
+  // floor lines and ceiling lights
+  x.strokeStyle = "rgba(111,168,255,.22)"; x.lineWidth = 2;
+  for (let i = 0; i <= 8; i++) { const fx = W.l + (W.r - W.l) * i / 8; x.beginPath(); x.moveTo(fx, W.b); x.lineTo(512 + (fx - 512) * 3.2, 1024); x.stroke(); }
+  for (let i = 1; i <= 5; i++) { const k = Math.pow(i / 5, 1.8), fy = W.b + (1024 - W.b) * k; x.beginPath(); x.moveTo(W.l - (W.l) * k, fy); x.lineTo(W.r + (1024 - W.r) * k, fy); x.stroke(); }
+  for (let i = 0; i < 3; i++) {
+    const k = i / 3 + .12, y0 = W.t * (1 - k) + 6, hw = 60 + 160 * (1 - k) * (1 - k);
+    x.fillStyle = "rgba(235,242,255,.9)"; x.shadowColor = "#cfe0ff"; x.shadowBlur = 26;
+    x.fillRect(512 - hw, y0 * .55 + 12 + i * 22, hw * 2, 9); x.shadowBlur = 0;
+  }
+  // racks along both walls, with their lights
+  const rack = (side, depth) => {
+    const k = depth / 4, edge = side < 0 ? 0 : 1024, far = side < 0 ? W.l : W.r;
+    const x0 = edge + (far - edge) * k, x1 = edge + (far - edge) * (k + .23);
+    const top0 = 0 + W.t * k, top1 = W.t * (k + .23), bot0 = 1024 - (1024 - W.b) * k, bot1 = 1024 - (1024 - W.b) * (k + .23);
+    const inset = (v, a, b) => a + (b - a) * v;
+    quad([[x0, top0 + (bot0 - top0) * .1], [x1, top1 + (bot1 - top1) * .1], [x1, bot1], [x0, bot0]], "#142c58");
+    for (let r = 0; r < 9; r++) {
+      const v = .16 + r * .09;
+      const ya = inset(v, top0, bot0), yb = inset(v, top1, bot1), n = 3 + (r % 2);
+      for (let d = 0; d < n; d++) {
+        const u = (d + .5) / n, px = inset(u, x0, x1), py = inset(u, ya, yb);
+        x.fillStyle = (r + d + depth) % 3 ? blue : gold; x.globalAlpha = .9; x.shadowColor = x.fillStyle; x.shadowBlur = 8;
+        x.fillRect(px - 4, py - 3, 8, 6);
+      }
+      x.shadowBlur = 0; x.globalAlpha = 1;
+      x.strokeStyle = "rgba(111,168,255,.28)"; x.lineWidth = 1.5; x.beginPath(); x.moveTo(x0, ya); x.lineTo(x1, yb); x.stroke();
+    }
+  };
+  for (let d = 3; d >= 0; d--) { rack(-1, d); rack(1, d); }
+  // the far wall's screen: Organization Infrastructure, with six kinds of system
+  const sx = 262, sy = 352, sw = 500, sh = 196;
+  x.fillStyle = "#06122a"; x.strokeStyle = "rgba(217,184,106,.7)"; x.lineWidth = 3; x.shadowColor = "rgba(111,168,255,.7)"; x.shadowBlur = 30;
+  x.beginPath(); x.roundRect(sx, sy, sw, sh, 10); x.fill(); x.stroke(); x.shadowBlur = 0;
+  x.fillStyle = "#eaf0fb"; x.font = "600 31px Inter, system-ui, sans-serif"; x.textAlign = "center"; x.textBaseline = "middle";
+  x.fillText("Organization Infrastructure", 512, sy + 32);
+  const ICONS = [["Servers", "M4 4h16v6H4zM4 14h16v6H4zM8 7h.01M8 17h.01"], ["Network", "M12 7.5v4.5M12 12L6 16.5M12 12l6 4.5M12 3a2.5 2.5 0 1 0 .01 0M5 17a2.5 2.5 0 1 0 .01 0M19 17a2.5 2.5 0 1 0 .01 0"],
+    ["Endpoints", "M3 4h18v12H3zM8 20h8M12 16v4"], ["Applications", "M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z"],
+    ["Databases", "M4 6c0-1.7 3.6-3 8-3s8 1.3 8 3-3.6 3-8 3-8-1.3-8-3zM4 6v6c0 1.7 3.6 3 8 3s8-1.3 8-3V6M4 12v6c0 1.7 3.6 3 8 3s8-1.3 8-3v-6"],
+    ["Cloud", "M7 18a4 4 0 0 1-.5-8A6 6 0 0 1 18 9.5a4 4 0 0 1 0 8.5z"]];
+  ICONS.forEach(([label, path], i) => {
+    const cx = sx + 50 + i * 80, cy = sy + 110;
+    x.fillStyle = "rgba(20,44,88,.9)"; x.strokeStyle = "rgba(111,168,255,.5)"; x.lineWidth = 1.5;
+    x.beginPath(); x.roundRect(cx - 31, cy - 33, 62, 62, 9); x.fill(); x.stroke();
+    x.save(); x.translate(cx - 19, cy - 28); x.scale(1.6, 1.6);
+    x.strokeStyle = gold; x.lineWidth = 1.5; x.lineCap = x.lineJoin = "round"; x.stroke(new Path2D(path)); x.restore();
+    x.fillStyle = "#b9c7df"; x.font = "500 14px Inter, system-ui, sans-serif"; x.fillText(label, cx, cy + 44);
+  });
+  // a desk with screens below it
+  quad([[392, W.b - 34], [632, W.b - 34], [650, W.b], [374, W.b]], "#102a52");
+  [[418, 0], [488, 1], [558, 0]].forEach(([mx, k]) => { x.fillStyle = k ? "#dfeaff" : "#7fb2ff"; x.shadowColor = "#7fb2ff"; x.shadowBlur = 14; x.fillRect(mx, W.b - 58, 48, 24); });
+  x.shadowBlur = 0;
+  // soft light from the ceiling and a vignette, so the room falls away from the door
+  const v = x.createRadialGradient(512, 520, 120, 512, 520, 560);
+  v.addColorStop(0, "rgba(0,0,0,0)"); v.addColorStop(1, "rgba(2,6,14,.55)");
+  x.fillStyle = v; x.fillRect(0, 0, 1024, 1024);
+  return c;
+}
+
 function vaultDoor(canvas, hero) {
   const gl = canvas.getContext("webgl", { premultipliedAlpha: true, antialias: false, alpha: true });
   if (!gl) return false;
-  const make = (type, src) => { const s = gl.createShader(type); gl.shaderSource(s, src); gl.compileShader(s); return gl.getShaderParameter(s, gl.COMPILE_STATUS) ? s : null; };
+  const make = (type, src) => { const s = gl.createShader(type); gl.shaderSource(s, src); gl.compileShader(s); if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) { console.warn("vault shader:", gl.getShaderInfoLog(s)); return null; } return s; };
   const vs = make(gl.VERTEX_SHADER, "attribute vec2 a; void main(){ gl_Position = vec4(a, 0., 1.); }");
   const fs = make(gl.FRAGMENT_SHADER, VAULT_SHADER);
   if (!vs || !fs) return false;
@@ -186,13 +266,26 @@ function vaultDoor(canvas, hero) {
   gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
   gl.enableVertexAttribArray(0);
   gl.vertexAttribPointer(0, 2, gl.FLOAT, false, 0, 0);
-  const U = Object.fromEntries(["uRes", "uCam", "uDial", "uHandle", "uBolt", "uOpen", "uGlow"].map((n) => [n, gl.getUniformLocation(prog, n)]));
+  const U = Object.fromEntries(["uRes", "uCam", "uDial", "uHandle", "uBolt", "uOpen", "uGlow", "uLights", "uShow", "uRoom"].map((n) => [n, gl.getUniformLocation(prog, n)]));
+  // the room behind the door: drawn once, then sampled by the shader
+  const tex = gl.createTexture();
+  gl.activeTexture(gl.TEXTURE0);
+  gl.bindTexture(gl.TEXTURE_2D, tex);
+  gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, true);
+  gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, drawRoom(1024));
+  gl.generateMipmap(gl.TEXTURE_2D);
+  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR);
+  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
+  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+  gl.uniform1i(U.uRoom, 0);
 
   const YAW = -0.3, PITCH = 0.12;
   const cam = { yaw: YAW, pitch: PITCH, ty: YAW, tp: PITCH };
   // away: 1 = the pointer is far from the door (open), 0 = right on it (shut and bolted)
   const door = { away: 1, target: 1 };
   let scroll = 0, start = performance.now(), last = 0, raf = 0, visible = true;
+  const preview = Number(new URLSearchParams(location.search).get("vault-t")) || 0;  // ?vault-t=3 shows the door three seconds into its opening
   const size = () => {
     const dpr = Math.min(devicePixelRatio || 1, finePointer ? 1.75 : 1.25);
     canvas.width = Math.round(canvas.clientWidth * dpr);
@@ -202,15 +295,17 @@ function vaultDoor(canvas, hero) {
   const frame = (now) => {
     raf = 0;
     const dt = Math.min(0.05, (now - (last || now)) / 1000); last = now;
-    const t = still ? 99 : (now - start) / 1000;
+    const t = still ? 99 : (now - start) / 1000 + preview;
     // the pointer sets where the camera wants to be; it follows with a short, steady lag
     const k = 1 - Math.exp(-dt * 7);
     cam.yaw += (cam.ty - cam.yaw) * k; cam.pitch += (cam.tp - cam.pitch) * k;
     door.away += (door.target - door.away) * (1 - Math.exp(-dt * 4.5));
     // the opening on load, then the pointer: the nearer it comes, the further the door shuts, and it bolts when shut
-    const intro = span(t, 2.5, 4.4), lockOff = span(t, 1.9, 2.7), a = door.away;
+    const intro = span(t, 2.7, 5.0), lockOff = span(t, 2.0, 2.8), a = door.away;
     const unbolt = Math.min(lockOff, smooth(0.04, 0.3, a));
-    const open = intro * a * 0.66 + scroll * 0.45 * a;
+    const open = intro * a * 0.98 + scroll * 0.2 * a;
+    // the lights come on in the door's grooves and brass as it unlocks, ease off once it is open
+    const lights = span(t, 0.9, 2.1) * (1 - 0.6 * span(t, 3.0, 5.0)) * (0.8 + 0.2 * Math.sin(t * 5)) * smooth(0.04, 0.3, a);
     gl.uniform2f(U.uRes, canvas.width, canvas.height);
     gl.uniform2f(U.uCam, cam.yaw, cam.pitch);
     gl.uniform1f(U.uDial, span(t, 0.2, 1.8) * Math.PI * 5.2 + (1 - a) * Math.PI * 1.5);
@@ -218,9 +313,11 @@ function vaultDoor(canvas, hero) {
     gl.uniform1f(U.uBolt, 0.07 * (1 - unbolt));
     gl.uniform1f(U.uOpen, open);
     gl.uniform1f(U.uGlow, clamp(open * 1.7, 0, 1.2));
+    gl.uniform1f(U.uLights, lights);
+    gl.uniform1f(U.uShow, smooth(0.03, 0.6, open));
     gl.drawArrays(gl.TRIANGLES, 0, 3);
     const settling = Math.abs(cam.ty - cam.yaw) + Math.abs(cam.tp - cam.pitch) + Math.abs(door.target - door.away) > 0.0005;
-    if (visible && !still && (t < 4.6 || settling)) raf = requestAnimationFrame(frame);
+    if (visible && !still && (t < 5.2 || settling)) raf = requestAnimationFrame(frame);
   };
   const kick = () => { if (!raf && visible) raf = requestAnimationFrame(frame); };
   size();
