@@ -1,18 +1,18 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://cnova.in/</loc></url>
-  <url><loc>https://cnova.in/features.html</loc></url>
-  <url><loc>https://cnova.in/specs.html</loc></url>
-  <url><loc>https://cnova.in/workflow.html</loc></url>
-  <url><loc>https://cnova.in/platforms.html</loc></url>
-  <url><loc>https://cnova.in/security.html</loc></url>
-  <url><loc>https://cnova.in/compliance.html</loc></url>
-  <url><loc>https://cnova.in/deployment.html</loc></url>
-  <url><loc>https://cnova.in/faq.html</loc></url>
-  <url><loc>https://cnova.in/docs.html</loc></url>
-  <url><loc>https://cnova.in/releases.html</loc></url>
-  <url><loc>https://cnova.in/api.html</loc></url>
-  <url><loc>https://cnova.in/contact.html</loc></url>
-  <url><loc>https://cnova.in/privacy.html</loc></url>
-  <url><loc>https://cnova.in/terms.html</loc></url>
+  <url><loc>https://cnova.in/features</loc></url>
+  <url><loc>https://cnova.in/specs</loc></url>
+  <url><loc>https://cnova.in/workflow</loc></url>
+  <url><loc>https://cnova.in/platforms</loc></url>
+  <url><loc>https://cnova.in/security</loc></url>
+  <url><loc>https://cnova.in/compliance</loc></url>
+  <url><loc>https://cnova.in/deployment</loc></url>
+  <url><loc>https://cnova.in/faq</loc></url>
+  <url><loc>https://cnova.in/docs</loc></url>
+  <url><loc>https://cnova.in/releases</loc></url>
+  <url><loc>https://cnova.in/api</loc></url>
+  <url><loc>https://cnova.in/contact</loc></url>
+  <url><loc>https://cnova.in/privacy</loc></url>
+  <url><loc>https://cnova.in/terms</loc></url>
 </urlset>
