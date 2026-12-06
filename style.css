@@ -520,9 +520,6 @@ mark.pn.in { animation: pn-wipe .8s .15s cubic-bezier(.3, .7, .2, 1) forwards; }
 
 /* the page opens as a folder: the current menu entry is a tab of the page below it (wide screens) */
 @media (min-width: 1181px) {
-  :root { --bar: #0e2144; }
-  :root[data-theme="dark"] { --bar: #0b1a33; }
-  @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --bar: #0b1a33; } }
   .top { align-items: flex-end; padding: 12px 18px 0; border-radius: 22px 22px 0 0; border-bottom: 0; background: var(--bar); box-shadow: 0 -2px 30px rgba(0,0,0,.18); }
   .top > .brand, .top > .cta-top, .top > .theme-btn { align-self: center; margin-bottom: 12px; }
   .links { align-self: stretch; align-items: flex-end; gap: 2px; }
@@ -548,3 +545,20 @@ h2 { font-size: clamp(22px, 2.6vw, 30px); }
 .band { padding: clamp(40px, 5.5vw, 68px) clamp(16px, 4vw, 56px); }
 .wrap { max-width: 1080px; }
 .btn { font-size: 15px; padding: 11px 20px; }
+
+/* menu bars are opaque: nothing shows through or around them while the page scrolls under */
+:root { --bar: #0e2144; }
+:root[data-theme="dark"] { --bar: #0b1a33; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --bar: #0b1a33; } }
+body::before { content: ""; position: fixed; left: 0; right: 0; top: 0; height: var(--mask-h, 72px); background: var(--bg); z-index: 19; pointer-events: none; }
+.top { z-index: 20; }
+
+/* the sub menu (contents row) is a row of folder tabs too, fused to the page below */
+.toc-bar { --tab: var(--bg); background: var(--bar); border-bottom: 0; -webkit-backdrop-filter: none; backdrop-filter: none; align-items: flex-end; gap: 2px; padding: 10px clamp(16px, 4vw, 40px) 0; }
+.toc-bar:has(+ .band.alt) { --tab: var(--panel-2); }
+.toc-bar a { position: relative; border: 0; border-radius: 12px 12px 0 0; padding: 9px 14px 11px; color: #c8d3e6; background: transparent; }
+.toc-bar a:hover { color: #fff; background: rgba(255,255,255,.06); border: 0; }
+.toc-bar a.on { color: var(--text); background: var(--tab); font-weight: 600; }
+.toc-bar a.on::before, .toc-bar a.on::after { content: ""; position: absolute; bottom: 0; width: 12px; height: 12px; pointer-events: none; }
+.toc-bar a.on::before { left: -12px; background: radial-gradient(circle at 0 0, transparent 11.5px, var(--tab) 12px); }
+.toc-bar a.on::after { right: -12px; background: radial-gradient(circle at 100% 0, transparent 11.5px, var(--tab) 12px); }

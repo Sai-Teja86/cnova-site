@@ -64,11 +64,15 @@ document.querySelectorAll("[data-hiw]").forEach((box) => {
   const dots = [...box.querySelectorAll(".hiw-dots li")];
   const part = (n) => stage.querySelector(`[data-c="${n}"], [data-n="${n}"]`);
   let i = -1, timer = 0;
-  const place = (el, instant) => {
+  // The packet rests on the edge of a part (the side that faces the other end), so it never covers the words.
+  const place = (name, instant) => {
+    const el = part(name);
     if (!el) return;
     const s = stage.getBoundingClientRect(), r = el.getBoundingClientRect();
+    const right = name === "user" || name === "vault" || name === "recorder";
+    const x = (right ? r.right : r.left) - s.left, y = r.top - s.top + r.height / 2;
     if (instant) dot.style.transition = "none";
-    dot.style.transform = `translate(${r.left - s.left + r.width / 2 - 7}px, ${r.top - s.top + r.height / 2 - 7}px)`;
+    dot.style.transform = `translate(${x - 7}px, ${y - 7}px)`;
     if (instant) requestAnimationFrame(() => { dot.style.transition = ""; });
   };
   const type = (line) => {
@@ -92,9 +96,9 @@ document.querySelectorAll("[data-hiw]").forEach((box) => {
     t.innerHTML = s.cap;
     t.classList.remove("in"); void t.offsetWidth; t.classList.add("in");
     t.querySelectorAll("mark").forEach((m) => m.classList.add("in"));
-    place(part(s.from), true);
-    if (instant) place(part(s.to), true);
-    else requestAnimationFrame(() => requestAnimationFrame(() => place(part(s.to))));
+    place(s.from, true);
+    if (instant) place(s.to, true);
+    else requestAnimationFrame(() => requestAnimationFrame(() => place(s.to)));
     s.log.forEach((l, q) => setTimeout(() => { if (i === HIW_STEPS.indexOf(s)) type(l); }, 500 + q * 700));
   };
   const play = () => { clearInterval(timer); timer = setInterval(() => show(i + 1), 4200); };
@@ -129,7 +133,10 @@ if ("IntersectionObserver" in window && marks.length) {
 // stays under the header while you read, with the area you are in marked, so you never have to scroll back up to jump elsewhere.
 const toc = document.querySelector(".toc");
 const siteHeader = document.querySelector(".top");
-const setBarOffset = () => document.documentElement.style.setProperty("--top-h", `${(siteHeader?.offsetHeight || 60) + 24}px`);  // the header floats 12px from the top, with 12px above it
+const setBarOffset = () => {
+  document.documentElement.style.setProperty("--top-h", `${(siteHeader?.offsetHeight || 60) + 12}px`);
+  document.documentElement.style.setProperty("--mask-h", `${(siteHeader?.offsetHeight || 60) + 12}px`);  // page area above the bar's bottom edge, hidden behind it
+};  // the header floats 12px from the top, with 12px above it
 setBarOffset();
 addEventListener("resize", setBarOffset);
 if (document.fonts?.ready) document.fonts.ready.then(setBarOffset);
@@ -142,7 +149,7 @@ if (toc) {
   let spy = 0, current = null;
   const spyNow = () => {
     spy = 0;
-    const line = (siteHeader?.offsetHeight || 60) + 24 + toc.offsetHeight + 24;
+    const line = (siteHeader?.offsetHeight || 60) + 12 + toc.offsetHeight + 24;
     let on = null;
     for (const c of chips) if (c.el.getBoundingClientRect().top <= line) on = c;
     if (innerHeight + scrollY >= document.documentElement.scrollHeight - 4 && chips.length) on = chips[chips.length - 1];  // the last area can't reach the line at the very end
