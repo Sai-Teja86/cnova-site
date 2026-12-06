@@ -594,3 +594,32 @@ body::before { content: ""; position: fixed; left: 0; right: 0; top: 0; height: 
 .kb-hit small { color: var(--muted); font-size: 14px; }
 html.has-kbbar { scroll-padding-top: 0; }
 @media (max-width: 980px) { .kb-nav { position: static; max-height: 280px; } .kb-pager { grid-template-columns: 1fr; } .kb-step.next, .kb-step.prev { grid-column: 1; text-align: left; } }
+
+/* knowledge base, tidied: wider, no wasted space, a compact side menu, and the search as a small floating island */
+.band:has(.kb) { padding: 18px clamp(12px, 2vw, 28px) 40px; }
+.band:has(.kb) > .wrap { max-width: 1320px; }
+.kb { grid-template-columns: 232px minmax(0, 1fr); gap: 20px; }
+.kb-body { min-width: 0; }
+.kb-body ul, .kb-body ol { grid-template-columns: minmax(0, 1fr); }
+.kb-body li { min-width: 0; }
+.kb-body article { overflow-wrap: anywhere; }
+.kb-body pre { max-width: 100%; }
+.kb-nav { top: calc(var(--top-h, 84px) + 12px); max-height: calc(100vh - var(--top-h, 84px) - 24px); padding: 10px 8px 12px 10px; border-radius: 20px; font-size: 13px; scrollbar-width: none; gap: 0; }
+.kb-nav::-webkit-scrollbar { display: none; }
+.kb-nav b { margin: 12px 0 3px; padding-left: 8px; font-size: 11px; }
+.kb-nav a { padding: 4px 9px; border-radius: 10px; line-height: 1.35; }
+.kb-search { position: sticky; top: calc(var(--top-h, 84px) + 12px); z-index: 14; width: min(340px, 100%); margin: 0 0 12px auto; }
+.kb-search input { width: 100%; padding: 9px 16px; font-size: 14px; border-radius: 999px; background: var(--panel); border: 1px solid var(--border); box-shadow: 0 8px 26px rgba(0,0,0,.28); color: var(--text); }
+.kb-search input:focus { outline: 2px solid var(--gold); outline-offset: 1px; }
+.kb-results { margin-top: 4px; }
+.kb-body article { padding: clamp(18px, 2.4vw, 28px); }
+.kb-body article h3 { font-size: 20px; margin-bottom: 10px; }
+.kb-body article p, .kb-body article li { font-size: 15px; }
+@media (max-width: 980px) { .kb-search { position: static; width: 100%; margin: 0 0 12px; } }
+
+/* less empty space above the footer */
+.closing { padding: clamp(28px, 3.5vw, 44px) 16px; }
+.closing h2 { margin-bottom: 8px; }
+.closing p { margin: 0 auto 14px; }
+.foot { padding-block: 18px; }
+.band:last-of-type { padding-bottom: clamp(32px, 4vw, 52px); }

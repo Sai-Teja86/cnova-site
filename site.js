@@ -35,19 +35,13 @@ if (q) {
   const titleOf = (a) => a.querySelector("h3")?.textContent.trim() || a.id;
   const links = new Map([...document.querySelectorAll(".kb-nav a")].map((a) => [a.getAttribute("href").slice(1), a]));
   const nav = document.querySelector(".kb-nav");
-  // the search sits in its own bar that stays under the header
-  const bar = document.createElement("div");
-  bar.className = "kb-bar";
+  // the search is a small floating island at the top right of the article column and stays in view while you read
   const search = q.closest(".kb-search");
-  bar.appendChild(search);
-  document.querySelector(".head")?.insertAdjacentElement("afterend", bar);
-  document.documentElement.classList.add("has-kbbar");
-  const setKbBar = () => document.documentElement.style.setProperty("--kbbar-h", `${bar.offsetHeight}px`);
-  setKbBar(); addEventListener("resize", setKbBar);
+  body.prepend(search);
   const results = document.createElement("div");
   results.className = "kb-results";
   results.hidden = true;
-  body.prepend(results);
+  search.insertAdjacentElement("afterend", results);
   const none = document.querySelector(".kb-none");
   const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
   let current = null;
@@ -76,7 +70,7 @@ if (q) {
     const id = decodeURIComponent(location.hash.slice(1));
     q.value = ""; showResults("");
     open(id, instant);
-    const top = kbBox.getBoundingClientRect().top + scrollY - (parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--top-h")) || 84) - (bar.offsetHeight || 0) - 18;
+    const top = kbBox.getBoundingClientRect().top + scrollY - (parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--top-h")) || 84) - 14;
     if (!instant && scrollY > top) scrollTo({ top, behavior: still ? "auto" : "smooth" });
   };
   const showResults = (text) => {
