@@ -16,7 +16,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Playfair+Display:ital,wght@0,600;0,700;1,600;1,700&display=swap">
-<link rel="stylesheet" href="style.css?v=33710d68d9">
+<link rel="stylesheet" href="style.css?v=cda9fc2782">
 </head>
 <body>
 <header class="top">
@@ -107,7 +107,7 @@
   <div class="wrap">
     <h2>How it works</h2>
     <p class="sub">Users authenticate to Vaultgate, never to the target. The gateway authorises the request, signs in on the user's behalf and records the session end to end.</p>
-    <div class="hiw" data-hiw>
+    <div class="hiw" data-hiw role="img" aria-label="How a session works: sign in, policy check, credential fetched, signed in for the user, recorded end to end, password rotated">
       <div class="hiw-stage" aria-hidden="true">
         <div class="hiw-node" data-n="user"><b>User</b><small>browser or SSH client</small></div>
         <div class="hiw-core" data-n="vg"><b>Vaultgate</b>
@@ -115,13 +115,18 @@
         <div class="hiw-node" data-n="target"><b>Target</b><small>server · database · device</small></div>
         <span class="hiw-dot"></span>
       </div>
-      <ol class="hiw-steps">
-        <li><button type="button" data-from="user" data-to="gateway" data-chip="gateway"><span class="hiw-n">1</span><b>Sign in</b><span>The user signs in to Vaultgate with single sign-on and a second factor. They never sign in to the target.</span></button></li>
-        <li><button type="button" data-from="gateway" data-to="policy" data-chip="policy"><span class="hiw-n">2</span><b>Policy check</b><span>Who, what, when and from where. Sensitive access waits for an approver.</span></button></li>
-        <li><button type="button" data-from="policy" data-to="vault" data-chip="vault"><span class="hiw-n">3</span><b>Credential fetched</b><span>The vault unseals the password for this one session. It is never shown to the user.</span></button></li>
-        <li><button type="button" data-from="gateway" data-to="target" data-chip="gateway"><span class="hiw-n">4</span><b>Signed in for them</b><span>The gateway signs in to the target on the user's behalf and opens the session.</span></button></li>
-        <li><button type="button" data-from="target" data-to="recorder" data-chip="recorder"><span class="hiw-n">5</span><b>Recorded end to end</b><span>Video, keystrokes and commands are recorded and sealed. Risky commands can be stopped.</span></button></li>
-        <li><button type="button" data-from="recorder" data-to="vault" data-chip="vault"><span class="hiw-n">6</span><b>Password rotated</b><span>After the session the password is changed and verified, and every step is in the audit log.</span></button></li>
+      <div class="hiw-lower" aria-hidden="true">
+        <p class="hiw-cap"><span class="hiw-k"></span><span class="hiw-t"></span></p>
+        <div class="hiw-log"></div>
+      </div>
+      <ol class="hiw-dots" aria-hidden="true"><li></li><li></li><li></li><li></li><li></li><li></li></ol>
+      <ol class="hiw-list">
+        <li><b>Sign in.</b> The user signs in to Vaultgate with single sign-on and a second factor, never to the target.</li>
+        <li><b>Policy check.</b> Who, what, when and from where. Sensitive access waits for an approver.</li>
+        <li><b>Credential fetched.</b> The vault unseals the password for this one session. It is never shown to the user.</li>
+        <li><b>Signed in for them.</b> The gateway signs in to the target on the user's behalf.</li>
+        <li><b>Recorded end to end.</b> Video, keystrokes and commands are recorded and sealed. Risky commands can be stopped.</li>
+        <li><b>Password rotated.</b> After the session the password is changed and verified, and every step is in the audit log.</li>
       </ol>
     </div>
     <p style="text-align:center;margin-top:28px"><a class="btn line" href="workflow">View the workflows</a></p>
@@ -151,7 +156,7 @@
 </section>
 
 <section class="closing">
-  <h2>See Vaultgate in your environment</h2>
+  <h2>See <mark class="pn">Vaultgate</mark> in your environment</h2>
   <p>Arrange a guided demonstration or a 30-day evaluation, on your own infrastructure or on Vaultgate Cloud.</p>
   <a class="btn primary" href="contact">Request a demo</a>
 </section>
@@ -161,7 +166,7 @@
   <nav aria-label="Footer"><a href="./">Overview</a> · <a href="features">Features</a> · <a href="specs">Specs</a> · <a href="workflow">Workflow</a> · <a href="platforms">Platforms</a> · <a href="security">Security</a> · <a href="compliance">Compliance</a> · <a href="deployment">Deployment</a> · <a href="faq">FAQ</a> · <a href="docs">Knowledge Base</a> · <a href="releases">Releases</a> · <a href="contact">Contact</a> · <a href="privacy">Privacy</a> · <a href="terms">Terms</a></nav>
   <span class="copy">© 2026 Vaultgate</span>
 </footer>
-<script src="site.js?v=9fd5da6a8b" defer></script>
+<script src="site.js?v=fcafe80a28" defer></script>
 <script src="motion.js?v=70c2365ead" defer></script>
 </body>
 </html>

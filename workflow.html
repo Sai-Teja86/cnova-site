@@ -16,7 +16,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Playfair+Display:ital,wght@0,600;0,700;1,600;1,700&display=swap">
-<link rel="stylesheet" href="style.css?v=33710d68d9">
+<link rel="stylesheet" href="style.css?v=cda9fc2782">
 </head>
 <body>
 <header class="top">
@@ -41,12 +41,27 @@
 
 <section class="band">
   <div class="wrap">
-    <div class="flow" aria-label="User to Vaultgate to target">
-      <div class="node">User<small>browser or ssh client</small></div>
-      <div class="arrow"></div>
-      <div class="node strong">Vaultgate<small>policy · vault · recorder</small></div>
-      <div class="arrow"></div>
-      <div class="node">Target<small>server · database · device</small></div>
+    <div class="hiw" data-hiw role="img" aria-label="How a session works: sign in, policy check, credential fetched, signed in for the user, recorded end to end, password rotated">
+      <div class="hiw-stage" aria-hidden="true">
+        <div class="hiw-node" data-n="user"><b>User</b><small>browser or SSH client</small></div>
+        <div class="hiw-core" data-n="vg"><b>Vaultgate</b>
+          <div class="hiw-chips"><span data-c="policy">Policy</span><span data-c="vault">Vault</span><span data-c="gateway">Gateway</span><span data-c="recorder">Recorder</span></div></div>
+        <div class="hiw-node" data-n="target"><b>Target</b><small>server · database · device</small></div>
+        <span class="hiw-dot"></span>
+      </div>
+      <div class="hiw-lower" aria-hidden="true">
+        <p class="hiw-cap"><span class="hiw-k"></span><span class="hiw-t"></span></p>
+        <div class="hiw-log"></div>
+      </div>
+      <ol class="hiw-dots" aria-hidden="true"><li></li><li></li><li></li><li></li><li></li><li></li></ol>
+      <ol class="hiw-list">
+        <li><b>Sign in.</b> The user signs in to Vaultgate with single sign-on and a second factor, never to the target.</li>
+        <li><b>Policy check.</b> Who, what, when and from where. Sensitive access waits for an approver.</li>
+        <li><b>Credential fetched.</b> The vault unseals the password for this one session. It is never shown to the user.</li>
+        <li><b>Signed in for them.</b> The gateway signs in to the target on the user's behalf.</li>
+        <li><b>Recorded end to end.</b> Video, keystrokes and commands are recorded and sealed. Risky commands can be stopped.</li>
+        <li><b>Password rotated.</b> After the session the password is changed and verified, and every step is in the audit log.</li>
+      </ol>
     </div>
   </div>
 </section>
@@ -151,7 +166,7 @@
   <nav aria-label="Footer"><a href="./">Overview</a> · <a href="features">Features</a> · <a href="specs">Specs</a> · <a href="workflow">Workflow</a> · <a href="platforms">Platforms</a> · <a href="security">Security</a> · <a href="compliance">Compliance</a> · <a href="deployment">Deployment</a> · <a href="faq">FAQ</a> · <a href="docs">Knowledge Base</a> · <a href="releases">Releases</a> · <a href="contact">Contact</a> · <a href="privacy">Privacy</a> · <a href="terms">Terms</a></nav>
   <span class="copy">© 2026 Vaultgate</span>
 </footer>
-<script src="site.js?v=9fd5da6a8b" defer></script>
+<script src="site.js?v=fcafe80a28" defer></script>
 <script src="motion.js?v=70c2365ead" defer></script>
 </body>
 </html>

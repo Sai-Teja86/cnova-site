@@ -25,29 +25,45 @@ if (navLinks && !matchMedia("(max-width: 1180px)").matches) {
   const cur = () => navLinks.querySelector('a[aria-current="page"]');
   const to = (a, instant) => {
     if (!a) { pill.style.opacity = 0; return; }
+    if (!instant && pill.style.opacity !== "1") instant = true;  // it appears in place, then slides between links
     if (instant) pill.style.transition = "none";
     pill.style.opacity = 1;
     pill.style.transform = `translate(${a.offsetLeft}px, ${a.offsetTop}px)`;
     pill.style.width = `${a.offsetWidth}px`; pill.style.height = `${a.offsetHeight}px`;
     if (instant) requestAnimationFrame(() => { pill.style.transition = ""; });
   };
-  const home = () => to(cur());
+  const home = () => to(null);
   navLinks.querySelectorAll("a").forEach((a) => { a.addEventListener("mouseenter", () => to(a)); a.addEventListener("focus", () => to(a)); });
   navLinks.addEventListener("mouseleave", home);
   navLinks.addEventListener("focusout", home);
-  addEventListener("resize", () => to(cur(), true));
-  if (document.fonts?.ready) document.fonts.ready.then(() => to(cur(), true));
-  to(cur(), true);
+  to(null, true);
 }
 
-// How it works: six steps play in turn. The packet travels between the parts that take part, the matching part of Vaultgate lights up,
-// and the step is shown with a progress bar. Hover, focus or a click pauses it; reduced motion shows the steps without playing them.
+// How it works: a self-playing film, not a control. Six scenes loop while it is on screen: a packet travels between the parts, the part
+// that is working lights up, a caption names the step with its key word marked, and a log types out what Vaultgate does.
+// Reduced motion (and no script) shows the six steps as a plain list instead.
+const HIW_STEPS = [
+  { from: "user", to: "gateway", cap: "The user <mark class=\"pn\">signs in</mark> to Vaultgate. Never to the target.",
+    log: ["auth    alice  single sign-on + MFA  ok"] },
+  { from: "gateway", to: "policy", cap: "Policy decides <mark class=\"pn\">who, what and when</mark>.",
+    log: ["policy  prod-db-01  allowed 09:00-18:00", "approval not required for this grant"] },
+  { from: "policy", to: "vault", cap: "The password is <mark class=\"pn\">unsealed</mark>, never shown.",
+    log: ["vault   svc_app v7  unsealed for this session"] },
+  { from: "gateway", to: "target", cap: "The gateway <mark class=\"pn\">signs in for them</mark>.",
+    log: ["gateway ssh svc_app@prod-db-01  connected"] },
+  { from: "target", to: "recorder", cap: "Every key and screen is <mark class=\"pn\">recorded</mark>.",
+    log: ["record  video + keystrokes + commands", "guard   'rm -rf /'  blocked"] },
+  { from: "recorder", to: "vault", cap: "Then the password is <mark class=\"pn\">rotated</mark>.",
+    log: ["rotate  svc_app v7 -> v8  verified", "audit   chain sealed  ok"] },
+];
 document.querySelectorAll("[data-hiw]").forEach((box) => {
-  const stage = box.querySelector(".hiw-stage"), dot = box.querySelector(".hiw-dot");
-  const steps = [...box.querySelectorAll(".hiw-steps button")];
-  const part = (k) => stage.querySelector(`[data-c="${k}"], [data-n="${k}"]`);
-  const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
-  let i = -1, timer = 0, paused = false, seen = false;
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  box.classList.add("js");
+  const stage = box.querySelector(".hiw-stage"), dot = box.querySelector(".hiw-dot"), cap = box.querySelector(".hiw-cap");
+  const k = cap.querySelector(".hiw-k"), t = cap.querySelector(".hiw-t"), log = box.querySelector(".hiw-log");
+  const dots = [...box.querySelectorAll(".hiw-dots li")];
+  const part = (n) => stage.querySelector(`[data-c="${n}"], [data-n="${n}"]`);
+  let i = -1, timer = 0;
   const place = (el, instant) => {
     if (!el) return;
     const s = stage.getBoundingClientRect(), r = el.getBoundingClientRect();
@@ -55,26 +71,59 @@ document.querySelectorAll("[data-hiw]").forEach((box) => {
     dot.style.transform = `translate(${r.left - s.left + r.width / 2 - 7}px, ${r.top - s.top + r.height / 2 - 7}px)`;
     if (instant) requestAnimationFrame(() => { dot.style.transition = ""; });
   };
-  const show = (n, instant) => {
-    i = (n + steps.length) % steps.length;
-    const b = steps[i];
-    steps.forEach((s, k) => { s.classList.toggle("on", k === i); s.classList.toggle("done", k < i); s.setAttribute("aria-current", k === i ? "step" : "false"); });
-    stage.querySelectorAll(".lit").forEach((e) => e.classList.remove("lit"));
-    for (const k of [b.dataset.from, b.dataset.to]) part(k)?.classList.add("lit");
-    stage.dataset.step = i + 1;
-    place(part(b.dataset.from), true);
-    if (instant) place(part(b.dataset.to), true);
-    else requestAnimationFrame(() => requestAnimationFrame(() => place(part(b.dataset.to))));
+  const type = (line) => {
+    const row = document.createElement("div");
+    row.className = "hiw-line";
+    row.style.setProperty("--n", line.length);
+    row.textContent = line;
+    log.appendChild(row);
+    while (log.children.length > 7) log.firstElementChild.remove();
   };
-  const play = () => { clearInterval(timer); if (still || paused || !seen) return; timer = setInterval(() => show(i + 1), 3400); box.classList.add("playing"); };
-  const stop = () => { clearInterval(timer); box.classList.remove("playing"); };
-  steps.forEach((b, k) => b.addEventListener("click", () => { paused = true; stop(); show(k); }));
-  box.addEventListener("mouseenter", () => { paused = true; stop(); });
-  box.addEventListener("mouseleave", () => { paused = false; play(); });
+  const show = (n, instant) => {
+    i = (n + HIW_STEPS.length) % HIW_STEPS.length;
+    const s = HIW_STEPS[i];
+    if (i === 0) log.textContent = "";
+    dots.forEach((d, q) => { d.classList.toggle("on", q === i); d.classList.toggle("done", q < i); });
+    stage.querySelectorAll(".lit").forEach((e) => e.classList.remove("lit"));
+    for (const p of [s.from, s.to]) part(p)?.classList.add("lit");
+    part("vg")?.classList.add("lit");
+    stage.dataset.step = i + 1;
+    k.textContent = `STEP ${i + 1} OF ${HIW_STEPS.length}`;
+    t.innerHTML = s.cap;
+    t.classList.remove("in"); void t.offsetWidth; t.classList.add("in");
+    t.querySelectorAll("mark").forEach((m) => m.classList.add("in"));
+    place(part(s.from), true);
+    if (instant) place(part(s.to), true);
+    else requestAnimationFrame(() => requestAnimationFrame(() => place(part(s.to))));
+    s.log.forEach((l, q) => setTimeout(() => { if (i === HIW_STEPS.indexOf(s)) type(l); }, 500 + q * 700));
+  };
+  const play = () => { clearInterval(timer); timer = setInterval(() => show(i + 1), 4200); };
   addEventListener("resize", () => i >= 0 && show(i, true));
   show(0, true);
-  new IntersectionObserver((es) => es.forEach((e) => { seen = e.isIntersecting; if (seen) { if (i < 0) show(0, true); play(); } else stop(); }), { threshold: 0.4 }).observe(box);
+  new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { show(0, true); play(); } else clearInterval(timer); }), { threshold: 0.35 }).observe(box);
 });
+
+// Workflow pages: each journey plays when it scrolls into view. The steps rise in one after another, and then a highlight keeps
+// travelling along them while the journey is on screen.
+document.querySelectorAll(".wf").forEach((wf) => {
+  const items = [...wf.querySelectorAll(".steps li")];
+  if (!items.length) return;
+  items.forEach((li, q) => li.style.setProperty("--i", q));
+  const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  let timer = 0, at = -1;
+  const tick = () => { at = (at + 1) % items.length; items.forEach((li, q) => li.classList.toggle("now", q === at)); wf.style.setProperty("--p", (at + 1) / items.length); };
+  new IntersectionObserver((es) => es.forEach((e) => {
+    if (e.isIntersecting) { wf.classList.add("run"); if (!still) { clearInterval(timer); tick(); timer = setInterval(tick, 1700); } }
+    else clearInterval(timer);
+  }), { threshold: 0.3 }).observe(wf);
+});
+
+// The product name in headings is highlighted with a box that wipes in once the heading is seen.
+const marks = document.querySelectorAll("mark.pn");
+if ("IntersectionObserver" in window && marks.length) {
+  const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }), { threshold: 0.6 });
+  marks.forEach((m) => io.observe(m));
+} else marks.forEach((m) => m.classList.add("in"));
 
 // Contents row: on pages that have one (Features, Specs, Workflow, Compliance, API, Releases) it moves out of the page head and
 // stays under the header while you read, with the area you are in marked, so you never have to scroll back up to jump elsewhere.
