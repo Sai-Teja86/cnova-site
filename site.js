@@ -23,39 +23,81 @@ form?.addEventListener("submit", (e) => {
   location.href = `mailto:${to}?subject=${encodeURIComponent("Vaultgate enquiry: " + f.get("company"))}&body=${encodeURIComponent(lines.join("\n"))}`;
 });
 
-// Knowledge base: filter articles as you type, and highlight the section being read.
+// Knowledge base: one article at a time. The side menu marks the article being read, a search bar stays under the header, search shows
+// matching articles as a list, and previous / next buttons sit below each article. Addresses are page.html#article-id.
 const q = document.getElementById("kb-q");
 if (q) {
-  const articles = [...document.querySelectorAll(".kb-body article")];
-  const cats = [...document.querySelectorAll(".kb-cat")];
-  const navLinks = new Map([...document.querySelectorAll(".kb-nav a")].map((a) => [a.getAttribute("href").slice(1), a]));
-  q.addEventListener("input", () => {
-    const words = q.value.toLowerCase().split(/\s+/).filter(Boolean);
-    let shown = 0;
-    for (const a of articles) {
-      const hit = words.every((w) => a.textContent.toLowerCase().includes(w));
-      a.hidden = !hit;
-      navLinks.get(a.id)?.toggleAttribute("hidden", !hit);
-      shown += hit;
-    }
-    for (const c of cats) {  // a category heading shows while any of its articles does
-      let el = c.nextElementSibling, any = false;
-      while (el && el.tagName === "ARTICLE") { any ||= !el.hidden; el = el.nextElementSibling; }
-      c.hidden = !any;
-    }
-    document.querySelector(".kb-none").hidden = shown > 0;
-  });
-  const seen = new IntersectionObserver((entries) => {
-    for (const e of entries) {
-      if (!e.isIntersecting) continue;
-      navLinks.forEach((a) => a.classList.remove("on"));
-      navLinks.get(e.target.id)?.classList.add("on");
-    }
-  }, { rootMargin: "-90px 0px -70% 0px" });
-  articles.forEach((a) => seen.observe(a));
+  const body = document.querySelector(".kb-body"), kbBox = document.querySelector(".kb");
+  const articles = [...body.querySelectorAll("article")];
+  const catOf = new Map();
+  let cat = "";
+  for (const el of body.children) { if (el.classList.contains("kb-cat")) cat = el.textContent.trim(); else if (el.tagName === "ARTICLE") catOf.set(el, cat); }
+  const titleOf = (a) => a.querySelector("h3")?.textContent.trim() || a.id;
+  const links = new Map([...document.querySelectorAll(".kb-nav a")].map((a) => [a.getAttribute("href").slice(1), a]));
+  const nav = document.querySelector(".kb-nav");
+  // the search sits in its own bar that stays under the header
+  const bar = document.createElement("div");
+  bar.className = "kb-bar";
+  const search = q.closest(".kb-search");
+  bar.appendChild(search);
+  document.querySelector(".head")?.insertAdjacentElement("afterend", bar);
+  document.documentElement.classList.add("has-kbbar");
+  const setKbBar = () => document.documentElement.style.setProperty("--kbbar-h", `${bar.offsetHeight}px`);
+  setKbBar(); addEventListener("resize", setKbBar);
+  const results = document.createElement("div");
+  results.className = "kb-results";
+  results.hidden = true;
+  body.prepend(results);
+  const none = document.querySelector(".kb-none");
+  const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  let current = null;
+
+  const crumb = (a) => `<p class="kb-crumb"><span>${catOf.get(a)}</span></p>`;
+  const pager = (a) => {
+    const i = articles.indexOf(a), p = articles[i - 1], n = articles[i + 1];
+    const btn = (t, dir) => t ? `<a class="kb-step ${dir}" href="#${t.id}"><span class="kb-dir">${dir === "prev" ? "Previous" : "Next"}</span><b>${titleOf(t)}</b><small>${catOf.get(t)}</small></a>` : "<span></span>";
+    return `<nav class="kb-pager" aria-label="Previous and next article">${btn(p, "prev")}${btn(n, "next")}</nav>`;
+  };
+  const open = (id, instant) => {
+    const a = articles.find((x) => x.id === id) || articles[0];
+    current = a;
+    articles.forEach((x) => { x.hidden = x !== a; });
+    body.querySelectorAll(".kb-cat").forEach((c) => { c.hidden = true; });
+    body.querySelectorAll(".kb-crumb, .kb-pager").forEach((e) => e.remove());
+    a.insertAdjacentHTML("afterbegin", crumb(a));
+    a.insertAdjacentHTML("beforeend", pager(a));
+    a.classList.remove("in"); void a.offsetWidth; if (!still) a.classList.add("in");
+    links.forEach((l, k) => { l.classList.toggle("on", k === a.id); if (k === a.id) l.setAttribute("aria-current", "page"); else l.removeAttribute("aria-current"); });
+    const on = links.get(a.id);
+    if (on && nav) { const r = on.getBoundingClientRect(), n = nav.getBoundingClientRect(); if (r.top < n.top + 40 || r.bottom > n.bottom - 40) nav.scrollTo({ top: on.offsetTop - nav.clientHeight / 2, behavior: still || instant ? "auto" : "smooth" }); }
+    document.title = `${titleOf(a)} · Knowledge Base · Vaultgate`;
+  };
+  const route = (instant) => {
+    const id = decodeURIComponent(location.hash.slice(1));
+    q.value = ""; showResults("");
+    open(id, instant);
+    const top = kbBox.getBoundingClientRect().top + scrollY - (parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--top-h")) || 84) - (bar.offsetHeight || 0) - 18;
+    if (!instant && scrollY > top) scrollTo({ top, behavior: still ? "auto" : "smooth" });
+  };
+  const showResults = (text) => {
+    const words = text.toLowerCase().split(/\s+/).filter(Boolean);
+    articles.forEach((a) => { a.dataset.hit = words.length && words.every((w) => a.textContent.toLowerCase().includes(w)) ? "1" : ""; });
+    if (!words.length) { results.hidden = true; if (none) none.hidden = true; links.forEach((l) => l.removeAttribute("hidden")); if (current) current.hidden = false; return; }
+    const hits = articles.filter((a) => a.dataset.hit === "1");
+    articles.forEach((a) => { a.hidden = true; });
+    links.forEach((l, k) => l.toggleAttribute("hidden", !hits.some((a) => a.id === k)));
+    const snip = (a) => {
+      const t = a.textContent.replace(/\s+/g, " "), i = t.toLowerCase().indexOf(words[0]);
+      return (i > 90 ? "…" : "") + t.slice(Math.max(0, i - 90), i + 130) + "…";
+    };
+    results.innerHTML = hits.length ? `<p class="kb-count">${hits.length} article${hits.length === 1 ? "" : "s"} match</p>` + hits.map((a) =>
+      `<a class="kb-hit" href="#${a.id}"><span>${catOf.get(a)}</span><b>${titleOf(a)}</b><small>${snip(a).replace(/[<>&]/g, "")}</small></a>`).join("") : `<p class="kb-none">Nothing matches. Try fewer or different words.</p>`;
+    results.hidden = false;
+  };
+  q.addEventListener("input", () => showResults(q.value));
+  addEventListener("hashchange", () => route(false));
+  route(true);
 }
-
-
 
 // Light/dark switch: follows the system until the visitor picks one; the pick is remembered on this browser.
 // The new theme grows as a circle from the switch (browsers without view transitions, and reduced motion, change at once).

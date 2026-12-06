@@ -741,17 +741,17 @@ const SCENES = {
       for (const c of cats) {
         const hp = P(c.pos);
         line(ctx, { x: s.cx, y: s.cy }, hp, `rgba(${c.rgb},${searching ? .08 : .22})`);
-        for (const a of c.arts) line(ctx, hp, P(a.pos), `rgba(${c.rgb},${(searching ? (a.el.hidden ? .03 : .5) : .2) * depthAlpha(hp.z)})`);
+        for (const a of c.arts) line(ctx, hp, P(a.pos), `rgba(${c.rgb},${(searching ? (a.el.dataset.hit !== "1" ? .03 : .5) : .2) * depthAlpha(hp.z)})`);
       }
       const drawn = nodes.map((a) => ({ a, p: P(a.pos) })).sort((x, y) => y.p.z - x.p.z);
       for (const { a, p } of drawn) {
-        const on = searching && !a.el.hidden;
+        const on = searching && a.el.dataset.hit === "1";
         ctx.globalAlpha = (searching ? (on ? 1 : .12) : depthAlpha(p.z)) ;
         if (on) glow(ctx, p.x, p.y, 14, `rgba(${a.cat.rgb},.8)`);
         dot(ctx, p, `rgb(${a.cat.rgb})`, on ? 4.2 : 3.2); ctx.globalAlpha = 1;
       }
       if (searching) {
-        const hits = drawn.filter(({ a }) => !a.el.hidden);
+        const hits = drawn.filter(({ a }) => a.el.dataset.hit === "1");
         hits.forEach(({ a, p }, i) => {
           comet(ctx, { x: s.cx, y: s.cy }, { x: (s.cx + p.x) / 2, y: (s.cy + p.y) / 2 - 30 }, p, ((now / 1400) + i * .13) % 1.3, a.cat.rgb, .3, 1.6);
         });

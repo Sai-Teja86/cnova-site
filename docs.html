@@ -16,7 +16,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Playfair+Display:ital,wght@0,600;0,700;1,600;1,700&display=swap">
-<link rel="stylesheet" href="style.css?v=42666f5352">
+<link rel="stylesheet" href="style.css?v=6f1af56c76">
 </head>
 <body>
 <header class="top">
@@ -53,7 +53,20 @@
       <a href="#license-offline">Offline activation</a>
       <a href="#license-states">License states</a>
       <a href="#license-updates">Updates and your license</a>
-      <b>Configuration</b>
+      <b>Configuration guides</b>
+      <a href="#g-user">Add a user and require MFA</a>
+      <a href="#g-directory">Connect Active Directory</a>
+      <a href="#g-sso">Add single sign-on (OpenID Connect)</a>
+      <a href="#g-asset">Add an asset (a server, database or device)</a>
+      <a href="#g-account">Add an account and vault its password</a>
+      <a href="#g-control">Add a control account</a>
+      <a href="#g-policy-pw">Create a password policy and apply it</a>
+      <a href="#g-policy">Create an access policy</a>
+      <a href="#g-jit">Give each user a personal temporary account</a>
+      <a href="#g-app">Publish a RemoteApp application</a>
+      <a href="#g-credapi">Let an application fetch a password (Credential API)</a>
+      <a href="#g-restrict">Restrict what a session can do</a>
+      <b>Configuration reference</b>
       <a href="#users">Users, roles and MFA</a>
       <a href="#directory">Active Directory and LDAP</a>
       <a href="#sso">Single sign-on</a>
@@ -184,7 +197,136 @@
         <p>Each license includes updates up to a date, normally the end of the license or support term (shown on the License page under <b>Updates</b>). An update released after that date is refused, with a message to renew. Updates released earlier still install.</p>
         <p><b>Security-fix updates always install</b> on a licensed appliance, whatever the dates, so a lapsed renewal never leaves a known hole open.</p></article>
 
-      <h2 class="kb-cat">Configuration</h2>
+      <h2 class="kb-cat">Configuration guides</h2>
+      <article id="g-user"><h3>Add a user and require MFA</h3>
+        <p>You need the <b>admin</b> role.</p>
+        <ol>
+          <li>Open <b>Configuration → Users</b> and choose <b>Add user</b>.</li>
+          <li>Fill in <b>Username</b>, <b>Role</b> (<i>admin</i> manages everything, <i>approver</i> decides access requests, <i>auditor</i> reviews audit logs and recordings, <i>user</i> uses granted access), <b>Full name</b> and <b>Email</b>.</li>
+          <li>Tick <b>Require MFA</b> if the user must set up an authenticator app at first sign-in.</li>
+          <li>Save. Vaultgate shows a <b>one-time password</b> once. Give it to the user through a secure channel (not by plain email). They must change it at first sign-in.</li>
+          <li>To give the same access to several people, make a group on the same page with <b>New group</b> (a group can hold local and directory users) and use the group in access policies, not the individual names.</li>
+        </ol>
+        <p class="kb-tip">Keep at least two administrators with MFA, so one can always help the other. Passwords need at least 12 characters with upper- and lower-case letters and a digit.</p></article>
+      <article id="g-directory"><h3>Connect Active Directory</h3>
+        <p>You need a domain controller reachable on LDAPS (port 636) and an ordinary domain user whose password Vaultgate may use only to read the directory.</p>
+        <ol>
+          <li>Open <b>Configuration → Security Providers</b> and choose <b>Add Active Directory</b>.</li>
+          <li>Enter the <b>domain name</b>, a <b>domain controller</b> and the read-only <b>domain user</b> with its password. Choose <b>Connect</b>.</li>
+          <li>Vaultgate connects over LDAPS and shows the domain controller's <b>certificate thumbprint</b>. Compare it with the one on your domain controller and confirm only if they match.</li>
+          <li>Pick which directory <b>groups</b> give which role. Everyone else cannot sign in, unless you choose a default role.</li>
+          <li>Preview who gets which role and import them before their first sign-in if you want.</li>
+          <li>Back on the list, use <b>Test</b> beside the provider and enter a username to see its groups and the role it would get. Nobody is signed in by the test.</li>
+          <li>Users sign in as <code>DOMAIN\user</code> or <code>user@domain</code>. Their role follows their groups at every sign-in, and a sync every 15 minutes disables leavers and ends their live sessions.</li>
+        </ol>
+        <p>To add one person without waiting for their first sign-in, use <b>Configuration → Users → Add directory user</b>. For a plain LDAP directory choose <b>Add LDAP</b> instead.</p></article>
+      <article id="g-sso"><h3>Add single sign-on (OpenID Connect)</h3>
+        <ol>
+          <li>In your identity provider, register Vaultgate as an application and note the issuer address, client ID and client secret. Set the redirect address to <code>https://&lt;your Vaultgate address&gt;/api/auth/oidc/callback</code>.</li>
+          <li>In Vaultgate open <b>Configuration → Security Providers</b> and choose <b>Add SSO (OIDC)</b>, then enter the provider's details.</li>
+          <li>Choose <b>Test</b> to confirm Vaultgate can read the provider's OpenID configuration.</li>
+          <li>Link the provider to the directory behind it, so its users get that directory's role mapping and leaver sync.</li>
+          <li>Open the sign-in page: each provider has its own button. MFA is then done by your identity provider.</li>
+        </ol>
+        <p class="kb-tip">By default the domain is dropped from the username (<code>jsmith@corp.example</code> signs in as <code>jsmith</code>). Vaultgate remembers each user's identity at the provider, so a different person who later arrives with the same short name is not mistaken for them.</p></article>
+      <article id="g-asset"><h3>Add an asset (a server, database or device)</h3>
+        <ol>
+          <li>Open <b>Vault → Assets</b> and choose <b>Add asset</b>.</li>
+          <li>Enter a <b>Name</b> and choose the <b>Protocol</b>: SSH, RDP, VNC, or <i>Credential only</i> (for a database login or anything Vaultgate stores a password for but does not open a session to).</li>
+          <li>Choose the <b>Operating system</b>. For a network or security device on SSH, choose the device here: this is how Vaultgate knows which commands to use when it rotates the password.</li>
+          <li>Enter the <b>Hostname / IP</b> and the <b>Port</b> (the usual one is filled in).</li>
+          <li>Add <b>Tags</b> (for example <code>production</code>, <code>finance</code>). One access policy can cover every server with a tag, including ones added later.</li>
+          <li>Leave <b>Record sessions</b> ticked unless you have a reason not to: it keeps the screen recording and the input log.</li>
+          <li>For an RDP server in a domain, enter the <b>Windows domain</b> and choose the <b>Security mode</b>. Accept untrusted RDP certificates only for self-signed lab hosts: it allows a man-in-the-middle.</li>
+          <li>Save, then open <b>Connection Test</b> and run it. It checks the asset's port and, once you add accounts, each account's sign-in.</li>
+        </ol>
+        <p>To add many assets at once use a CSV file or discovery (see <a href="#onboarding">Bulk import and discovery</a>).</p></article>
+      <article id="g-account"><h3>Add an account and vault its password</h3>
+        <ol>
+          <li>Open <b>Vault → Accounts</b> and choose <b>Add managed account</b>.</li>
+          <li>Choose the <b>Asset</b> and enter the <b>Username</b>. On a Windows or domain-joined server choose the <b>Windows account type</b>: a <i>Domain account</i> is stored as <code>corp.local\admin</code> and changed in Active Directory; a <i>Local account</i> is changed on the server.</li>
+          <li>Enter the current <b>Password</b>. For an SSH asset you can paste a <b>private key</b> instead. Either is sealed in the vault the moment you save.</li>
+          <li>Or tick <b>Create it on the server</b>: Vaultgate makes the login itself through the server's control account, with a random password nobody sees.</li>
+          <li>For rotation choose a <b>password policy</b> and who changes the password: the account itself (the login's current password) or a <b>control account</b>.</li>
+          <li>Save, then choose <b>Test</b> beside the account: Vaultgate signs in with the vaulted password and shows the result.</li>
+        </ol>
+        <p>A <b>linked account</b> is one credential used on many assets of the same protocol, for example a domain account on many Windows servers. Use <b>Link assets</b> on the account.</p></article>
+      <article id="g-control"><h3>Add a control account</h3>
+        <p>A control account is the privileged login Vaultgate uses to change other accounts' passwords: root or a sudo user on Linux, an administrator on Windows, a database administrator, or a device administrator.</p>
+        <ol>
+          <li>Open <b>Configuration → Control accounts</b> and choose <b>Add control account</b>.</li>
+          <li>Choose the asset, enter the username and its current password (or private key on SSH).</li>
+          <li>Save and choose <b>Test</b>. Only a control account that passes its test can change other passwords.</li>
+          <li>To store the same login on many servers at once, use <b>Add to many servers</b> and give each a random password straight away.</li>
+          <li>On each account that should be rotated by it, pick this control account in <b>Add managed account → control account</b>, or set it for a whole group of accounts from the control accounts page with <b>Set rotation policy</b>.</li>
+        </ol>
+        <p class="kb-tip">Control accounts are off the normal lists and only administrators can retrieve them. On Check Point devices the control account must use clish, not expert mode.</p></article>
+      <article id="g-policy-pw"><h3>Create a password policy and apply it</h3>
+        <ol>
+          <li>Open <b>Configuration → Password Policies</b> and choose <b>Add</b>.</li>
+          <li>Enter a <b>Name</b> and <b>Description</b>.</li>
+          <li><b>Rotate every (days)</b>: how often the password changes on its own.</li>
+          <li><b>Password length</b> and <b>Include symbols</b> set what generated passwords look like. Add <b>Characters never to use</b> for systems that reject some characters (device passwords cannot contain spaces, quotes, <code>?</code>, <code>\</code> or <code>!</code>).</li>
+          <li>Tick <b>Also rotate after every check-in or session</b> for one-time passwords: a revealed or used password stops working straight away.</li>
+          <li>Save. On the policy, choose <b>Accounts</b> and tick the accounts it applies to (search by name, asset or tag). Accounts that cannot be rotated are shown with the reason.</li>
+          <li>To check it works, choose <b>Rotate now</b> on one account. Vaultgate changes the password, then signs in with the new one to confirm.</li>
+        </ol></article>
+      <article id="g-policy"><h3>Create an access policy</h3>
+        <p>Nobody can reach anything until a policy allows it. Open <b>Configuration → Access Policies → New policy</b> and answer the questions in order.</p>
+        <ol>
+          <li><b>Name.</b> It appears in lists, approvals and the audit log, for example <i>DBAs to production databases</i>.</li>
+          <li><b>Who gets access?</b> Tick any number of users, Vaultgate groups, directory groups and roles. Everyone ticked gets the same access. You can type a directory group by name and say which provider it is from.</li>
+          <li><b>To what?</b> Choose <i>servers</i> (tick servers and tags; to limit access to some accounts, tick them under <i>Only some accounts</i>), <i>all servers</i> (including ones added later), or <i>an application</i>.</li>
+          <li><b>How do they get in?</b> <i>Sessions with a vaulted account</i> (they never see the password), <i>Sessions with their own temporary account</i> (see <a href="#g-jit">Give each user a personal account</a>), <i>Sessions, and they can see the password</i>, or <i>Only see the password</i>. Tick <b>Require approval each time</b> if users must ask with a reason and a duration.</li>
+          <li><b>When?</b> Choose the days, <i>any time</i> or <i>only between</i> two hours (appliance time), and how long a session may last before it ends.</li>
+          <li><b>Session restrictions</b> (optional): copy and paste, file transfer, blocked file types, blocked words and blocked commands. See <a href="#g-restrict">Restrict what a session can do</a>.</li>
+          <li>Leave <b>Enabled</b> ticked and choose <b>Create policy</b>. A summary beside the form says in plain words what the policy allows and what is still missing.</li>
+        </ol>
+        <p class="kb-tip">One policy covers one "who" and one "what", so make one per team and kind of server, not one per person. When several policies match, access is allowed if any allows it, and approval is needed only if every matching policy asks for it.</p></article>
+      <article id="g-jit"><h3>Give each user a personal temporary account</h3>
+        <p>Instead of sharing a standing account, Vaultgate can make an account just for the user (named <code>jit-&lt;username&gt;</code>) when they connect and delete it when their access ends.</p>
+        <ol>
+          <li>Make sure each server in scope has a control account (<a href="#g-control">Add a control account</a>): root or a sudo user on Linux, an administrator on Windows.</li>
+          <li>In the access policy, under <b>How do they get in?</b>, choose <i>Sessions with their own temporary account</i>.</li>
+          <li>Under <b>Temporary account</b>, list the groups or roles the account joins, separated by commas (Linux: <code>sudo</code> or <code>wheel</code>; Windows: Administrators, Users, Remote Desktop Users or Remote Management Users; databases: roles).</li>
+          <li>For Windows servers in a domain choose <b>One domain account per user</b> and enter the <b>OU to create domain accounts in</b>. If the OU does not exist, <b>Create this OU</b> makes it. The domain control account must be allowed to create and delete users there.</li>
+          <li>Decide on approval. Without it the account is deleted 10 minutes after the user's last session ends; with it, when the approved time ends.</li>
+          <li>Save. Watch the accounts under <b>Vault → JIT Accounts</b>: <i>active</i>, <i>idle</i>, <i>removal failed</i> (retried every 5 minutes), <i>inactive</i> and <i>not created</i>. <b>Remove now</b> deletes one at once.</li>
+        </ol></article>
+      <article id="g-app"><h3>Publish a RemoteApp application</h3>
+        <p>You need a Windows RDS server with the program published as a RemoteApp.</p>
+        <ol>
+          <li>Open <b>Applications → Add RDS server</b> and choose the RDP server (it must already be under <b>Vault → Assets</b>). Choose <b>Move here</b>. From then on no access policy reaches the server directly, and users get in only by launching an application.</li>
+          <li>Create a local, non-administrator account on the RDS server and add it to <b>Remote Desktop Users</b> only.</li>
+          <li>Choose <b>Add RDS sign-in account</b>: pick the RDS server, enter the local account and its password, and save. Users never see this password, and a password policy can rotate it.</li>
+          <li>Choose <b>Add application</b> and go through its four steps: <b>1. The application</b> (name, tags, a description users will see); <b>2. Where it runs</b> (the RDS server and sign-in account); <b>3. How it signs in</b> (optionally put another vaulted credential into the program, for example a SQL login); <b>4. The program</b> (the RemoteApp alias with two bars in front, for example <code>||SSMS</code>, or a program path with parameters).</li>
+          <li>Make an <a href="#g-policy">access policy</a> that targets the application. Users then launch it from <b>My Access</b>.</li>
+          <li>Test it: use <b>Test launch</b> beside the application for a recorded administrator session.</li>
+        </ol></article>
+      <article id="g-credapi"><h3>Let an application fetch a password (Credential API)</h3>
+        <ol>
+          <li>Open <b>Configuration → Credential API</b> and choose <b>Add API client</b>.</li>
+          <li>Enter an <b>AppID</b> and a <b>Description</b>. Set <b>Allowed source addresses</b> to where the application connects from.</li>
+          <li>Choose which accounts it may fetch (<b>May fetch every account on assets tagged</b> …). Keep <b>May fetch SSH private keys</b> off unless it needs them.</li>
+          <li>Tick <b>Every request must give a reason</b> to keep a reason in the audit log with each fetch, and set <b>Requests per minute</b>.</li>
+          <li>Save, then choose <b>Issue new key</b>. Optionally set <b>Expires after (days)</b>. The key is shown <b>once</b>: copy it into the application's secret store. Issuing a new key stops the old one at once.</li>
+          <li>In the application call:
+            <pre><code>curl -H "Authorization: Bearer vgk_..." \
+  "https://&lt;your Vaultgate address&gt;/api/v1/credential?address=10.0.5.20&amp;username=svc_scan&amp;reason=weekly+scan"</code></pre></li>
+        </ol>
+        <p>Choose the account by <code>address</code> and <code>username</code>, by <code>name=asset/username</code>, or by <code>account=&lt;id&gt;</code>. Errors: 401 wrong key, 403 address or account not allowed, 404 no match, 409 more than one match, 429 rate limit.</p></article>
+      <article id="g-restrict"><h3>Restrict what a session can do</h3>
+        <p>Open the access policy and use <b>Session restrictions</b> (step 6).</p>
+        <ol>
+          <li><b>Copy and paste:</b> turn off <b>Allow copy and paste</b> for remote desktop and VNC. Optionally turn on <b>Offer a checked paste box</b>: pasted text is checked for blocked words, then typed into the session.</li>
+          <li><b>Files:</b> turn on <b>SCP and SFTP through the SSH gateway</b>, and <b>Upload</b> and <b>Download</b> for remote desktop sessions and applications. They are off by default.</li>
+          <li><b>Blocked file types:</b> one per line. Files are recognised by their contents, so renaming does not help, and zip archives are looked inside. Tick <b>Also block files containing a blocked word</b> for text, Word, Excel and PowerPoint files.</li>
+          <li><b>Blocked words</b> (remote desktop, VNC, applications): one per line, then choose <b>When one is typed</b>: stop it and warn the user, or end the session.</li>
+          <li><b>Blocked commands</b> (SSH): one regular expression per line. On Windows SSH servers, case is ignored and each command of a line is checked; <b>Add common Windows rules</b> fills in a starting set.</li>
+          <li>Save, then try a blocked word or command in a test session and look at the recording and the keystroke log.</li>
+        </ol>
+        <p class="kb-tip">These are deterrents. Least-privilege accounts are the real control: the guard cannot see autocomplete, menus or what is already on the server.</p></article>
+      <h2 class="kb-cat">Configuration reference</h2>
       <article id="users"><h3>Users, roles and MFA</h3>
         <ul>
           <li><b>Roles:</b> <i>admin</i> (everything), <i>approver</i> (approves access requests), <i>auditor</i> (audit, reports, recordings, live monitoring), <i>user</i> (connects to what policies allow).</li>
@@ -516,7 +658,7 @@ sftp -P 2200 alice+root@web-01@vaultgate</code></pre>
   <nav aria-label="Footer"><a href="./">Overview</a> · <a href="features">Features</a> · <a href="specs">Specs</a> · <a href="workflow">Workflow</a> · <a href="platforms">Platforms</a> · <a href="security">Security</a> · <a href="compliance">Compliance</a> · <a href="deployment">Deployment</a> · <a href="faq">FAQ</a> · <a href="docs">Knowledge Base</a> · <a href="releases">Releases</a> · <a href="contact">Contact</a> · <a href="privacy">Privacy</a> · <a href="terms">Terms</a></nav>
   <span class="copy">© 2026 Vaultgate</span>
 </footer>
-<script src="site.js?v=bd43c715e5" defer></script>
-<script src="motion.js?v=70c2365ead" defer></script>
+<script src="site.js?v=a163b20b3d" defer></script>
+<script src="motion.js?v=ed42f7ab05" defer></script>
 </body>
 </html>
