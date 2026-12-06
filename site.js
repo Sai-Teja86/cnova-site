@@ -37,11 +37,38 @@ if (q) {
   const nav = document.querySelector(".kb-nav");
   // the search is a small floating island at the top right of the article column and stays in view while you read
   const search = q.closest(".kb-search");
-  body.prepend(search);
+  const tools = document.createElement("div");
+  tools.className = "kb-tools";
+  const topics = document.createElement("button");
+  topics.type = "button";
+  topics.className = "kb-topics";
+  topics.setAttribute("aria-expanded", "false");
+  topics.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10"/></svg><span>Topics</span>';
+  const lens = document.createElement("button");
+  lens.type = "button";
+  lens.className = "kb-lens";
+  lens.setAttribute("aria-label", "Search the knowledge base");
+  lens.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg>';
+  search.prepend(lens);
+  tools.append(topics, search);
+  body.prepend(tools);
+  // scrolled away from the top, the search shrinks to a circle; it opens again on a click or when you are back at the top
+  const fit = () => {
+    const away = scrollY > kbBox.getBoundingClientRect().top + scrollY - (parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--top-h")) || 84) + 60;
+    search.classList.toggle("collapsed", away && !search.classList.contains("held") && !q.value.trim());
+  };
+  lens.addEventListener("click", () => { search.classList.add("held"); search.classList.remove("collapsed"); q.focus(); });
+  q.addEventListener("blur", () => { search.classList.remove("held"); fit(); });
+  let fitQueued = 0;
+  addEventListener("scroll", () => { if (!fitQueued) fitQueued = requestAnimationFrame(() => { fitQueued = 0; fit(); }); }, { passive: true });
+  // on a phone the topic list is a drop-down from the Topics button
+  topics.addEventListener("click", () => { const o = nav.classList.toggle("open"); topics.setAttribute("aria-expanded", String(o)); });
+  nav.addEventListener("click", (e) => { if (e.target.closest("a")) { nav.classList.remove("open"); topics.setAttribute("aria-expanded", "false"); } });
+  document.addEventListener("click", (e) => { if (nav.classList.contains("open") && !e.target.closest(".kb-nav, .kb-topics")) { nav.classList.remove("open"); topics.setAttribute("aria-expanded", "false"); } });
   const results = document.createElement("div");
   results.className = "kb-results";
   results.hidden = true;
-  search.insertAdjacentElement("afterend", results);
+  tools.insertAdjacentElement("afterend", results);
   const none = document.querySelector(".kb-none");
   const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
   let current = null;
@@ -70,6 +97,7 @@ if (q) {
     const id = decodeURIComponent(location.hash.slice(1));
     q.value = ""; showResults("");
     open(id, instant);
+    fit();
     const top = kbBox.getBoundingClientRect().top + scrollY - (parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--top-h")) || 84) - 14;
     if (!instant && scrollY > top) scrollTo({ top, behavior: still ? "auto" : "smooth" });
   };
@@ -165,7 +193,8 @@ document.querySelectorAll("[data-hiw]").forEach((box) => {
     if (!el) return;
     const s = stage.getBoundingClientRect(), r = el.getBoundingClientRect();
     const right = name === "user" || name === "vault" || name === "recorder";
-    const x = (right ? r.right : r.left) - s.left, y = r.top - s.top + r.height / 2;
+    let x = (right ? r.right : r.left) - s.left, y = r.top - s.top + r.height / 2;
+    if (innerWidth <= 760 && (name === "user" || name === "target")) { x = r.left - s.left + r.width / 2; y = (name === "user" ? r.bottom : r.top) - s.top; }  // stacked: the edge facing the next part
     if (instant) dot.style.transition = "none";
     dot.style.transform = `translate(${x - 7}px, ${y - 7}px)`;
     if (instant) requestAnimationFrame(() => { dot.style.transition = ""; });
@@ -214,7 +243,7 @@ document.querySelectorAll(".wf").forEach((wf) => {
   new IntersectionObserver((es) => es.forEach((e) => {
     if (e.isIntersecting) { wf.classList.add("run"); if (!still) { clearInterval(timer); tick(); timer = setInterval(tick, 1700); } }
     else clearInterval(timer);
-  }), { threshold: 0.3 }).observe(wf);
+  }), { threshold: 0.12 }).observe(wf.querySelector(".steps"));
 });
 
 // The product name in headings is highlighted with a box that wipes in once the heading is seen.
