@@ -16,7 +16,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Playfair+Display:ital,wght@0,600;0,700;1,600;1,700&display=swap">
-<link rel="stylesheet" href="style.css?v=58f27cd1c0">
+<link rel="stylesheet" href="style.css?v=33710d68d9">
 </head>
 <body>
 <header class="top">
@@ -24,7 +24,7 @@
   <button class="menu-btn" type="button" aria-label="Menu" aria-expanded="false" aria-controls="nav"><span></span><span></span><span></span></button>
   <nav class="links" id="nav" aria-label="Pages"><a href="./">Overview</a><a href="features">Features</a><a href="specs">Specs</a><a href="workflow">Workflow</a><a href="platforms">Platforms</a><a href="security">Security</a><a href="compliance">Compliance</a><a href="deployment">Deployment</a><a href="faq">FAQ</a><a href="docs">Knowledge Base</a><a href="releases" aria-current="page">Releases</a><a class="nav-cta" href="contact">Request a demo</a></nav>
   <a class="btn primary small cta-top" href="contact">Request a demo</a>
-  <button class="theme-btn" type="button" aria-label="Switch between light and dark" title="Light or dark (follows your system until you pick)"><svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg><svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button>
+  <button class="theme-btn" type="button" aria-label="Switch between light and dark" title="Light or dark (follows your system until you pick)"><svg class="sunmoon" viewBox="0 0 24 24" aria-hidden="true"><mask id="vg-moon"><rect width="24" height="24" fill="#fff"/><circle class="cut" cx="17" cy="8" r="5.5" fill="#000"/></mask><circle class="disc" cx="12" cy="12" r="8" mask="url(#vg-moon)" fill="currentColor" stroke="none"/><g class="rays"><path d="M12 2v2.2M12 19.8V22M2 12h2.2M19.8 12H22M4.9 4.9l1.6 1.6M17.5 17.5l1.6 1.6M4.9 19.1l1.6-1.6M17.5 6.5l1.6-1.6"/></g></svg></button>
 </header>
 <main>
 <section class="head">
@@ -41,14 +41,14 @@
     <div class="rel-current">
       <div>
         <p class="rel-tag">Current release</p>
-        <h2>Vaultgate 0.1.0-91</h2>
-        <p class="sub">Released 3 December 2026. On-premises: install it from the Updates page of the appliance console. Vaultgate Cloud: we install it for you. Failover pairs still on 0.1.0-29 or older: update the standby first, then the primary.</p>
+        <h2>Vaultgate 0.1.0-97</h2>
+        <p class="sub">Released 6 December 2026. On-premises: install it from the Updates page of the appliance console. Vaultgate Cloud: we install it for you. Failover pairs still on 0.1.0-29 or older: update the standby first, then the primary.</p>
       </div>
       <dl class="rel-files">
-        <dt>Installer</dt><dd><code>vaultgate-0.1.0-91-amd64.iso</code> · 439 MB</dd>
-        <dt>SHA-256</dt><dd><code class="hash">41e6f5623d1e4eb6868a292e0c2c9b05bfa6af7671f814cde731088696d3d5b8</code></dd>
-        <dt>Update</dt><dd><code>vaultgate-0.1.0-84.vgupdate</code> · 49 MB</dd>
-        <dt>SHA-256</dt><dd><code class="hash">5554be44504251a106b7cad890b7e03da778dff8ac32613f2c8df0a05b512a40</code></dd>
+        <dt>Installer</dt><dd><code>vaultgate-0.1.0-97-amd64.iso</code> · 439 MB</dd>
+        <dt>SHA-256</dt><dd><code class="hash">6e7f0f3baa436caca7df135ae80d132a2f05e8eddcd17c79a3feb3fec2f024a7</code></dd>
+        <dt>Update</dt><dd><code>vaultgate-0.1.0-97.vgupdate</code> · 49 MB</dd>
+        <dt>SHA-256</dt><dd><code class="hash">6d86cfa1c9704202250b2b88a0b99dbec221900a90b687945ab500ddb8e8bd0a</code></dd>
       </dl>
     </div>
   </div>
@@ -71,6 +71,39 @@
     <h2>Release history</h2>
     <p class="sub">From 0.1.0-53, each release says what it changes on an on-premises appliance and on Vaultgate Cloud (early access). Earlier releases are for on-premises appliances. On Vaultgate Cloud, we install each release for you.</p>
     <div class="rel-list">
+
+      <article class="rel"><header><h3>0.1.0-97</h3><time datetime="2026-12-06">6 Dec 2026</time><span class="pill">Improvement</span></header>
+          <div class="impact"><h4>On-premises</h4><ul><li><b>A plainer console.</b> The console now looks like the working tool it is: one sans typeface for headings and numbers, flat panels with thin lines, smaller corner radius, no glow or shadows, no gold rule under page titles, and tighter table rows. Cards no longer lift or tilt when they appear; pages simply fade in. Counting numbers, the menu marker and dragging dashboard tiles stay.</li></ul></div>
+          <div class="impact"><h4>Vaultgate Cloud</h4><ul><li>The same changes as on-premises.</li></ul></div>
+        </article>
+
+      <article class="rel"><header><h3>0.1.0-96</h3><time datetime="2026-12-06">6 Dec 2026</time><span class="pill">Improvement</span></header>
+          <div class="impact"><h4>On-premises</h4><ul><li><b>Quick actions on the dashboard.</b> The dashboard no longer repeats the recent activity (it is in the Audit log). In its place, one tile for each page you are likely to want next, such as My Access, Requests, Add an asset, Add an account, Bulk onboarding, Access policies and the Audit log. You only see the pages your role can open, and you can drag the tiles into your own order.</li></ul></div>
+          <div class="impact"><h4>Vaultgate Cloud</h4><ul><li>The same changes as on-premises.</li></ul></div>
+        </article>
+
+      <article class="rel"><header><h3>0.1.0-95</h3><time datetime="2026-12-05">5 Dec 2026</time><span class="pill">Improvement</span></header>
+          <div class="impact"><h4>On-premises</h4><ul><li><b>Cards and tiles spring in.</b> On every page, the stat tiles and cards drop in one after another, overshoot a little and settle with a slight tilt. The numbers still count up and the menu marker still slides. Motion is short and switches off when your system asks for reduced motion.</li>
+            <li><b>The 7-day charts from 0.1.0-93 are removed</b> from the dashboard. Dragging tiles into a new order stays.</li></ul></div>
+          <div class="impact"><h4>Vaultgate Cloud</h4><ul><li>The same changes as on-premises.</li></ul></div>
+        </article>
+
+      <article class="rel"><header><h3>0.1.0-94</h3><time datetime="2026-12-04">4 Dec 2026</time><span class="pill">Fix</span></header>
+          <div class="impact"><h4>On-premises</h4><ul><li><b>Tables of facts line up again.</b> On the License page (and other pages that list a name and its value), the table had shrunk to a narrow strip and its last line was cut short. It now fills its card.</li></ul></div>
+          <div class="impact"><h4>Vaultgate Cloud</h4><ul><li>The same changes as on-premises.</li></ul></div>
+        </article>
+
+      <article class="rel"><header><h3>0.1.0-93</h3><time datetime="2026-12-04">4 Dec 2026</time><span class="pill">Improvement</span></header>
+          <div class="impact"><h4>On-premises</h4><ul><li><b>A livelier dashboard.</b> The numbers count up, and two new charts show the last 7 days: sessions per day and sessions by protocol. The bars grow and the ring sweeps round when the page opens, and hovering a bar names the day.</li>
+            <li><b>Move the tiles where you want them.</b> Drag the dashboard tiles and charts into a new order (or focus one and press Alt with an arrow key). The order is kept in your browser.</li>
+            <li><b>Smoother menu and cards.</b> The marker in the menu slides to the page you open, and cards lift a little under the pointer. All motion is short and switches off when your system asks for reduced motion.</li></ul></div>
+          <div class="impact"><h4>Vaultgate Cloud</h4><ul><li>The same changes as on-premises.</li></ul></div>
+        </article>
+
+      <article class="rel"><header><h3>0.1.0-92</h3><time datetime="2026-12-04">4 Dec 2026</time><span class="pill">Improvement</span></header>
+          <div class="impact"><h4>On-premises</h4><ul><li><b>Repeated keys fold into one line.</b> In the keystrokes and clicks log, the same key pressed several times in a row shows as one row with a count, for example <code>[Left]</code> x 20, with the time span of the run. Auditors no longer scroll through every repeat. The CSV export still lists every key on its own.</li></ul></div>
+          <div class="impact"><h4>Vaultgate Cloud</h4><ul><li>The same changes as on-premises.</li></ul></div>
+        </article>
 
       <article class="rel"><header><h3>0.1.0-91</h3><time datetime="2026-12-03">3 Dec 2026</time><span class="pill">Security</span></header>
           <div class="impact"><h4>On-premises</h4><ul><li><b>Keyword guard: a stopped word stays stopped.</b> In RDP, VNC and application sessions, a blocked word that was stopped is still on the screen. After a click or the Up and Down keys, Enter, F5 and the run shortcuts now stay stopped until the word is deleted (net of anything typed since), or everything is replaced with Ctrl+A. Before, clicking into the editor and typing on let the next Ctrl+Enter run it.</li><li>Ctrl+A on its own never frees a word, since it removes nothing; typing or deleting after it does.</li></ul></div>
@@ -426,7 +459,7 @@
   <nav aria-label="Footer"><a href="./">Overview</a> · <a href="features">Features</a> · <a href="specs">Specs</a> · <a href="workflow">Workflow</a> · <a href="platforms">Platforms</a> · <a href="security">Security</a> · <a href="compliance">Compliance</a> · <a href="deployment">Deployment</a> · <a href="faq">FAQ</a> · <a href="docs">Knowledge Base</a> · <a href="releases">Releases</a> · <a href="contact">Contact</a> · <a href="privacy">Privacy</a> · <a href="terms">Terms</a></nav>
   <span class="copy">© 2026 Vaultgate</span>
 </footer>
-<script src="site.js?v=ad6c889cb1" defer></script>
+<script src="site.js?v=9fd5da6a8b" defer></script>
 <script src="motion.js?v=70c2365ead" defer></script>
 </body>
 </html>
