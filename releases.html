@@ -41,14 +41,14 @@
     <div class="rel-current">
       <div>
         <p class="rel-tag">Current release</p>
-        <h2><mark class="pn">Vaultgate</mark> 0.1.0-98</h2>
+        <h2><mark class="pn">Vaultgate</mark> 0.1.0-99</h2>
         <p class="sub">Released 7 December 2026. On-premises: install it from the Updates page of the appliance console. Vaultgate Cloud: we install it for you. Failover pairs still on 0.1.0-29 or older: update the standby first, then the primary.</p>
       </div>
       <dl class="rel-files">
-        <dt>Installer</dt><dd><code>vaultgate-0.1.0-98-amd64.iso</code> · 439 MB</dd>
-        <dt>SHA-256</dt><dd><code class="hash">81e82010190b11e73cade3e68b86c0c3d6bcea051cbf1f3148e61c71173a5b5b</code></dd>
-        <dt>Update</dt><dd><code>vaultgate-0.1.0-98.vgupdate</code> · 49 MB</dd>
-        <dt>SHA-256</dt><dd><code class="hash">1ac2b5018504346a1798f8391fc0714225c064eb44427c8dc13a5444735adb94</code></dd>
+        <dt>Installer</dt><dd><code>vaultgate-0.1.0-99-amd64.iso</code> · 439 MB</dd>
+        <dt>SHA-256</dt><dd><code class="hash">82f6e36d17eb22ad13109926b9348d2e3f3c6306f98d38f45e112120ba8b6447</code></dd>
+        <dt>Update</dt><dd><code>vaultgate-0.1.0-99.vgupdate</code> · 49 MB</dd>
+        <dt>SHA-256</dt><dd><code class="hash">f9197cd41d95c8619576f8c25a1971d469559a1a2373342f6d86ede7c5853707</code></dd>
       </dl>
     </div>
   </div>
@@ -72,6 +72,16 @@
     <p class="sub">From 0.1.0-53, each release says what it changes on an on-premises appliance and on Vaultgate Cloud (early access). Earlier releases are for on-premises appliances. On Vaultgate Cloud, we install each release for you.</p>
     <div class="rel-list">
 
+      <article class="rel"><header><h3>0.1.0-99</h3><time datetime="2026-12-07">7 Dec 2026</time><span class="pill">Security</span><span class="pill">Improvement</span></header>
+          <div class="impact"><h4>On-premises</h4><ul>
+            <li><b>Shared passwords are now visible.</b> The console recognises each browser a person signs in from. The first is trusted; when the same account signs in from a browser it has not seen, the sign-in is marked <b>NEW DEVICE</b> in the audit log and the account's owner (not the administrators) is asked <b>Trust this device?</b> on a device they already trust, and by email if mail is set up. <b>Not me</b> signs the new device out, bars it, and makes the user choose a new password. A sign-in while the account is in use on a different device is flagged (other tabs of the same browser are not). The new <b>Sign-in devices</b> page (administrators and auditors) lists every device; administrators can <b>Block</b> a device and <b>Allow again</b> one that was barred. Users can optionally be limited to the <b>networks</b> they may sign in from. The answer, the new device, blocks and allows are all in the audit log. A device is recognised by a cookie, so for stronger assurance require MFA or use single sign-on. The first browser each existing user signs in from after this update is trusted automatically.</li>
+            <li><b>Control accounts redesigned.</b> One card per login. The three dots turn into a dotted cross and open a menu that acts on the whole account: Allow or Stop rotation (with confirmation), Test, Edit, Add assets (Link assets for a domain account), History, Retrieve and Set rotation policy. Asset rows only have Test and Delete, and the assets list slides open and closed. <b>Add to many servers</b> on that page is gone; use <b>Add assets</b> in the menu. A domain control account can now be linked to a server such as a domain controller from the same menu.</li>
+            <li><b>Connection Test shows assets first.</b> Each asset opens to show its accounts, with an <b>Expand all</b> button.</li>
+            <li><b>Smoother sign-in, and sign-out to match.</b> The Sign in button becomes a circle the moment it is clicked, the console's first data loads while it travels, and the reveal no longer freezes while the page loads. Signing out plays the same animation backwards.</li>
+            <li><b>Animated icons.</b> Animated icons from useAnimations (MIT) in the side menu, on buttons, in toasts, as spinners and in empty tables, played by a bundled lottie-web (MIT). Nothing is loaded from outside the appliance. They stay still for people who ask for reduced motion. The landing page's feature tiles now have icons.</li>
+          </ul></div>
+          <div class="impact"><h4>Vaultgate Cloud</h4><ul><li>The same changes as on-premises.</li></ul></div>
+        </article>
       <article class="rel"><header><h3>0.1.0-98</h3><time datetime="2026-12-07">7 Dec 2026</time><span class="pill">Security</span><span class="pill">Improvement</span></header>
           <div class="impact"><h4>On-premises</h4><ul>
             <li><b>Sign-in tokens hardened.</b> Every console sign-in is now a session on the appliance. Each renewal replaces the token; the old one works for one more minute, and using it after that ends the session and is written to the audit log. A token only works from the browser (and address) it was issued to, so a copy taken elsewhere is refused. The extra step of a sign-in with MFA can be used once only. The token signing key is replaced every 90 days without signing anyone out. Signing out ends all of the user's sessions. A damaged token is refused with an ordinary sign-in error instead of a server error. <b>Everyone is signed out once when this update is installed.</b> If your users change address during a session, set <code>PAM_TOKEN_BIND_IP=0</code> to tie tokens to the browser only.</li>

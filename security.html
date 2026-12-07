@@ -78,7 +78,7 @@
     <div class="table-wrap">
       <table>
         <tbody>
-          <tr><td><b>Sign-in</b></td><td>Argon2id password hashing, TOTP multi-factor (on by default for the first administrator, and can be required for everyone), lockout after failed attempts, a per-address limit on failed sign-ins, sign-in tokens tied to the browser and replaced on every renewal (a copy of an old token ends the session), single-use MFA step, signing key replaced every 90 days, token revocation</td></tr>
+          <tr><td><b>Sign-in</b></td><td>Argon2id password hashing, TOTP multi-factor (on by default for the first administrator, and can be required for everyone), lockout after failed attempts, a per-address limit on failed sign-ins, sign-in tokens tied to the browser and replaced on every renewal (a copy of an old token ends the session), single-use MFA step, signing key replaced every 90 days, token revocation, new devices logged and confirmed by the account's owner, optional per-user sign-in networks</td></tr>
           <tr><td><b>Single sign-on</b></td><td>OpenID Connect with PKCE; the ID token's signature, issuer, audience, expiry and nonce are all checked</td></tr>
           <tr><td><b>Directory</b></td><td>LDAPS or StartTLS with certificate checks; empty passwords refused</td></tr>
           <tr><td><b>Network</b></td><td>Firewall open only on 443 (web) and 2200 (SSH gateway); the remote-desktop engine listens on loopback only</td></tr>
