@@ -41,14 +41,14 @@
     <div class="rel-current">
       <div>
         <p class="rel-tag">Current release</p>
-        <h2><mark class="pn">Vaultgate</mark> 0.1.1-5</h2>
+        <h2><mark class="pn">Vaultgate</mark> 0.1.1-6</h2>
         <p class="sub">Released 7 December 2026. On-premises: install it from the Updates page of the appliance console. Vaultgate Cloud: we install it for you. Failover pairs still on 0.1.0-29 or older: update the standby first, then the primary.</p>
       </div>
       <dl class="rel-files">
-        <dt>Installer</dt><dd><code>vaultgate-0.1.1-5-amd64.iso</code> · 439 MB</dd>
-        <dt>SHA-256</dt><dd><code class="hash">9389ec22cd69c72092b271d6e7f7b025e763cb5cdb7d16e08ac8477d517d6e28</code></dd>
-        <dt>Update</dt><dd><code>vaultgate-0.1.1-5.vgupdate</code> · 49 MB</dd>
-        <dt>SHA-256</dt><dd><code class="hash">c2e8d367aa37ee63ff22006acb3ecd0eeb7a175c48c6e9ab2cd4698ded200b4e</code></dd>
+        <dt>Installer</dt><dd><code>vaultgate-0.1.1-6-amd64.iso</code> · 439 MB</dd>
+        <dt>SHA-256</dt><dd><code class="hash">d38b2f29ae13c7095734d5d5755d401cc75579cce6acc5b67a5bf1015cf313f4</code></dd>
+        <dt>Update</dt><dd><code>vaultgate-0.1.1-6.vgupdate</code> · 49 MB</dd>
+        <dt>SHA-256</dt><dd><code class="hash">d776e337b5aba23caee1d7f270630bb1f10a9b6698ee89f6b3998f6e73ce1fa1</code></dd>
       </dl>
     </div>
   </div>
@@ -71,6 +71,15 @@
     <h2>Release history</h2>
     <p class="sub">From 0.1.0-53, each release says what it changes on an on-premises appliance and on Vaultgate Cloud (early access). Earlier releases are for on-premises appliances. On Vaultgate Cloud, we install each release for you.</p>
     <div class="rel-list">
+
+      <article class="rel"><header><h3>0.1.1-6</h3><time datetime="2026-12-07">7 Dec 2026</time><span class="pill">Fix</span></header>
+          <div class="impact"><h4>On-premises</h4><ul>
+            <li><b>RDP sessions no longer freeze on the Windows "Please wait" screen.</b> The remote desktop engine's newer graphics mode could not decode the screen from Windows Server 2022, so the picture stopped after the first frames. Vaultgate now uses the classic drawing mode, which works. Found with the new support commands and checked against a Windows Server 2022 domain controller.</li>
+          </ul></div>
+          <div class="impact"><h4>Vaultgate Cloud</h4><ul>
+            <li>The same fix, installed for you.</li>
+          </ul></div>
+      </article>
 
       <article class="rel"><header><h3>0.1.1-5</h3><time datetime="2026-12-07">7 Dec 2026</time><span class="pill">Improvement</span><span class="pill">Security</span></header>
           <div class="impact"><h4>On-premises</h4><ul>
