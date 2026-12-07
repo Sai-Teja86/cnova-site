@@ -85,6 +85,7 @@
       <a href="#ssh-gateway">SSH gateway</a>
       <a href="#monitoring">Monitoring and replay</a>
       <a href="#recording-options">Recording choices and downloads</a>
+      <a href="#support-mode">Support commands</a>
       <a href="#devices">Shared passwords: sign-in devices</a>
       <a href="#audit">Audit and reports</a>
       <b>Operations</b>
@@ -449,6 +450,13 @@ sftp -P 2200 alice+root@web-01@vaultgate</code></pre>
           <li><b>Encrypted downloads:</b> the console shows a passphrase when you download. The <code>.vgrec</code> file's key also needs a secret that never leaves the appliance, so it opens only on the appliance that made it (or its standby, or an appliance restored from its backup), under <b>Sessions → Open recording file</b>. It's decrypted in your browser. Each download and each opening is in the audit log. Keep the passphrase apart from the file, and keep backups: if the appliance and its backups are lost, its files can't be opened.</li>
           <li><b>Plain downloads:</b> an evidence package with the recording, a player that works in any browser, the session details and typed commands.</li>
           <li><b>Retention</b> is set on the Storage page. Recordings are kept forever until you set a period, and the shortest period is 180 days (many regulations ask for 180 days or one year of logs). An appliance with a shorter period from before 0.1.0-48 is raised to 180 days, and that's audited. The audit log is never deleted.</li>
+        </ul></article>
+      <article id="support-mode"><h3>Support commands (troubleshooting with Vaultgate support)</h3>
+        <p>Network tools has a <b>Support commands</b> card that is off. When Vaultgate support helps you, they give you a one-time <b>support key</b> made for your appliance (you give them its ID, shown on the card). Paste it and choose <b>Turn on</b>: a short list of read-only diagnostic commands (routes, connections, name lookups, HTTPS and TLS checks, service status and logs, clock, disk and memory) becomes available for the time on the key, at most 8 hours. They switch off by themselves, or when you choose <b>Turn off now</b>. A key works once.</p>
+        <ul>
+          <li>It is not a shell: each command must be one of the allowed read-only forms, one at a time, with no pipes, redirects or file paths. A command stops after 25 seconds and its output is cut at 64 KB.</li>
+          <li>Only administrators can turn it on. Every turn-on, every command (also refused ones) and its result are in the audit log.</li>
+          <li>You can also use it yourself, for example <code>ip route</code> or <code>journalctl -u vaultgate-guacd -n 100</code>, whenever you have a key.</li>
         </ul></article>
       <article id="devices"><h3>Shared passwords: sign-in devices</h3>
         <p>Vaultgate recognises the browsers a person signs in from with a cookie. The first browser a user ever signs in from is trusted. When the same account later signs in from a browser it has not seen, the sign-in works but is marked <b>NEW DEVICE</b> in the audit log, and the user (not the administrators) is asked <b>Trust this device?</b> in the console and by email if mail is set up. The question can only be answered from a device the user already trusts, so the new device cannot vouch for itself. <b>Trust this device</b> adds it to their list. <b>Not me</b> signs that device out, bars it from signing in again (an administrator can allow it again on the Sign-in devices page), and ends every session of the account until the user chooses a new password. The answer and the new device are logged for audit purposes.</p>
