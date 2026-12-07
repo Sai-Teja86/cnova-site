@@ -41,14 +41,14 @@
     <div class="rel-current">
       <div>
         <p class="rel-tag">Current release</p>
-        <h2><mark class="pn">Vaultgate</mark> 0.1.0-99</h2>
+        <h2><mark class="pn">Vaultgate</mark> 0.1.1-1</h2>
         <p class="sub">Released 7 December 2026. On-premises: install it from the Updates page of the appliance console. Vaultgate Cloud: we install it for you. Failover pairs still on 0.1.0-29 or older: update the standby first, then the primary.</p>
       </div>
       <dl class="rel-files">
-        <dt>Installer</dt><dd><code>vaultgate-0.1.0-99-amd64.iso</code> · 439 MB</dd>
-        <dt>SHA-256</dt><dd><code class="hash">82f6e36d17eb22ad13109926b9348d2e3f3c6306f98d38f45e112120ba8b6447</code></dd>
-        <dt>Update</dt><dd><code>vaultgate-0.1.0-99.vgupdate</code> · 49 MB</dd>
-        <dt>SHA-256</dt><dd><code class="hash">f9197cd41d95c8619576f8c25a1971d469559a1a2373342f6d86ede7c5853707</code></dd>
+        <dt>Installer</dt><dd><code>vaultgate-0.1.1-1-amd64.iso</code> · 439 MB</dd>
+        <dt>SHA-256</dt><dd><code class="hash">136716a93d5f22dceaf1b28f300c132b9e8227cd35e2baa0e380e3e8357bc5d1</code></dd>
+        <dt>Update</dt><dd><code>vaultgate-0.1.1-1.vgupdate</code> · 49 MB</dd>
+        <dt>SHA-256</dt><dd><code class="hash">da96eddd8cb0a85a0a8e13f7fa2a1f0704f7fab7abd317f74974d6360ae52039</code></dd>
       </dl>
     </div>
   </div>
@@ -72,6 +72,16 @@
     <p class="sub">From 0.1.0-53, each release says what it changes on an on-premises appliance and on Vaultgate Cloud (early access). Earlier releases are for on-premises appliances. On Vaultgate Cloud, we install each release for you.</p>
     <div class="rel-list">
 
+      <article class="rel"><header><h3>0.1.1-1</h3><time datetime="2026-12-07">7 Dec 2026</time><span class="pill">Improvement</span></header>
+          <div class="impact"><h4>On-premises</h4><ul>
+            <li><b>Version numbering.</b> Each 0.1.x version now holds builds -1 to -99, then the next one starts at -1. This build follows 0.1.0-99 and updates on top of it like any other.</li>
+            <li><b>Moving between modules no longer overlaps.</b> The menu and top bar stay in place and only the highlighted entry changes. The module area fades out, the next one loads out of sight, then fades in once, instead of the old page, a "Loading…" area and the new page's pieces all showing at the same time.</li>
+            <li><b>Privileged Sessions as cards.</b> Each session is a card with user and time, account, status and duration. Opening it shows the client IP, <b>MAC address</b>, server and end reason. Monitor, Terminate, Play recording, Download recording, Timeline and Keystrokes are in a three-dot menu, with the same smooth open and close as Control accounts. The MAC address is only known for clients on the appliance's own network segment; across a router it reads "not on this network".</li>
+            <li><b>Connection Test.</b> Account rows now end in <b>Test login</b> and a gold <b>Launch</b>, like applications. After <b>Test everything</b>, a bar shows how many problems were found with <b>View details</b>: every failed asset or login with the exact error, a hint on what to try, and Test again.</li>
+            <li><b>Control accounts on one line.</b> Each card header shows the login, platform, number of assets and rotation state side by side.</li>
+          </ul></div>
+          <div class="impact"><h4>Vaultgate Cloud</h4><ul><li>The same changes as on-premises.</li></ul></div>
+        </article>
       <article class="rel"><header><h3>0.1.0-99</h3><time datetime="2026-12-07">7 Dec 2026</time><span class="pill">Security</span><span class="pill">Improvement</span></header>
           <div class="impact"><h4>On-premises</h4><ul>
             <li><b>Shared passwords are now visible.</b> The console recognises each browser a person signs in from. The first is trusted; when the same account signs in from a browser it has not seen, the sign-in is marked <b>NEW DEVICE</b> in the audit log and the account's owner (not the administrators) is asked <b>Trust this device?</b> on a device they already trust, and by email if mail is set up. <b>Not me</b> signs the new device out, bars it, and makes the user choose a new password. A sign-in while the account is in use on a different device is flagged (other tabs of the same browser are not). The new <b>Sign-in devices</b> page (administrators and auditors) lists every device; administrators can <b>Block</b> a device and <b>Allow again</b> one that was barred. Users can optionally be limited to the <b>networks</b> they may sign in from. The answer, the new device, blocks and allows are all in the audit log. A device is recognised by a cookie, so for stronger assurance require MFA or use single sign-on. The first browser each existing user signs in from after this update is trusted automatically.</li>
