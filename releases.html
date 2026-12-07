@@ -41,14 +41,14 @@
     <div class="rel-current">
       <div>
         <p class="rel-tag">Current release</p>
-        <h2><mark class="pn">Vaultgate</mark> 0.1.1-1</h2>
+        <h2><mark class="pn">Vaultgate</mark> 0.1.1-2</h2>
         <p class="sub">Released 7 December 2026. On-premises: install it from the Updates page of the appliance console. Vaultgate Cloud: we install it for you. Failover pairs still on 0.1.0-29 or older: update the standby first, then the primary.</p>
       </div>
       <dl class="rel-files">
-        <dt>Installer</dt><dd><code>vaultgate-0.1.1-1-amd64.iso</code> · 439 MB</dd>
-        <dt>SHA-256</dt><dd><code class="hash">136716a93d5f22dceaf1b28f300c132b9e8227cd35e2baa0e380e3e8357bc5d1</code></dd>
-        <dt>Update</dt><dd><code>vaultgate-0.1.1-1.vgupdate</code> · 49 MB</dd>
-        <dt>SHA-256</dt><dd><code class="hash">da96eddd8cb0a85a0a8e13f7fa2a1f0704f7fab7abd317f74974d6360ae52039</code></dd>
+        <dt>Installer</dt><dd><code>vaultgate-0.1.1-2-amd64.iso</code> · 439 MB</dd>
+        <dt>SHA-256</dt><dd><code class="hash">9f28d8a8c1abd2734060d794bf23fff90f61c72f194700111881b8991c73fef0</code></dd>
+        <dt>Update</dt><dd><code>vaultgate-0.1.1-2.vgupdate</code> · 49 MB</dd>
+        <dt>SHA-256</dt><dd><code class="hash">57007bbf710cd0194f5b8eb3cd154b6f81d79c11350912bd7e15a8a877d92bc3</code></dd>
       </dl>
     </div>
   </div>
@@ -72,6 +72,15 @@
     <p class="sub">From 0.1.0-53, each release says what it changes on an on-premises appliance and on Vaultgate Cloud (early access). Earlier releases are for on-premises appliances. On Vaultgate Cloud, we install each release for you.</p>
     <div class="rel-list">
 
+      <article class="rel"><header><h3>0.1.1-2</h3><time datetime="2026-12-07">7 Dec 2026</time><span class="pill">Improvement</span></header>
+          <div class="impact"><h4>On-premises</h4><ul>
+            <li><b>Menu selection moves like a bubble.</b> The highlight in the side menu is one bubble that travels from the old module to the new one, stretching as it goes. The menu is no longer rebuilt on every page change, and choosing a module closes the menu again.</li>
+            <li><b>Control accounts: servers as rows.</b> Each server a control account is mapped to is its own row under the account, marked <i>linked</i>, with <b>Unlink</b>. The menu opens upwards when there is no room below it (also on the Sessions page).</li>
+            <li><b>Map a control account to an asset.</b> Add asset and Edit asset have a <b>Control accounts that manage this asset</b> list: ticking an account links it to the asset, unticking removes the link. Only accounts of the same kind are offered.</li>
+            <li><b>Linked accounts count.</b> An asset's account number and details now include the control accounts linked to it, tagged with where they are stored. Before, a domain controller with a linked domain account showed 0 accounts.</li>
+          </ul></div>
+          <div class="impact"><h4>Vaultgate Cloud</h4><ul><li>The same changes as on-premises.</li></ul></div>
+        </article>
       <article class="rel"><header><h3>0.1.1-1</h3><time datetime="2026-12-07">7 Dec 2026</time><span class="pill">Improvement</span></header>
           <div class="impact"><h4>On-premises</h4><ul>
             <li><b>Version numbering.</b> Each 0.1.x version now holds builds -1 to -99, then the next one starts at -1. This build follows 0.1.0-99 and updates on top of it like any other.</li>
