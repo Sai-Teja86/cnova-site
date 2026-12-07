@@ -41,14 +41,14 @@
     <div class="rel-current">
       <div>
         <p class="rel-tag">Current release</p>
-        <h2><mark class="pn">Vaultgate</mark> 0.1.1-6</h2>
-        <p class="sub">Released 7 December 2026. On-premises: install it from the Updates page of the appliance console. Vaultgate Cloud: we install it for you. Failover pairs still on 0.1.0-29 or older: update the standby first, then the primary.</p>
+        <h2><mark class="pn">Vaultgate</mark> 0.1.1-7</h2>
+        <p class="sub">Released 8 December 2026. On-premises: install it from the Updates page of the appliance console. Vaultgate Cloud: we install it for you. Failover pairs still on 0.1.0-29 or older: update the standby first, then the primary.</p>
       </div>
       <dl class="rel-files">
-        <dt>Installer</dt><dd><code>vaultgate-0.1.1-6-amd64.iso</code> · 439 MB</dd>
-        <dt>SHA-256</dt><dd><code class="hash">d38b2f29ae13c7095734d5d5755d401cc75579cce6acc5b67a5bf1015cf313f4</code></dd>
-        <dt>Update</dt><dd><code>vaultgate-0.1.1-6.vgupdate</code> · 49 MB</dd>
-        <dt>SHA-256</dt><dd><code class="hash">d776e337b5aba23caee1d7f270630bb1f10a9b6698ee89f6b3998f6e73ce1fa1</code></dd>
+        <dt>Installer</dt><dd><code>vaultgate-0.1.1-7-amd64.iso</code> · 439 MB</dd>
+        <dt>SHA-256</dt><dd><code class="hash">5cf625ab142abc8f1a49bf687f1adc5c03ad9d97324f47f4808de81d03ccc737</code></dd>
+        <dt>Update</dt><dd><code>vaultgate-0.1.1-7.vgupdate</code> · 49 MB</dd>
+        <dt>SHA-256</dt><dd><code class="hash">776c9d0c7f85dc20cca8c02baa802b9e571858208888916f7556a8ade7a85f5c</code></dd>
       </dl>
     </div>
   </div>
@@ -71,6 +71,18 @@
     <h2>Release history</h2>
     <p class="sub">From 0.1.0-53, each release says what it changes on an on-premises appliance and on Vaultgate Cloud (early access). Earlier releases are for on-premises appliances. On Vaultgate Cloud, we install each release for you.</p>
     <div class="rel-list">
+
+      <article class="rel"><header><h3>0.1.1-7</h3><time datetime="2026-12-08">8 Dec 2026</time><span class="pill">New</span><span class="pill">Improvement</span></header>
+          <div class="impact"><h4>On-premises</h4><ul>
+            <li><b>Dashboard Overview.</b> Administrators and auditors get charts under the dashboard tiles: the most accessed servers, the most active users, sessions over time, what people connect with (SSH, RDP, VNC, applications), password rotation results and access requests, for the last 7, 30 or 90 days. Hover a bar for details, rank servers and users by sessions or by hours connected, and hover a segment to see it apart from the rest. Click a server, user, day or segment to open the Sessions page already filtered to it.</li>
+            <li><b>Rotate now shows what is happening.</b> While a password is being changed, its cell shuffles characters (random, for show: the real password is never sent to the browser), shows three steps, and ends on dots and a tick, or the reason it failed. On the Accounts page, the RDS servers table and Control accounts.</li>
+            <li><b>Edit server on the RDS servers page.</b> Change an RDS server's name, address, port, Windows domain, security mode and recording without moving it back to Assets.</li>
+            <li>Different icons for <b>Check port</b> and <b>Test logins</b> on the Connection Test page.</li>
+          </ul></div>
+          <div class="impact"><h4>Vaultgate Cloud</h4><ul>
+            <li>The same changes, installed for you.</li>
+          </ul></div>
+      </article>
 
       <article class="rel"><header><h3>0.1.1-6</h3><time datetime="2026-12-07">7 Dec 2026</time><span class="pill">Fix</span></header>
           <div class="impact"><h4>On-premises</h4><ul>
