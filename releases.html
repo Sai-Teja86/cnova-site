@@ -41,14 +41,14 @@
     <div class="rel-current">
       <div>
         <p class="rel-tag">Current release</p>
-        <h2><mark class="pn">Vaultgate</mark> 0.1.0-97</h2>
-        <p class="sub">Released 6 December 2026. On-premises: install it from the Updates page of the appliance console. Vaultgate Cloud: we install it for you. Failover pairs still on 0.1.0-29 or older: update the standby first, then the primary.</p>
+        <h2><mark class="pn">Vaultgate</mark> 0.1.0-98</h2>
+        <p class="sub">Released 7 December 2026. On-premises: install it from the Updates page of the appliance console. Vaultgate Cloud: we install it for you. Failover pairs still on 0.1.0-29 or older: update the standby first, then the primary.</p>
       </div>
       <dl class="rel-files">
-        <dt>Installer</dt><dd><code>vaultgate-0.1.0-97-amd64.iso</code> · 439 MB</dd>
-        <dt>SHA-256</dt><dd><code class="hash">6e7f0f3baa436caca7df135ae80d132a2f05e8eddcd17c79a3feb3fec2f024a7</code></dd>
-        <dt>Update</dt><dd><code>vaultgate-0.1.0-97.vgupdate</code> · 49 MB</dd>
-        <dt>SHA-256</dt><dd><code class="hash">6d86cfa1c9704202250b2b88a0b99dbec221900a90b687945ab500ddb8e8bd0a</code></dd>
+        <dt>Installer</dt><dd><code>vaultgate-0.1.0-98-amd64.iso</code> · 439 MB</dd>
+        <dt>SHA-256</dt><dd><code class="hash">81e82010190b11e73cade3e68b86c0c3d6bcea051cbf1f3148e61c71173a5b5b</code></dd>
+        <dt>Update</dt><dd><code>vaultgate-0.1.0-98.vgupdate</code> · 49 MB</dd>
+        <dt>SHA-256</dt><dd><code class="hash">1ac2b5018504346a1798f8391fc0714225c064eb44427c8dc13a5444735adb94</code></dd>
       </dl>
     </div>
   </div>
@@ -72,6 +72,13 @@
     <p class="sub">From 0.1.0-53, each release says what it changes on an on-premises appliance and on Vaultgate Cloud (early access). Earlier releases are for on-premises appliances. On Vaultgate Cloud, we install each release for you.</p>
     <div class="rel-list">
 
+      <article class="rel"><header><h3>0.1.0-98</h3><time datetime="2026-12-07">7 Dec 2026</time><span class="pill">Security</span><span class="pill">Improvement</span></header>
+          <div class="impact"><h4>On-premises</h4><ul>
+            <li><b>Sign-in tokens hardened.</b> Every console sign-in is now a session on the appliance. Each renewal replaces the token; the old one works for one more minute, and using it after that ends the session and is written to the audit log. A token only works from the browser (and address) it was issued to, so a copy taken elsewhere is refused. The extra step of a sign-in with MFA can be used once only. The token signing key is replaced every 90 days without signing anyone out. Signing out ends all of the user's sessions. A damaged token is refused with an ordinary sign-in error instead of a server error. <b>Everyone is signed out once when this update is installed.</b> If your users change address during a session, set <code>PAM_TOKEN_BIND_IP=0</code> to tie tokens to the browser only.</li>
+            <li><b>Console motion.</b> A floating, rounder side menu and smoother transitions. The light/dark switch reveals the new theme in a circle from the button, with a sun and moon that change into each other. Signing in shrinks the Sign in button to a circle that flies to the corner, becomes the Vaultgate mark, and opens the console. Buttons and menu icons respond to clicks and hovers; everything is off for people who ask their system for reduced motion.</li>
+          </ul></div>
+          <div class="impact"><h4>Vaultgate Cloud</h4><ul><li>The same changes as on-premises.</li></ul></div>
+        </article>
       <article class="rel"><header><h3>0.1.0-97</h3><time datetime="2026-12-06">6 Dec 2026</time><span class="pill">Improvement</span></header>
           <div class="impact"><h4>On-premises</h4><ul><li><b>A plainer console.</b> The console now looks like the working tool it is: one sans typeface for headings and numbers, flat panels with thin lines, smaller corner radius, no glow or shadows, no gold rule under page titles, and tighter table rows. Cards no longer lift or tilt when they appear; pages simply fade in. Counting numbers, the menu marker and dragging dashboard tiles stay.</li></ul></div>
           <div class="impact"><h4>Vaultgate Cloud</h4><ul><li>The same changes as on-premises.</li></ul></div>
