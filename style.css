@@ -679,3 +679,4 @@ html.has-kbbar { scroll-padding-top: 0; }
 .cve-st.st-fixed { color: var(--brass); background: color-mix(in srgb, var(--gold) 14%, transparent); }
 .cve-st.st-action { color: var(--plan); background: color-mix(in srgb, var(--plan) 14%, transparent); }
 .cve-st.st-watch { color: var(--muted); }
+.cve-st.st-mitigated { color: var(--plan); background: color-mix(in srgb, var(--plan) 8%, transparent); }
