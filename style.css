@@ -471,6 +471,8 @@ body, .card, .stat, .node, .top, .table-wrap, .sys-group { transition: backgroun
 .hiw-chips { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 12px; }
 .hiw-chips span { position: relative; padding: 7px 8px; border-radius: 999px; border: 1px solid var(--border); font-size: 13px; font-weight: 600; color: var(--muted); background: var(--panel); transition: all .3s ease; }
 .hiw-node.lit, .hiw-core.lit { border-color: var(--brass); box-shadow: 0 0 0 3px color-mix(in srgb, var(--brass) 22%, transparent); }
+.hiw-node.prev, .hiw-core.prev { border-color: color-mix(in srgb, var(--brass) 45%, var(--border)); }
+.hiw-chips span.prev { color: var(--brass); background: color-mix(in srgb, var(--gold) 20%, var(--panel)); border-color: color-mix(in srgb, var(--gold) 50%, var(--border)); }
 .hiw-chips span.lit { color: var(--on-gold); background: var(--gold); border-color: var(--gold); transform: scale(1.06); }
 .hiw-chips span[data-c="recorder"].lit::before { content: ""; display: inline-block; width: 8px; height: 8px; margin-right: 6px; border-radius: 50%; background: #dc2626; animation: hiw-rec 1s steps(2) infinite; }
 @keyframes hiw-rec { 50% { opacity: .15; } }

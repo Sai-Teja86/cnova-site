@@ -216,8 +216,9 @@ document.querySelectorAll("[data-hiw]").forEach((box) => {
     const s = HIW_STEPS[i];
     if (i === 0) log.textContent = "";
     dots.forEach((d, q) => { d.classList.toggle("on", q === i); d.classList.toggle("done", q < i); });
-    stage.querySelectorAll(".lit").forEach((e) => e.classList.remove("lit"));
-    for (const p of [s.from, s.to]) part(p)?.classList.add("lit");
+    stage.querySelectorAll(".lit, .prev").forEach((e) => e.classList.remove("lit", "prev"));
+    part(s.from)?.classList.add("prev");  // where it came from: a softer tone, so the new one reads as the one that matters
+    setTimeout(() => { if (i === HIW_STEPS.indexOf(s)) part(s.to)?.classList.add("lit"); }, instant ? 0 : 260);
     part("vg")?.classList.add("lit");
     stage.dataset.step = i + 1;
     k.textContent = `STEP ${i + 1} OF ${HIW_STEPS.length}`;
