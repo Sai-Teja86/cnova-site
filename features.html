@@ -36,7 +36,7 @@
   <nav class="toc" aria-label="Feature areas">
     <a href="#vault">Vault</a><a href="#rotation">Rotation</a><a href="#sessions">Sessions</a><a href="#control">Session control</a>
     <a href="#audit">Recording and audit</a><a href="#recordings">How recordings are handled</a><a href="#policies">Policies</a><a href="#identity">Identity</a>
-    <a href="#onboarding">Discovery</a><a href="#api">Credential API</a><a href="#apps">Applications</a><a href="#operations">Operations</a>
+    <a href="#onboarding">Discovery</a><a href="#api">Credential API</a><a href="#apps">Applications</a><a href="#operations">Operations</a><a href="#assistant">Assistant</a>
   </nav>
 </section>
 
@@ -342,6 +342,28 @@
 <li><b>Updates.</b> A signed bundle is uploaded and checked before anything changes. If the new version fails to start, the appliance rolls back by itself. In a pair, the standby and witness are updated first.</li>
 <li><b>Email notifications.</b> Vaultgate sends email through your own mail server over STARTTLS or TLS, with its certificate checked. New access requests go to each approver, decisions to the requester, and alerts to your team: failed rotations, JIT accounts that couldn't be removed, low disk, integrity and license problems, failover, and sessions ended by the keyword guard. Alerts of one kind within an hour arrive as one summary, and emails never contain passwords or recordings.</li>
 <li><b>Recovery kit.</b> For the day Vaultgate itself is unreachable: emergency accounts in an encrypted file that opens in any browser offline, unlocked by a set number of recovery codes held by different people. Vaultgate creates the emergency accounts itself, and nothing in Vaultgate can use them, so a sign-in with one means the kit was opened.</li>
+</ul>
+      </details>
+      </div>
+    </div>
+
+    <div class="feature" id="assistant">
+      <div><span class="tag">Assistant</span><h2>Needs you, ask and chat</h2><p class="intro">Less hunting through pages: what needs attention, answers to plain questions, and a person when you need one.</p></div>
+      <div class="feature-body">
+      <ul class="ticks">
+        <li><b>Needs you:</b> the dashboard opens with what needs a person today (failed or paused rotations, failing login tests, requests waiting, overdue reveals, blocked commands, licence and email problems), with the likely cause and next step for each failure</li>
+        <li><b>Daily summary:</b> the same list by email once a day, only when something needs attention</li>
+        <li><b>Risk and clean-up:</b> a score for each account with the reasons, and the accounts and users nobody has used for 90 days</li>
+        <li><b>Ask Vaultgate:</b> type a question such as "who accessed web-prod-01 last week?" or "which passwords failed rotation?" and get the answer from your own data with a link to the page. It runs on Vaultgate's own rules, not an AI model, so answers are exact and nothing leaves the appliance. Administrators and auditors only; everyone can ask about how Vaultgate works</li>
+        <li><b>Session summaries:</b> each session opens with a short summary of what was done, with risky commands, privilege changes and missing recordings called out</li>
+        <li><b>Audit evidence pack:</b> pick ISO 27001, PCI DSS or SOC 2 and a period to get each control with the figures that show it, on screen and as a PDF</li>
+        <li><b>Chat with engineers:</b> a chat button in the console lists the Vaultgate engineers who are online and lets an administrator write to them. Engineers can read the chat only: they cannot sign in to your appliance or see its data</li>
+      </ul>
+      <details class="how"><summary>How it works</summary>
+<ul>
+<li><b>Everything is computed on the appliance</b> from data it already holds: rotation and login-test results, requests, sessions, blocked commands and the licence. Nothing is sent out to produce these lists.</li>
+<li><b>Evidence pack.</b> Each control shows what Vaultgate recorded for privileged access. It helps an audit and is not a certification; controls outside privileged access are not covered.</li>
+<li><b>Engineer chat</b> needs an appliance activated online. The appliance connects out to the licensing server, so no inbound port is opened. The appliance does not keep the messages, and its audit log records that a message was sent, never what it said.</li>
 </ul>
       </details>
       </div>
