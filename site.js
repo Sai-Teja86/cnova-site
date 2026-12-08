@@ -162,7 +162,7 @@ if (navLinks && !matchMedia("(max-width: 1180px)").matches) {
   to(null, true);
 }
 
-// How it works: a self-playing film, not a control. Six scenes loop while it is on screen: a packet travels between the parts, the part
+// How it works: a self-playing film, not a control. Six scenes loop while it is on screen: a bubble glides between the parts, the part
 // that is working lights up, a caption names the step with its key word marked, and a log types out what Vaultgate does.
 // Reduced motion (and no script) shows the six steps as a plain list instead.
 const HIW_STEPS = [
@@ -182,22 +182,26 @@ const HIW_STEPS = [
 document.querySelectorAll("[data-hiw]").forEach((box) => {
   if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
   box.classList.add("js");
-  const stage = box.querySelector(".hiw-stage"), dot = box.querySelector(".hiw-dot"), cap = box.querySelector(".hiw-cap");
+  const stage = box.querySelector(".hiw-stage"), bubble = box.querySelector(".hiw-bubble"), cap = box.querySelector(".hiw-cap");
   const k = cap.querySelector(".hiw-k"), t = cap.querySelector(".hiw-t"), log = box.querySelector(".hiw-log");
   const dots = [...box.querySelectorAll(".hiw-dots li")];
   const part = (n) => stage.querySelector(`[data-c="${n}"], [data-n="${n}"]`);
   let i = -1, timer = 0;
-  // The packet rests on the edge of a part (the side that faces the other end), so it never covers the words.
+  // One bubble, like the menu highlight: it wraps a part, then stretches to the next (the leading edge moves first, the trailing edge
+  // follows) and settles around it.
+  const rect = { l: 0, t: 0, r: 0, b: 0 };
   const place = (name, instant) => {
     const el = part(name);
     if (!el) return;
-    const s = stage.getBoundingClientRect(), r = el.getBoundingClientRect();
-    const right = name === "user" || name === "vault" || name === "recorder";
-    let x = (right ? r.right : r.left) - s.left, y = r.top - s.top + r.height / 2;
-    if (innerWidth <= 760 && (name === "user" || name === "target")) { x = r.left - s.left + r.width / 2; y = (name === "user" ? r.bottom : r.top) - s.top; }  // stacked: the edge facing the next part
-    if (instant) dot.style.transition = "none";
-    dot.style.transform = `translate(${x - 7}px, ${y - 7}px)`;
-    if (instant) requestAnimationFrame(() => { dot.style.transition = ""; });
+    const s = stage.getBoundingClientRect(), r = el.getBoundingClientRect(), pad = el.dataset.c ? 4 : 7;
+    const n = { l: r.left - s.left - pad, t: r.top - s.top - pad, r: s.right - r.right - pad, b: s.bottom - r.bottom - pad };
+    const fast = ".28s cubic-bezier(.3,.7,.2,1)", slow = ".62s cubic-bezier(.3,.7,.2,1)";
+    const dur = (from, to, lowerIsLead) => (to < from === lowerIsLead ? fast : slow);
+    bubble.style.transition = instant ? "none" : [
+      `left ${dur(rect.l, n.l, true)}`, `right ${dur(rect.r, n.r, true)}`, `top ${dur(rect.t, n.t, true)}`, `bottom ${dur(rect.b, n.b, true)}`, "opacity .3s ease"].join(", ");
+    Object.assign(bubble.style, { left: `${n.l}px`, top: `${n.t}px`, right: `${n.r}px`, bottom: `${n.b}px`, opacity: 1 });
+    Object.assign(rect, n);
+    if (instant) requestAnimationFrame(() => { bubble.style.transition = ""; });
   };
   const type = (line) => {
     const row = document.createElement("div");

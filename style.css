@@ -474,8 +474,8 @@ body, .card, .stat, .node, .top, .table-wrap, .sys-group { transition: backgroun
 .hiw-chips span.lit { color: var(--on-gold); background: var(--gold); border-color: var(--gold); transform: scale(1.06); }
 .hiw-chips span[data-c="recorder"].lit::before { content: ""; display: inline-block; width: 8px; height: 8px; margin-right: 6px; border-radius: 50%; background: #dc2626; animation: hiw-rec 1s steps(2) infinite; }
 @keyframes hiw-rec { 50% { opacity: .15; } }
-.hiw-dot { position: absolute; left: 0; top: 0; z-index: 3; width: 14px; height: 14px; border-radius: 50%; background: var(--gold); box-shadow: 0 0 0 5px color-mix(in srgb, var(--gold) 30%, transparent), 0 0 18px var(--gold);
-  transition: transform .9s cubic-bezier(.5, 0, .2, 1); pointer-events: none; }
+.hiw-bubble { position: absolute; z-index: 3; left: 0; top: 0; right: 100%; bottom: 100%; border-radius: 22px; pointer-events: none; opacity: 0;
+  border: 2px solid var(--gold); background: color-mix(in srgb, var(--gold) 14%, transparent); box-shadow: 0 0 22px color-mix(in srgb, var(--gold) 30%, transparent); }
 .hiw-lower { display: grid; grid-template-columns: 1.1fr 1fr; gap: 18px; align-items: stretch; margin-top: 14px; }
 .hiw-cap { margin: 0; padding: 22px 26px; border: 1px solid var(--border); border-radius: 22px; background: var(--panel); display: flex; flex-direction: column; justify-content: center; gap: 8px; min-height: 140px; }
 .hiw-k { font: 600 12px/1 var(--mono); letter-spacing: .1em; color: var(--brass); }
@@ -494,7 +494,7 @@ body, .card, .stat, .node, .top, .table-wrap, .sys-group { transition: backgroun
 .hiw-list { margin: 18px 0 0; padding-left: 22px; color: var(--muted); }
 .hiw-list li { margin: 4px 0; }
 .hiw.js .hiw-list { display: none; }
-.hiw:not(.js) .hiw-lower, .hiw:not(.js) .hiw-dots, .hiw:not(.js) .hiw-dot { display: none; }
+.hiw:not(.js) .hiw-lower, .hiw:not(.js) .hiw-dots, .hiw:not(.js) .hiw-bubble { display: none; }
 @media (max-width: 760px) {
   .hiw-stage { grid-template-columns: 1fr; gap: 18px; }
   .hiw-stage::before { left: 50%; right: auto; top: 10%; bottom: 10%; width: 2px; height: auto; background: repeating-linear-gradient(180deg, var(--border) 0 8px, transparent 8px 16px); }
