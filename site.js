@@ -228,9 +228,9 @@ document.querySelectorAll("[data-hiw]").forEach((box) => {
     place(s.from, true);
     if (instant) place(s.to, true);
     else requestAnimationFrame(() => requestAnimationFrame(() => place(s.to)));
-    s.log.forEach((l, q) => setTimeout(() => { if (i === HIW_STEPS.indexOf(s)) type(l); }, 500 + q * 700));
+    s.log.forEach((l, q) => setTimeout(() => { if (i === HIW_STEPS.indexOf(s)) type(l); }, 400 + q * 600));
   };
-  const play = () => { clearInterval(timer); timer = setInterval(() => show(i + 1), 4200); };
+  const play = () => { clearInterval(timer); timer = setInterval(() => show(i + 1), 2500); };
   addEventListener("resize", () => i >= 0 && show(i, true));
   show(0, true);
   new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { show(0, true); play(); } else clearInterval(timer); }), { threshold: 0.35 }).observe(box);

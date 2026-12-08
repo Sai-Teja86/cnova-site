@@ -491,7 +491,7 @@ body, .card, .stat, .node, .top, .table-wrap, .sys-group { transition: backgroun
 .hiw-dots { list-style: none; display: flex; justify-content: center; gap: 10px; margin: 16px 0 0; padding: 0; }
 .hiw-dots li { width: 34px; height: 4px; border-radius: 4px; background: var(--border); position: relative; overflow: hidden; }
 .hiw-dots li.done { background: var(--gold); }
-.hiw-dots li.on::after { content: ""; position: absolute; inset: 0; background: var(--gold); transform-origin: left; animation: hiw-fill 4.2s linear both; }
+.hiw-dots li.on::after { content: ""; position: absolute; inset: 0; background: var(--gold); transform-origin: left; animation: hiw-fill 2.5s linear both; }
 @keyframes hiw-fill { from { transform: scaleX(0); } }
 .hiw-list { margin: 18px 0 0; padding-left: 22px; color: var(--muted); }
 .hiw-list li { margin: 4px 0; }
