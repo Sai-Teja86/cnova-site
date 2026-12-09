@@ -41,14 +41,14 @@
     <div class="rel-current">
       <div>
         <p class="rel-tag">Current release</p>
-        <h2><mark class="pn">Vaultgate</mark> 0.1.1-10</h2>
-        <p class="sub">Released 8 December 2026. On-premises: install it from the Updates page of the appliance console. Vaultgate Cloud: we install it for you. Failover pairs still on 0.1.0-29 or older: update the standby first, then the primary.</p>
+        <h2><mark class="pn">Vaultgate</mark> 0.1.1-11</h2>
+        <p class="sub">Released 9 December 2026. On-premises: install it from the Updates page of the appliance console. Vaultgate Cloud: we install it for you. Failover pairs still on 0.1.0-29 or older: update the standby first, then the primary.</p>
       </div>
       <dl class="rel-files">
-        <dt>Installer</dt><dd><code>vaultgate-0.1.1-10-amd64.iso</code> · 460 MB</dd>
-        <dt>SHA-256</dt><dd><code class="hash">0b73da3d4b4275dffd2710875e3da9855cbab15872b7141c436fa69ae1050bf6</code></dd>
-        <dt>Update</dt><dd><code>vaultgate-0.1.1-10.vgupdate</code> · 49 MB</dd>
-        <dt>SHA-256</dt><dd><code class="hash">5691cd80b0da43bbb37920a7907e2f8d87bbc6a711f2123039796fadeea13e2c</code></dd>
+        <dt>Installer</dt><dd><code>vaultgate-0.1.1-11-amd64.iso</code> · 460 MB</dd>
+        <dt>SHA-256</dt><dd><code class="hash">a7031e842af14c7afdbd320cfb3d220202b0f95a6da414e8c0aaf59c37f3c228</code></dd>
+        <dt>Update</dt><dd><code>vaultgate-0.1.1-11.vgupdate</code> · 49 MB</dd>
+        <dt>SHA-256</dt><dd><code class="hash">2ba72305f1b6803ddccab039c2435a9c196b5087771e6fdf3f03800be98c1a47</code></dd>
       </dl>
     </div>
   </div>
@@ -72,6 +72,16 @@
     <p class="sub">From 0.1.0-53, each release says what it changes on an on-premises appliance and on Vaultgate Cloud (early access). Earlier releases are for on-premises appliances. On Vaultgate Cloud, we install each release for you.</p>
     <div class="rel-list">
 
+      <article class="rel"><header><h3>0.1.1-11</h3><time datetime="2026-12-09">9 Dec 2026</time><span class="pill">Improvement</span></header>
+          <div class="impact"><h4>On-premises</h4><ul>
+            <li><b>A bot you can talk to.</b> The chat button now understands follow-ups ("and last week?", "which of them?"), asks back when something is unclear, offers tappable next questions, and says hello. It also answers "how many servers, users, accounts, applications or policies" and "what needs my attention".</li>
+            <li><b>It can do things, after you confirm.</b> Administrators can ask it to approve or deny a request, test or rotate a password, unlock or disable a user, or add a server or a user (it asks one question at a time and shows a summary first). It shows what it will do and acts only after you press Confirm, with your own rights, so the usual checks still apply.</li>
+            <li><b>It speaks first.</b> When something new needs attention, administrators and auditors see a message and a dot on the chat button. The chat is cleared when you sign out.</li>
+          </ul></div>
+          <div class="impact"><h4>Vaultgate Cloud</h4><ul>
+            <li>The same changes, installed for you.</li>
+          </ul></div>
+      </article>
       <article class="rel"><header><h3>0.1.1-10</h3><time datetime="2026-12-08">8 Dec 2026</time><span class="pill">New</span><span class="pill">Improvement</span></header>
           <div class="impact"><h4>On-premises</h4><ul>
             <li><b>Needs you.</b> The dashboard now opens with what needs a person today: failed or paused rotations, failing login tests, requests waiting, overdue reveals, blocked commands, personal accounts that couldn't be removed, and licence or email problems. Each failure shows its likely cause and the next step. Beside it: a risk score for every account with the reasons, and the accounts and users unused for 90 days. Once a day, an email carries the same list when something needs attention (on the Notifications page, event "Daily summary").</li>
